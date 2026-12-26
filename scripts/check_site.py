@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Static site checks for https://yizhaorong.github.io.
+"""Static and optional live checks for https://yizhaorong.github.io.
 
 Usage (from the repository root):
     python3 scripts/check_site.py
+    python3 scripts/check_site.py --live
 
 Uses only the Python standard library. Exits non-zero when a problem is found.
 """
@@ -12,6 +13,8 @@ from __future__ import annotations
 import os
 import re
 import sys
+import time
+import urllib.request
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
@@ -25,6 +28,25 @@ VERIFICATION_HTML = "googled71e3b9859e99d7a.html"
 LARGE_IMAGE_BYTES = 1_000_000
 ALLOWED_LANGS = {"zh-CN": "zh_CN", "en": "en_US"}
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".gif"}
+
+# 永久冻结的 App 政策/条款页。它们是 App Store Connect 或各渠道已提交的
+# 线上 URL：禁止改名、移动、删除，也不要移除本清单中的任何条目。
+# 新增 App 政策页后，必须把新页面追加到这里。
+FROZEN_POLICY_PAGES: dict[str, str] = {
+    "CandyMatch/Privacy.html": BASE_URL + "CandyMatch/Privacy.html",
+    "DSOne/Privacy.html": BASE_URL + "DSOne/Privacy.html",
+    "DSOne/TermOfUse.html": BASE_URL + "DSOne/TermOfUse.html",
+    "gaomercam/Privacy.html": BASE_URL + "gaomercam/Privacy.html",
+    "template/TermofUse.html": BASE_URL + "template/TermofUse.html",
+    "PrintStudio/Privacy.html": BASE_URL + "PrintStudio/Privacy.html",
+    "PrintStudio/Privacy-zh.html": BASE_URL + "PrintStudio/Privacy-zh.html",
+}
+
+LIVE_ROOT_URLS = [
+    BASE_URL + "app-ads.txt",
+    BASE_URL + "robots.txt",
+    BASE_URL + "sitemap.xml",
+]
 
 
 class PageParser(HTMLParser):
@@ -294,10 +316,6 @@ def check_root_files(errors: list[str], warnings: list[str]) -> None:
     for required in ["404.html", "sitemap.xml", ".nojekyll", "AGENTS.md"]:
         if not (ROOT / required).exists():
             errors.append(f"{required}: 缺失")
-    for policy in ["PrintStudio/Privacy.html", "PrintStudio/Privacy-zh.html"]:
-        if not (ROOT / policy).is_file():
-            errors.append(f"{policy}: 缺失")
-
     # Warn about unexpectedly large raster images.
     for path in sorted(ROOT.rglob("*")):
         if ".git" in path.parts or not path.is_file():
@@ -348,7 +366,91 @@ def check_sitemap(expected_urls: set[str], errors: list[str]) -> int:
     return len(locs)
 
 
+def check_frozen_policy_pages(
+    page_canonicals: dict[str, str | None], errors: list[str]
+) -> None:
+    """Make sure every frozen App policy URL still exists with its canonical URL."""
+    for rel_path, expected_url in FROZEN_POLICY_PAGES.items():
+        if rel_path not in page_canonicals:
+            errors.append(
+                f"冻结政策页缺失：{rel_path}（{expected_url}）；"
+                "App Store 政策链接不可失效，禁止改名/移动/删除"
+            )
+            continue
+        canonical = page_canonicals[rel_path]
+        if canonical != expected_url:
+            errors.append(
+                f"冻结政策页 canonical 被改动：{rel_path} 应为 {expected_url!r}，"
+                f"实际 {canonical!r}"
+            )
+
+
+def check_live(errors: list[str]) -> int:
+    """Check the live GitHub Pages endpoints (retries transient failures)."""
+    urls = list(FROZEN_POLICY_PAGES.values()) + LIVE_ROOT_URLS
+    for url in urls:
+        last_error = "unknown error"
+        ok = False
+        for attempt in range(3):
+            try:
+                request = urllib.request.Request(
+                    url, headers={"User-Agent": "yizhaorong-site-check/1.0"}
+                )
+                with urllib.request.urlopen(request, timeout=20) as response:
+                    status = response.status
+                    charset = response.headers.get_content_charset() or "utf-8"
+                    body = response.read(2_000_000).decode(charset, errors="replace")
+                if status != 200:
+                    last_error = f"HTTP {status}"
+                elif url in FROZEN_POLICY_PAGES.values():
+                    if url not in body:
+                        last_error = "响应内容未包含预期 canonical URL"
+                    elif "example.com" in body:
+                        last_error = "响应内容仍包含 example.com"
+                    else:
+                        ok = True
+                elif url.endswith("app-ads.txt"):
+                    if body.strip() == EXPECTED_APP_ADS.strip():
+                        ok = True
+                    else:
+                        last_error = "app-ads.txt 内容不一致"
+                elif url.endswith("robots.txt"):
+                    if "User-agent: Google-adstxt" in body and "Disallow:" in body:
+                        ok = True
+                    else:
+                        last_error = "robots.txt 内容不符合预期"
+                elif url.endswith("sitemap.xml"):
+                    if "<urlset" in body and all(
+                        frozen_url in body for frozen_url in FROZEN_POLICY_PAGES.values()
+                    ):
+                        ok = True
+                    else:
+                        last_error = "sitemap.xml 未包含全部冻结政策 URL"
+                else:
+                    ok = True
+            except Exception as exc:  # network errors, timeouts, HTTP errors
+                last_error = f"{type(exc).__name__}: {exc}"
+            if ok:
+                break
+            if attempt < 2:
+                time.sleep(5)
+        if not ok:
+            errors.append(f"线上检查失败：{url}（{last_error}）")
+    return len(urls)
+
+
 def main() -> int:
+    args = sys.argv[1:]
+    unknown_args = [arg for arg in args if arg != "--live"]
+    if unknown_args:
+        print(
+            f"未知参数：{' '.join(unknown_args)}\n"
+            "用法：python3 scripts/check_site.py [--live]",
+            file=sys.stderr,
+        )
+        return 2
+    run_live = "--live" in args
+
     errors: list[str] = []
     warnings: list[str] = []
     stats = {"pages": 0, "refs": 0, "images": 0}
@@ -362,11 +464,13 @@ def main() -> int:
         errors.append("未找到任何 HTML 页面")
     content_paths: dict[str, Path] = {}
     canonical_urls: set[str] = set()
+    page_canonicals: dict[str, str | None] = {}
     for page in html_files:
         canonical = check_page(page, errors, stats)
         stats["pages"] += 1
         rel_path = rel(page)
         content_paths[rel_path] = page
+        page_canonicals[rel_path] = canonical
         if rel_path != "404.html" and canonical:
             canonical_urls.add(canonical)
 
@@ -377,6 +481,8 @@ def main() -> int:
 
     check_root_files(errors, warnings)
     sitemap_count = check_sitemap(canonical_urls, errors)
+    check_frozen_policy_pages(page_canonicals, errors)
+    live_checked = check_live(errors) if run_live else 0
 
     if errors:
         print(f"检查失败：发现 {len(errors)} 个问题", file=sys.stderr)
@@ -385,10 +491,14 @@ def main() -> int:
         return 1
     for item in warnings:
         print(f"提示：{item}")
-    print(
+    summary = (
         f"通过：检查 {stats['pages']} 个 HTML 页面、{stats['refs']} 个本地引用、"
-        f"{stats['images']} 张图片，sitemap 共 {sitemap_count} 个 URL。"
+        f"{stats['images']} 张图片，sitemap 共 {sitemap_count} 个 URL，"
+        f"{len(FROZEN_POLICY_PAGES)} 个冻结政策页"
     )
+    if run_live:
+        summary += f"，线上 {live_checked} 个核心 URL 可访问"
+    print(summary + "。")
     return 0
 
 

@@ -1,13 +1,13 @@
 # AGENTS.md — yizhaorong.github.io 维护指南
 
-本文件供 DSH 及后续维护者阅读。修改站点前先读完本文件；新增、删除或重命名文件后，请同步更新本文件的清单/计数，并在提交前运行 `python3 scripts/check_site.py`。
+本文件供 DSH 及后续维护者阅读。修改站点前先读完本文件；新增、删除或重命名文件后，请同步更新本文件的清单/计数，并在提交前运行 `python3 scripts/check_site.py`（需要检查线上时加 `--live`）。
 
 ## 1. 项目定位与部署
 
 - **用途**：GitHub Pages 静态站点，托管个人博客，以及各 App 的隐私政策、使用条款（主要给 App Store Connect / 各渠道填 URL）。
 - **线上地址**：`https://yizhaorong.github.io/`
 - **远程仓库**：`git@github.com:yizhaorong/yizhaorong.github.io.git`，默认分支 `master`。
-- **技术形态**：Hexo 7.3.0 + NexT 7.8.0（Muse 方案）的**构建产物**。仓库当前共 **58 个文件**（含本文件、`.gitignore`、`scripts/check_site.py`；其中站点文件 55 个：15 个内容 HTML 页 + `404.html` + Google 验证页 + 34 个静态资源 + 4 个根目录配置/运营文件）。
+- **技术形态**：Hexo 7.3.0 + NexT 7.8.0（Muse 方案）的**构建产物**。仓库当前共 **59 个文件**（含本文件、`.gitignore`、`scripts/check_site.py`、`.github/workflows/site-checks.yml`；其中站点文件 55 个：15 个内容 HTML 页 + `404.html` + Google 验证页 + 34 个静态资源 + 4 个根目录配置/运营文件）。
 - **没有源工程**：仓库中没有 `_config.yml`、`package.json`、`source/`、`themes/`，本机也没有对应 Hexo 源工程。**不要运行 `hexo g` / `hexo clean` / `npm install`**，也不要期待配置能重新生成页面；维护方式是直接编辑本仓库的静态 HTML，并手工保持首页/归档/侧栏/清单同步。
 - **纯静态发布**：根目录有 `.nojekyll`，GitHub Pages 不会再用 Jekyll 处理仓库（`AGENTS.md` 等原样托管，不再生成 `AGENTS.html`）。另有自定义 `404.html` 和手工维护的 `sitemap.xml`。
 - **注意**：这些 HTML 是生成产物，若以后找回 Hexo 源工程并重新构建，手工修改可能被覆盖；届时优先在源工程中改。
@@ -16,7 +16,7 @@
 
 - GitHub Pages 支持省略 `.html`：`/PrintStudio/Privacy.html` 与 `/PrintStudio/Privacy` 均可访问（实测均 200）。
 - App Store Connect 建议填带 `.html` 的完整 URL。
-- **不要重命名既有目录、文件名或永久链接**；App Store 页面 URL 可能已提交，路径大小写敏感（如 `CandyMatch`、`DSOne`、`TermOfUse.html`）。旧页面文件名也不能因为改成 WebP 以外的原因随意改动。
+- **不要重命名既有目录、文件名或永久链接**；App Store 页面 URL 可能已提交，路径大小写敏感（如 `CandyMatch`、`DSOne`、`TermOfUse.html`）。7 个 App 政策/条款页已固定写入 `scripts/check_site.py` 的 `FROZEN_POLICY_PAGES` 清单，禁止删除/改名/改 canonical；新增 App 政策页必须追加到该清单。
 - 新增页面/改动推送后，GitHub Pages 需要几十秒重新部署（实测约 40–70 秒）；用 `curl` 确认返回 200/404 后再告知用户已生效。
 
 ## 2. 关键维护规则
@@ -50,12 +50,18 @@
 12. **图片规范**：正文图片优先优化为 WebP（社交封面用 JPEG），必须保留动画图语义。所有 `<img>` 都需要非空 `alt`、`width`、`height`、`decoding="async"`；除首图外加 `loading="lazy"`。CSS 中已用 `.post-body img { height: auto; }` 保证等比缩放。`articles/images/objectTrack.webp` 是 55 帧动画（720×421，约 900 KB，`loop=0`，保留原帧时长），不要压成静态图或删帧。
 13. **新增/修改页面后的同步动作**：
     - 若新增内容 HTML 页，把它加入 `sitemap.xml`（不要加入 404 和 Google 验证页）；
+    - 若新增 App 政策/条款页，同时把 `<AppName>/Privacy.html` 等加入 `scripts/check_site.py` 的 `FROZEN_POLICY_PAGES`（已有条目不得移除）；
     - 更新本文件第 3、4 节清单和文件计数；
-    - 运行 `python3 scripts/check_site.py`，通过后再提交。
+    - 运行 `python3 scripts/check_site.py`，通过后再提交；需要检查线上运行 `python3 scripts/check_site.py --live`。
 14. **提交与发布**：
     - 提交前先 `git status` / `git diff --stat`，确认只包含预期文件；
     - 提交到 `master` 并 `git push origin master`；
     - 推送后等待约 40–70 秒，用 curl 校验线上 URL（返回 200；不存在的路径返回 404 且返回自定义 404 页面）。
+15. **App 政策链接冻结与保护（最高优先级）**：
+    - `FROZEN_POLICY_PAGES` 中的 7 个页面是已对外提交的永久 URL：`CandyMatch/Privacy.html`、`DSOne/Privacy.html`、`DSOne/TermOfUse.html`、`gaomercam/Privacy.html`、`template/TermofUse.html`、`PrintStudio/Privacy.html`、`PrintStudio/Privacy-zh.html`；不要改名、移动、删除或修改它们的 canonical；
+    - 更新隐私政策只修改正文和日期，不改文件名/URL；如果确实需要迁移 URL，先保留旧页面可访问，并在 App Store Connect 等渠道更新后再决定是否下线旧页；
+    - push 后 GitHub Actions 会自动跑静态校验；`python3 scripts/check_site.py --live` 会检查 7 个冻结政策页 + `app-ads.txt` / `robots.txt` / `sitemap.xml` 线上可达；
+    - 建议同时在外部 uptime 监控（如 UptimeRobot/Better Stack）添加这 7 个 URL（HTTP 200 + 标题/关键词检查）。GitHub Actions 的定时任务在仓库长期无活动时可能被暂停，外部监控更可靠。
 
 ## 3. 页面与根目录入口（23 个文件）
 
@@ -86,9 +92,9 @@
 | `.nojekyll` | —（GitHub Pages 内部标记文件，不作为页面） | 空文件，禁用 Jekyll 处理，确保纯静态原样发布。 |
 | `.gitignore` | — | 忽略 `.DS_Store`、`Thumbs.db`，避免 macOS 杂项进入仓库。 |
 | `AGENTS.md` | `/AGENTS.md`（DSH 自动读取） | 本维护指南，不属于站点页面；`.nojekyll` 后不再生成 `AGENTS.html`。 |
-| `scripts/check_site.py` | `/scripts/check_site.py`（仅作维护脚本） | 仅用 Python 标准库的站点校验脚本；用法与检查项见第 4.7 节、第 7 节。 |
+| `scripts/check_site.py` | `/scripts/check_site.py`（仅作维护脚本） | 仅用 Python 标准库的站点校验脚本，含 `FROZEN_POLICY_PAGES` 冻结清单与 `--live` 线上检查；用法与检查项见第 4.7 节、第 7 节。 |
 
-## 4. 静态资源全量清单（34 个站点资源 + 1 个维护脚本）
+## 4. 静态资源全量清单（34 个站点资源 + 1 个维护脚本 + 1 个 CI 工作流）
 
 ### 4.1 `articles/images/` — Vision 长文配图（16 个：15 WebP + 1 JPEG 封面）
 
@@ -162,9 +168,15 @@
 
 | 文件 | 作用 |
 |---|---|
-| `scripts/check_site.py` | 站点静态校验脚本，仅依赖 Python 标准库。在仓库根目录运行 `python3 scripts/check_site.py`，检查：所有 HTML 页面的本地链接/资源/图片是否存在、页内 `#锚点` 是否有对应 `id`、`<img>` 是否有非空 `alt` 与合法 `width`/`height`、`title`/`description`/`og:*`/`canonical`/`lang` 是否完整一致、是否残留 `example.com`/`John Doe`/Hexo 占位、根目录运营文件内容与换行、`sitemap.xml` 是否完整覆盖内容页，以及超大图片提示（>1MB）。通过退出码 0；有问题列明位置并退出 1。 |
+| `scripts/check_site.py` | 站点校验脚本，仅依赖 Python 标准库。在仓库根目录运行 `python3 scripts/check_site.py`（静态）或 `python3 scripts/check_site.py --live`（再检查线上核心 URL）。静态检查：所有 HTML 页面的本地链接/资源/图片是否存在、页内 `#锚点` 是否有对应 `id`、`<img>` 是否有非空 `alt` 与合法 `width`/`height`、`title`/`description`/`og:*`/`canonical`/`lang` 是否完整一致、是否残留 `example.com`/`John Doe`/Hexo 占位、根目录运营文件内容与换行、`sitemap.xml` 是否完整覆盖内容页、7 个冻结政策页是否存在且 canonical 正确，以及超大图片提示（>1MB）。`--live` 额外检查 7 个冻结政策页 + `app-ads.txt` / `robots.txt` / `sitemap.xml` 线上返回 200 且内容符合预期（失败重试 3 次）。通过退出码 0；有问题列明位置并退出 1。 |
 
-## 5. 已知遗留事项与本次已完成优化（截至 2026-12-26）
+### 4.8 `.github/` — CI 工作流（1 个）
+
+| 文件 | 作用 |
+|---|---|
+| `.github/workflows/site-checks.yml` | GitHub Actions 自动守护：每次 `push` / `pull_request` 运行 `python3 scripts/check_site.py`；每日 `00:17 UTC`（北京时间 08:17）及手动 `workflow_dispatch` 额外运行 `python3 scripts/check_site.py --live`，检查 7 个冻结政策页和根目录运营 URL。失败会在 GitHub Actions 标记，并按仓库所有者的 GitHub 通知设置提醒。**注意**：公开仓库若连续 60 天无活动，GitHub 可能自动暂停定时工作流；关键链接仍建议配置外部 uptime 监控。 |
+
+## 5. 已知遗留事项与本次已完成优化（截至 2026-12-27）
 
 ### 本次已完成的优化
 
@@ -190,6 +202,10 @@
    - 新增 `sitemap.xml`（15 个内容页 URL）；
    - 新增 `.nojekyll`、`.gitignore`；
    - 新增 `scripts/check_site.py`，提交前一键校验；本文件同步更新清单/规则/验证流程。
+6. **App 政策链接冻结与自动守护（2026-12-27）**：
+   - `scripts/check_site.py` 新增 7 个 `FROZEN_POLICY_PAGES` 固定白名单：缺页、改名或 canonical 被改会直接失败；
+   - 新增 `--live` 模式：检查 7 个冻结政策页 + `app-ads.txt` / `robots.txt` / `sitemap.xml` 线上可达（共 10 个 URL，失败重试 3 次）；
+   - 新增 `.github/workflows/site-checks.yml`：push/PR 自动静态校验，每日定时 + 手动触发线上检查。
 
 ### 仍存在的遗留事项 / 边界
 
@@ -198,9 +214,10 @@
    - Vision 调研有长文版（`articles/vision.html`，图文完整）与草稿版（`vision方案调研/index.html`，较简略），内容不一致；不要自行合并。
 2. **没有 Hexo 源工程**：首页/文章/归档/侧栏计数是手工同步的生成产物，改动时容易遗漏（例如文章数 `2 posts`、首页全文、归档列表）；只修隐私页/独立页时不要动博客文章体系。
 3. **没有自定义域名**：当前没有 `CNAME`，站点固定在 `https://yizhaorong.github.io/`；若以后绑定自定义域名，必须同时更新全部页面的 canonical/`og:url`、`sitemap.xml`，以及 `scripts/check_site.py` 顶部的 `BASE_HOST` / `BASE_URL`。
-4. **外部链接不做联网校验**：`scripts/check_site.py` 只检查本地链接与本站绝对链接；第三方 URL 是否有效需人工/curl 验证。
+4. **联网校验范围有限**：默认静态校验不联网；`--live` 只检查本站冻结政策页与根目录运营 URL，第三方 URL 是否有效仍需人工/curl 验证。
 5. **`robots.txt` 刻意极简**：当前只有 `User-agent: Google-adstxt` / `Disallow:`，未添加通用 `User-agent: *` 或 `Sitemap:` 行，避免影响 AdMob 抓取；如要改需谨慎并确认不破坏 app-ads.txt 验证。
 6. 旧可选功能（搜索 Algolia/local-search、Fancybox、Pisces、jQuery、阅读进度等）资源已删除且页面本来也未启用；未来如需启用需重新引入资源并更新 HTML。
+7. **外部监控未自动配置**：GitHub Actions 定时任务可能因仓库长期无活动而被暂停；如需持续 5 分钟级告警，请在 UptimeRobot/Better Stack 等外部服务中添加 7 个冻结政策 URL 的监控。
 
 ## 6. 常见维护任务
 
@@ -209,8 +226,8 @@
 1. 从 `PrintStudio/Privacy.html`、`PrintStudio/Privacy-zh.html` 复制壳；新建目录 `<AppName>/`（不要复用现有 App 目录）。
 2. 全局替换并核对：`title`、`meta description`、`og:title`、`og:url`、`og:description`、`og:site_name`、`og:locale`、`article:*`、`link rel=canonical`、`page-configurations` 的 `lang`、`CONFIG` 里的品牌信息、站点头部/侧栏作者/版权作者；去掉任何旧品牌/`Alt` 残留。
 3. 核对 TOC 链接与正文 `id` 一一对应；语言切换互链；日期格式与联系邮箱 `yizhaorong@gmail.com`。
-4. 把新页面的 canonical URL 加入 `sitemap.xml`；更新本文件第 3、4 节清单与总数。
-5. 运行 `python3 scripts/check_site.py` 通过后 commit + push，等待部署并 curl 验证 200。
+4. 把新页面的 canonical URL 加入 `sitemap.xml`，并把文件路径加入 `scripts/check_site.py` 的 `FROZEN_POLICY_PAGES`（已有条目不得移除）；更新本文件第 3、4 节清单与总数。
+5. 运行 `python3 scripts/check_site.py` 通过后 commit + push，等待部署并运行 `python3 scripts/check_site.py --live` 或 curl 验证 200。
 
 ### 修改 PrintStudio 隐私政策
 
@@ -249,7 +266,12 @@
 # 1) 一键静态校验（优先，提交前必跑）
 python3 scripts/check_site.py
 # 当前通过输出示例：
-# 通过：检查 16 个 HTML 页面、632 个本地引用、16 张图片，sitemap 共 15 个 URL。
+# 通过：检查 16 个 HTML 页面、632 个本地引用、16 张图片，sitemap 共 15 个 URL，7 个冻结政策页。
+
+# 1b) 线上检查冻结政策页与根目录运营文件（需要网络）
+python3 scripts/check_site.py --live
+# 当前通过输出示例：
+# 通过：检查 16 个 HTML 页面、632 个本地引用、16 张图片，sitemap 共 15 个 URL，7 个冻结政策页，线上 10 个核心 URL 可访问。
 
 # 2) 可选本地预览
 python3 -m http.server 8000
@@ -264,6 +286,8 @@ curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8000/PrintStudio/Priva
 - TOC 所有锚点有对应正文 `id`；语言切换链接有效；所有本地链接/图片/CSS/JS 存在；
 - 页面引用的 `/css/main.css`、图标、7 个主题脚本返回 200；图片有 `alt`、合法 `width`/`height`；
 - `app-ads.txt` 精确内容与末尾换行、`robots.txt` 的 `Google-adstxt` 规则、Google 验证文件存在；
+- 7 个冻结政策页均存在且 canonical 与 `FROZEN_POLICY_PAGES` 一致；`--live` 检查的 10 个核心 URL 全部 200；
+- GitHub Actions 的 `Site checks` 工作流为绿色（https://github.com/yizhaorong/yizhaorong.github.io/actions）；
 - 线上最终 200，线上正文与本地一致；不存在的路径返回 404 且为自定义 `404.html`。
 
 提交与推送：
@@ -274,6 +298,10 @@ git diff --stat
 git add -A
 git commit -m "docs: update site content and maintenance checks"
 git push origin master
+
+# 重要合规版本可打基线标签（示例）
+git tag -a policy-baseline-YYYYMMDD -m "App policy URL baseline"
+git push origin policy-baseline-YYYYMMDD
 
 # 推送后等待约 40–70 秒再验证
 for u in \

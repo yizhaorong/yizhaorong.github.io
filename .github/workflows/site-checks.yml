@@ -1,0 +1,34 @@
+name: Site checks
+
+on:
+  push:
+  pull_request:
+  schedule:
+    # Daily at 00:17 UTC (08:17 Asia/Shanghai).
+    - cron: "17 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    name: Static site checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Run static checks
+        run: python3 scripts/check_site.py
+
+  live:
+    name: Live policy URL checks
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check live policy URLs
+        run: python3 scripts/check_site.py --live
