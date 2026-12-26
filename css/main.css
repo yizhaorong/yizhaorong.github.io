@@ -242,6 +242,9 @@ video {
   margin-right: auto;
   max-width: 100%;
 }
+.post-body img {
+  height: auto;
+}
 hr {
   background-image: repeating-linear-gradient(-45deg, #ddd, #ddd 4px, transparent 4px, transparent 8px);
   border: 0;

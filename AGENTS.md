@@ -1,111 +1,125 @@
 # AGENTS.md — yizhaorong.github.io 维护指南
 
-本文件供 DSH 及后续维护者阅读。修改站点前先读完本文件；新增/删除/重命名文件后请同步更新下方清单。
+本文件供 DSH 及后续维护者阅读。修改站点前先读完本文件；新增、删除或重命名文件后，请同步更新本文件的清单/计数，并在提交前运行 `python3 scripts/check_site.py`。
 
 ## 1. 项目定位与部署
 
 - **用途**：GitHub Pages 静态站点，托管个人博客，以及各 App 的隐私政策、使用条款（主要给 App Store Connect / 各渠道填 URL）。
 - **线上地址**：`https://yizhaorong.github.io/`
 - **远程仓库**：`git@github.com:yizhaorong/yizhaorong.github.io.git`，默认分支 `master`。
-- **技术形态**：Hexo 7.3.0 + NexT 7.8.0（Muse 方案）的**构建产物**，当前共 71 个站点文件（加上本文件共 72 个受版本控制的文件）。
-- **没有源工程**：仓库中没有 `_config.yml`、`package.json`、`source/`、`themes/`，本机也没有对应 Hexo 源工程。**不要运行 `hexo g` / `hexo clean` / `npm install`**，也不要期待配置能重新生成页面；维护方式是直接编辑本仓库的静态 HTML。
+- **技术形态**：Hexo 7.3.0 + NexT 7.8.0（Muse 方案）的**构建产物**。仓库当前共 **58 个文件**（含本文件、`.gitignore`、`scripts/check_site.py`；其中站点文件 55 个：15 个内容 HTML 页 + `404.html` + Google 验证页 + 34 个静态资源 + 4 个根目录配置/运营文件）。
+- **没有源工程**：仓库中没有 `_config.yml`、`package.json`、`source/`、`themes/`，本机也没有对应 Hexo 源工程。**不要运行 `hexo g` / `hexo clean` / `npm install`**，也不要期待配置能重新生成页面；维护方式是直接编辑本仓库的静态 HTML，并手工保持首页/归档/侧栏/清单同步。
+- **纯静态发布**：根目录有 `.nojekyll`，GitHub Pages 不会再用 Jekyll 处理仓库（`AGENTS.md` 等原样托管，不再生成 `AGENTS.html`）。另有自定义 `404.html` 和手工维护的 `sitemap.xml`。
 - **注意**：这些 HTML 是生成产物，若以后找回 Hexo 源工程并重新构建，手工修改可能被覆盖；届时优先在源工程中改。
 
 ### 线上访问规则
 
 - GitHub Pages 支持省略 `.html`：`/PrintStudio/Privacy.html` 与 `/PrintStudio/Privacy` 均可访问（实测均 200）。
 - App Store Connect 建议填带 `.html` 的完整 URL。
-- **不要重命名既有目录、文件名或永久链接**；App Store 页面 URL 可能已提交，路径大小写敏感（如 `CandyMatch`、`DSOne`、`TermOfUse.html`）。
-- 新增页面/改动推送后，GitHub Pages 需要几十秒重新部署（实测约 40 秒）；用 `curl` 确认返回 200 后再告知用户已生效。
+- **不要重命名既有目录、文件名或永久链接**；App Store 页面 URL 可能已提交，路径大小写敏感（如 `CandyMatch`、`DSOne`、`TermOfUse.html`）。旧页面文件名也不能因为改成 WebP 以外的原因随意改动。
+- 新增页面/改动推送后，GitHub Pages 需要几十秒重新部署（实测约 40–70 秒）；用 `curl` 确认返回 200/404 后再告知用户已生效。
 
 ## 2. 关键维护规则
 
 1. **新 App 开新目录**：在仓库根目录新建 `<AppName>/`，不要改动其他 App 的目录。典型文件：
    - `<AppName>/Privacy.html`（英文主版本）
    - `<AppName>/Privacy-zh.html`（简体中文版，可选）
-2. **新页面模板**：以 `PrintStudio/Privacy.html` / `PrintStudio/Privacy-zh.html` 为壳模板，它们的品牌、meta、canonical 是正确的：
-   - `lang`、`title`、`meta description`、`og:*`、`article:*`、`link rel=canonical` 都要写真实的 `https://yizhaorong.github.io/...`；
-   - 不要沿用旧页面的 `http://example.com/...`；
-   - 如果按新 App 品牌独立展示，可像 PrintStudio 页一样把页头站点标题、`og:site_name`、侧栏作者、页脚作者改为 App 名，并去掉标题末尾的 `| Hexo`。
-3. **页面壳结构**：保留 `PrintStudio` / `DSOne` 页里的完整结构——`<head>` 中的 `/css/main.css`、`/lib/font-awesome/css/all.min.css`、`hexo-configurations` 脚本、noscript 样式；页头（Home / Archives）；侧栏 TOC；页脚；7 个主题脚本（`anime.min.js`、`velocity*.js`、`utils.js`、`motion.js`、`schemes/muse.js`、`next-boot.js`）。
-4. **TOC 与锚点**：`post-toc-wrap` 里每个 `href="#..."` 必须能在正文找到对应 `id="..."`；正文标题 id 可用英文 ASCII（PrintStudio 中英文页共用同一套 id），中英文两页结构保持镜像对应。
-5. **双语政策**：英文页与中文页互相提供语言切换链接；两页内容、日期同步更新。PrintStudio 日期写作 `December 25, 2026` / `2026年12月25日`。
-6. **隐私政策内容真实性**：内容必须对应 App 实际行为。修改 PrintStudio 前检查独立 App 仓库中的 `App/PrivacyInfo.xcprivacy`、`App/Info.plist`、`App/ProjectStore.swift`、`App/ExportService.swift`、`App/SettingsView.swift`、`App/OnboardingView.swift` 是否变化。**不要把其他 App 的第三方 SDK（Firebase/AdMob）条款复制到 PrintStudio**。
-7. **既有页面**：除非用户明确要求，不要顺手改旧 App 政策、旧页面默认 meta（`example.com`、`John Doe`、`Hexo`）或删除未使用资源。
-8. **新隐私页默认不加入首页/导航/归档**：与既有 App 政策页惯例一致，仅作为独立 URL 提供给 App Store；只有用户要求时才加导航或文章入口。
-9. **隐私页联系邮箱**：对外用 `yizhaorong@gmail.com`（`template/TermofUse.html` 例外，属于 ZAN GAMES LLC 模板，邮箱为 `zangames8899@gmail.com`）。
-10. **根目录运营文件不可随意动**：`app-ads.txt`、`robots.txt`、`googled71e3b9859e99d7a.html` 必须留在根目录且内容/文件名不变，否则影响 AdMob 或 Google 验证。
-11. **提交与发布**：
+2. **新页面模板**：优先以 `PrintStudio/Privacy.html` / `PrintStudio/Privacy-zh.html` 为壳模板；通用错误页以 `404.html` 为参考。它们已具备正确的主题结构和元信息：
+   - 必须写真实的 `https://yizhaorong.github.io/...`，不得使用 `http://example.com`、`John Doe`、`Hexo` 占位站点名；
+   - 每个正式 HTML 页面（含 `404.html`）都应有且仅有一个非空 `<title>`、`meta name=description`、`og:title`、`og:description`、`og:type`、`og:url`、`og:site_name`、`og:locale`、`twitter:card`、`link rel=canonical`；
+   - `canonical` 与 `og:url` 必须完全一致，使用 `https://yizhaorong.github.io`；
+   - `lang` 只使用 `zh-CN`（`og:locale=zh_CN`）或 `en`（`og:locale=en_US`）；`CONFIG.page.lang` 同步；
+   - `404.html` 额外带 `<meta name="robots" content="noindex">`，canonical 为 `https://yizhaorong.github.io/404.html`，不加入 `sitemap.xml`。
+3. **品牌与路由规范**：
+   - 博客页面（首页、文章、归档、Vision 两页）品牌为 `Yizhaorong`；
+   - 独立 App 政策页使用各自 App 品牌：`CandyMatch`、`DSInOne`（DSOne 两页）、`gaomercam`、`PrintStudio`；`template/TermofUse.html` 保持 `ZAN GAMES`；
+   - 标题一般为“页面名 | 品牌”；不要出现默认 `| Hexo` / `site-title` 为 `Hexo`；
+   - Hexo 生成的路由（首页 `/`、文章 `/2024/.../`、归档 `/archives/.../`）canonical 以 `/` 结尾；独立静态页面统一用带 `.html` 的路径；中文目录路径在 URL/canonical/sitemap 中使用 percent-encoding（如 `/vision%E6%96%B9%E6%A1%88%E8%B0%83%E7%A0%94/`）。
+4. **页面壳结构**：保留 `PrintStudio` / `DSOne` 页里的完整结构——`<head>` 中的 `/css/main.css`、`/lib/font-awesome/css/all.min.css`、`hexo-configurations` 脚本、noscript 样式；页头（Home / Archives）；侧栏 TOC；页脚；7 个主题脚本（`anime.min.js`、`velocity*.js`、`utils.js`、`motion.js`、`schemes/muse.js`、`next-boot.js`）。不要再引入 jQuery/Fancybox/旧 `css/style.css`。
+5. **TOC 与锚点**：`post-toc-wrap` 里每个 `href="#..."` 必须能在正文找到对应 `id="..."`；正文标题 id 可用英文 ASCII（PrintStudio 中英文页共用同一套 id），中英文两页结构保持镜像对应。`scripts/check_site.py` 会检查页内锚点和所有本地链接。
+6. **双语政策**：英文页与中文页互相提供语言切换链接；两页内容、日期同步更新。印刷类页面日期写作 `December 25, 2026` / `2026年12月25日` 这类明确格式。
+7. **隐私政策内容真实性**：内容必须对应 App 实际行为。修改 PrintStudio 前检查独立 App 仓库中的 `App/PrivacyInfo.xcprivacy`、`App/Info.plist`、`App/ProjectStore.swift`、`App/ExportService.swift`、`App/SettingsView.swift`、`App/OnboardingView.swift` 是否变化。**不要把其他 App 的第三方 SDK（Firebase/AdMob）条款复制到 PrintStudio**。
+8. **法律文本不要擅自合并/修改**：CandyMatch 有博客文章版与独立页版（独立页多 SDK 章节），Vision 有长文版与草稿版；改之前确认用户要改哪一份、是否需要同步，不要自行合并。其他 App 的既有法律条款也不要顺手改写。
+9. **新隐私页默认不加入首页/导航/归档**：与既有 App 政策页惯例一致，仅作为独立 URL 提供给 App Store；只有用户要求时才加导航或文章入口。
+10. **隐私页联系邮箱**：对外用 `yizhaorong@gmail.com`（`template/TermofUse.html` 例外，属于 ZAN GAMES LLC 模板，邮箱为 `zangames8899@gmail.com`）。
+11. **根目录运营文件不可随意动**：
+    - `app-ads.txt` 内容必须精确为 `google.com, pub-2979082957116467, DIRECT, f08c47fec0942fa0`（末尾单个换行）；
+    - `robots.txt` 保持 `User-agent: Google-adstxt` / `Disallow:`（给 AdMob 用），不要随意加全站拦截；目前故意不写 `Sitemap:` 行；
+    - `googled71e3b9859e99d7a.html` 是 Google Search Console 验证文件，文件名和内容不能动；
+    - `.nojekyll` 不能删；`404.html` 与 `sitemap.xml` 也不能随意删。
+12. **图片规范**：正文图片优先优化为 WebP（社交封面用 JPEG），必须保留动画图语义。所有 `<img>` 都需要非空 `alt`、`width`、`height`、`decoding="async"`；除首图外加 `loading="lazy"`。CSS 中已用 `.post-body img { height: auto; }` 保证等比缩放。`articles/images/objectTrack.webp` 是 55 帧动画（720×421，约 900 KB，`loop=0`，保留原帧时长），不要压成静态图或删帧。
+13. **新增/修改页面后的同步动作**：
+    - 若新增内容 HTML 页，把它加入 `sitemap.xml`（不要加入 404 和 Google 验证页）；
+    - 更新本文件第 3、4 节清单和文件计数；
+    - 运行 `python3 scripts/check_site.py`，通过后再提交。
+14. **提交与发布**：
     - 提交前先 `git status` / `git diff --stat`，确认只包含预期文件；
     - 提交到 `master` 并 `git push origin master`；
-    - 推送后 curl 线上 URL 校验（例如 `https://yizhaorong.github.io/<AppName>/Privacy.html`），确认 200 且标题/日期正确。
+    - 推送后等待约 40–70 秒，用 curl 校验线上 URL（返回 200；不存在的路径返回 404 且返回自定义 404 页面）。
 
-## 3. 页面与根目录入口（18 个文件）
+## 3. 页面与根目录入口（23 个文件）
 
-路径相对仓库根目录；URL 均为 `https://yizhaorong.github.io/...`。
+路径相对仓库根目录；URL 均为 `https://yizhaorong.github.io/...`。其中 16 个 HTML 为站点页面（15 个内容页 + 404），另有 1 个 Google 验证 HTML 和 6 个根目录配置/运营文件。
 
 | 文件 | 路由 / URL | 作用与注意 |
 |---|---|---|
-| `index.html` | `/` | 站点首页（Hexo 生成）。包含导航 Home/Archives、侧栏（作者 John Doe、2 posts），并渲染 2 篇文章全文：《常用命令》和《Privacy Policy》。修改文章内容时需同步这里。 |
+| `index.html` | `/` | 站点首页（Hexo 生成）。品牌 `Yizhaorong`；包含导航 Home/Archives、侧栏、2 篇文章全文：《常用命令》和《Privacy Policy》。修改文章内容时需同步这里。 |
 | `2024/11/18/cmd/index.html` | `/2024/11/18/cmd/` | 博客文章《常用命令》，永久链接页。开发命令/代码片段笔记（含 git、FFmpeg、WindVane 等）。 |
-| `2024/11/14/candymatch/index.html` | `/2024/11/14/candymatch/` | 博客文章《Privacy Policy》，CandyMatch（مسح الحلوى）英文隐私政策的旧版文章（9 节，无 SDK 章节）。首页/归档链接到此。文内含失效旧链接 `/2024/10/29/candymatch/`。 |
+| `2024/11/14/candymatch/index.html` | `/2024/11/14/candymatch/` | 博客文章《Privacy Policy》，CandyMatch 英文隐私政策的旧版文章（9 节，无 SDK 章节）。首页/归档链接到此。 |
 | `archives/index.html` | `/archives/` | 归档总页，列出 2 篇文章（2024-11-18 常用命令、2024-11-14 Privacy Policy）。 |
 | `archives/2024/index.html` | `/archives/2024/` | 2024 年归档页（Hexo 生成，仅含上述 2 篇）。 |
 | `archives/2024/11/index.html` | `/archives/2024/11/` | 2024 年 11 月归档页（同上）。 |
-| `CandyMatch/Privacy.html` | `/CandyMatch/Privacy.html` | CandyMatch（مسح الحلوى）独立英文隐私政策页。与博客文章版内容不同：独立页含 “Integration of the Following SDK Services”（Firebase、AdMob）章节；未挂导航。meta 仍是 example.com 默认值。注意其 AdMob 链接疑似写错（见第 5 节）。 |
-| `DSOne/Privacy.html` | `/DSOne/Privacy.html` | DSInOne（NAS All-in-one 应用）中文隐私政策页。涉及 NAS 地址/账号密码仅本地存储等说明；包含 Firebase、AdMob 隐私链接。未挂导航，meta 为默认值。 |
-| `DSOne/TermOfUse.html` | `/DSOne/TermOfUse.html` | DSInOne 中文使用条款页（免费+广告、服务可用性、云端服务边界等）。未挂导航，meta 为默认值。 |
-| `gaomercam/Privacy.html` | `/gaomercam/Privacy.html` | gaomercam-قمر 英文隐私政策页。未挂导航，meta 为默认值；文内有失效旧链接 `/2024/10/29/cgaomercam/`。 |
-| `template/TermofUse.html` | `/template/TermofUse.html` | 英文通用使用条款模板（主体 ZAN GAMES LLC，地址 BEIJING，联系邮箱 zangames8899@gmail.com）。未挂导航，meta 为默认值。 |
-| `PrintStudio/Privacy.html` | `/PrintStudio/Privacy.html` | **PrintStudio 英文隐私政策（当前正式主 URL，App Store Connect 填这个）**。品牌/metadata/canonical 正确；12 个 h2 章节；语言切换互链；最后更新/生效日期 2026-12-25。 |
+| `CandyMatch/Privacy.html` | `/CandyMatch/Privacy.html` | CandyMatch 独立英文隐私政策页。与博客文章版内容不同：独立页含 “Integration of the Following SDK Services”（Firebase、AdMob）章节；未挂导航。AdMob 隐私链接已修正为 Google 官方 `https://support.google.com/admob/answer/10107561`；章节编号已修正。 |
+| `DSOne/Privacy.html` | `/DSOne/Privacy.html` | DSInOne（NAS All-in-one 应用）中文隐私政策页。涉及 NAS 地址/账号密码仅本地存储等说明；包含 Firebase、AdMob 隐私链接。未挂导航。 |
+| `DSOne/TermOfUse.html` | `/DSOne/TermOfUse.html` | DSInOne 中文使用条款页（免费+广告、服务可用性、云端服务边界等）。未挂导航。 |
+| `gaomercam/Privacy.html` | `/gaomercam/Privacy.html` | gaomercam-قمر 英文隐私政策页。未挂导航；旧失效链接已改为指向本页。 |
+| `template/TermofUse.html` | `/template/TermofUse.html` | 英文通用使用条款模板（主体 ZAN GAMES LLC，地址 BEIJING，联系邮箱 zangames8899@gmail.com，品牌 ZAN GAMES）。未挂导航。 |
+| `PrintStudio/Privacy.html` | `/PrintStudio/Privacy.html` | **PrintStudio 英文隐私政策（当前正式主 URL，App Store Connect 填这个）**。12 个 h2 章节；语言切换互链；最后更新/生效日期 2026-12-25；社交 meta 完整。 |
 | `PrintStudio/Privacy-zh.html` | `/PrintStudio/Privacy-zh.html` | PrintStudio 简体中文隐私政策（`lang="zh-CN"`），与英文版逐段镜像，日期 2026年12月25日，语言切换互链。 |
-| `articles/vision.html` | `/articles/vision.html` | 技术长文《Vision方案调研》（苹果 Vision Framework 调研），含 15 张配图，正文以 `./images/<文件名>` 相对引用 `articles/images/`。有 TOC；未挂导航/归档；meta 默认值。 |
-| `vision方案调研/index.html` | `/vision方案调研/`（URL 会被编码） | 同主题的另一版/草稿页面（内容较简略），未挂导航；正文图片写成绝对路径 `/image-20241126172930223.png`，目前 404（见第 5 节）。 |
+| `articles/vision.html` | `/articles/vision.html` | 技术长文《Vision方案调研》（苹果 Vision Framework 调研），含 15 张配图，正文以 `./images/<文件名>` 相对引用 `articles/images/`；图片已转 WebP 并补全 `alt/width/height/loading/decoding`；社交封面为单独的 `vision-og.jpg`。有 TOC；未挂导航/归档。 |
+| `vision方案调研/index.html` | `/vision方案调研/`（URL 会被编码） | 同主题的另一版/草稿页面（内容较简略），未挂导航；正文图片已修复为 `/images/image-20241126172930223.webp`。 |
+| `404.html` | 任意不存在路径（GitHub Pages 返回 404 状态） | 自定义 404 页（主题一致、简体中文 + 英文提示、返回首页/归档按钮）；`noindex`，canonical 为 `/404.html`，不加入 sitemap；不要挂到导航。 |
 | `googled71e3b9859e99d7a.html` | `/googled71e3b9859e99d7a.html` | Google Search Console 站点验证文件，仅一行 `google-site-verification: googled71e3b9859e99d7a.html`。不是 Hexo 页面，不要改。 |
-| `app-ads.txt` | `/app-ads.txt` | AdMob app-ads.txt，内容 `google.com, pub-2979082957116467, DIRECT, f08c47fec0942fa0`。必须留在域名根目录。 |
-| `robots.txt` | `/robots.txt` | 给 AdMob 爬虫的 robots 规则：`User-agent: Google-adstxt` / `Disallow:`（允许抓取）。不是拦截全站。 |
+| `app-ads.txt` | `/app-ads.txt` | AdMob app-ads.txt，内容 `google.com, pub-2979082957116467, DIRECT, f08c47fec0942fa0`（单个末尾换行）。必须留在域名根目录。 |
+| `robots.txt` | `/robots.txt` | 给 AdMob 爬虫的 robots 规则：`User-agent: Google-adstxt` / `Disallow:`（允许抓取）。不是拦截全站；结尾换行。 |
+| `sitemap.xml` | `/sitemap.xml` | 手工维护的站点地图，当前包含全部 15 个内容页 canonical URL；不含 `404.html`、Google 验证页、AGENTS/脚本等。新增内容页时必须同步。 |
+| `.nojekyll` | —（GitHub Pages 内部标记文件，不作为页面） | 空文件，禁用 Jekyll 处理，确保纯静态原样发布。 |
+| `.gitignore` | — | 忽略 `.DS_Store`、`Thumbs.db`，避免 macOS 杂项进入仓库。 |
+| `AGENTS.md` | `/AGENTS.md`（DSH 自动读取） | 本维护指南，不属于站点页面；`.nojekyll` 后不再生成 `AGENTS.html`。 |
+| `scripts/check_site.py` | `/scripts/check_site.py`（仅作维护脚本） | 仅用 Python 标准库的站点校验脚本；用法与检查项见第 4.7 节、第 7 节。 |
 
-## 4. 静态资源全量清单（53 个文件）
+## 4. 静态资源全量清单（34 个站点资源 + 1 个维护脚本）
 
-### 4.1 `articles/images/` — Vision 长文配图（16 个）
+### 4.1 `articles/images/` — Vision 长文配图（16 个：15 WebP + 1 JPEG 封面）
 
-除标注外，均被 `articles/vision.html` 通过 `./images/...` 引用。
+除 `vision-og.jpg` 外，均被 `articles/vision.html` 通过 `./images/...` 引用。原 15 张正文图由约 19.3 MB 优化为约 1.72 MB（另有 45 KB 社交封面）；均已在 HTML 中写明 `width`/`height`（下表尺寸即当前属性值）。
 
-| 文件 | 作用 / 状态 |
-|---|---|
-| `articles/images/WWDC19-222-cat.png` | Vision 文章开头示例图（WWDC19 猫图） |
-| `articles/images/catAndDogDetectors.png` | 猫狗检测器示例 |
-| `articles/images/faceDetection.png` | 人脸检测示例 |
-| `articles/images/faceLandmarks.png` | 人脸特征点示例 |
-| `articles/images/humanDetector.png` | 人体检测示例 |
-| `articles/images/objectTrack.png` | 对象跟踪示例 |
-| `articles/images/performance.png` | 性能数据图 |
-| `articles/images/qrcode.png` | 二维码/条形码检测示例 |
-| `articles/images/rectangleDetection.png` | 矩形检测示例 |
-| `articles/images/structGraph.png` | Vision 结构图 |
-| `articles/images/textDetection.png` | 文本检测示例 |
-| `articles/images/vision_flow.png` | Vision 流程图 |
-| `articles/images/image-20241217173211850.png` | 文章内截图 1 |
-| `articles/images/image-20241217173506368.png` | 文章内截图 2 |
-| `articles/images/image-20241217173754964.png` | 文章内截图 3 |
-| `articles/images/image-20241217164508139.png` | **未被任何页面引用**（冗余/候选截图） |
+| 文件 | 尺寸 / 体积 | 作用 / 状态 |
+|---|---|---|
+| `articles/images/WWDC19-222-cat.webp` | 1600×276，46.6K | 开头 WWDC 图片相似度示例图（首图，未加 lazy） |
+| `articles/images/catAndDogDetectors.webp` | 1600×905，103.0K | 猫狗检测器示例 |
+| `articles/images/faceDetection.webp` | 1224×676，37.5K | 人脸检测示例 |
+| `articles/images/faceLandmarks.webp` | 1600×893，67.3K | 人脸特征点示例 |
+| `articles/images/humanDetector.webp` | 1600×902，56.9K | 人体检测示例 |
+| `articles/images/objectTrack.webp` | 720×421，约 900K | **动画图**：55 帧，`loop=0`，保留原帧时长；不要转静态或改坏帧时长 |
+| `articles/images/performance.webp` | 1600×956，48.3K | 性能数据图（无损 WebP） |
+| `articles/images/qrcode.webp` | 1302×722，21.7K | 二维码/条形码检测示例 |
+| `articles/images/rectangleDetection.webp` | 1272×696，84.4K | 矩形检测示例 |
+| `articles/images/structGraph.webp` | 1600×735，89.4K | Vision 结构图（无损 WebP） |
+| `articles/images/textDetection.webp` | 1350×732，31.5K | 文本检测示例 |
+| `articles/images/vision_flow.webp` | 1600×2402，75.8K | Vision 流程图（无损 WebP） |
+| `articles/images/image-20241217173211850.webp` | 1600×960，61.4K | 文章内效果截图（人脸） |
+| `articles/images/image-20241217173506368.webp` | 1600×866，63.4K | 文章内效果截图（人体） |
+| `articles/images/image-20241217173754964.webp` | 1600×986，71.2K | 文章内效果截图（图片重点） |
+| `articles/images/vision-og.jpg` | 1200×207，45.3K | 文章唯一社交分享封面（`og:image` / `twitter:image`） |
 
-### 4.2 `css/` — 样式与旧资源（3 个）
-
-| 文件 | 作用 / 状态 |
-|---|---|
-| `css/main.css` | 当前 NexT Muse 主题主样式，被除 Google 验证文件外的全部 HTML 页面以 `/css/main.css` 加载。改它会影响全站。 |
-| `css/style.css` | 旧主题遗留 CSS，**未被任何页面引用**（仅出现在未使用的 jQuery 文件中）。不要误改当样式入口。 |
-| `css/images/banner.jpg` | 旧主题横幅图，**未使用**。 |
-
-### 4.3 `fancybox/` — 可选图片灯箱（2 个）
+### 4.2 `css/` — 样式（1 个）
 
 | 文件 | 作用 / 状态 |
 |---|---|
-| `fancybox/jquery.fancybox.min.css` | Fancybox 样式，NexT 可选功能资源，当前页面未加载。 |
-| `fancybox/jquery.fancybox.min.js` | Fancybox 脚本，当前未加载。 |
+| `css/main.css` | 当前 NexT Muse 主题主样式，被除 Google 验证文件外的全部 HTML 页面以 `/css/main.css` 加载。改它会影响全站。已在全局图片规则后追加 `.post-body img { height: auto; }`，避免带 `width/height` 属性的图片被拉伸。 |
 
-### 4.4 `images/` — 站点图标与占位图（14 个）
+### 4.3 `images/` — 站点图标与配图（6 个）
 
 | 文件 | 作用 / 状态 |
 |---|---|
@@ -114,19 +128,11 @@
 | `images/favicon-32x32-next.png` | 32×32 favicon，所有页面引用。 |
 | `images/logo.svg` | Safari mask-icon 站点 logo，所有页面 `<link rel="mask-icon">` 引用。 |
 | `images/avatar.gif` | 默认作者头像，仅作为首页和两篇文章页的 `<meta itemprop="image">` 占位引用。 |
-| `images/algolia_logo.svg` | 仅被未启用的 `js/algolia-search.js` 引用，当前无页面使用。 |
-| `images/cc-by.svg` | Creative Commons BY 许可图标，未使用（主题版权许可功能未启用）。 |
-| `images/cc-by-nc.svg` | CC BY-NC 图标，未使用。 |
-| `images/cc-by-nc-nd.svg` | CC BY-NC-ND 图标，未使用。 |
-| `images/cc-by-nc-sa.svg` | CC BY-NC-SA 图标，未使用。 |
-| `images/cc-by-nd.svg` | CC BY-ND 图标，未使用。 |
-| `images/cc-by-sa.svg` | CC BY-SA 图标，未使用。 |
-| `images/cc-zero.svg` | CC0 图标，未使用。 |
-| `images/image-20241126172930223.png` | Vision 页面大图（约 638KB，内容与 `vision方案调研/` 下同名文件一致）。目前 `vision方案调研/index.html` 错引用成 `/image-...png` 导致 404；文件本身在这里。 |
+| `images/image-20241126172930223.webp` | Vision 草稿页配图（1474×972，46.8K，原 638KB PNG 已压缩）；同时作为该页 `og:image` / `twitter:image`，不要删。 |
 
-### 4.5 `js/` — 主题脚本与遗留脚本（10 个）
+### 4.4 `js/` — 主题脚本（4 个）
 
-所有正文页面（Home/文章/各独立页）都加载：`motion.js`、`next-boot.js`、`schemes/muse.js`、`utils.js`（另有 `lib/` 下 3 个脚本，共 7 个 `<script src>`）。页面中**没有** jQuery 脚本标签。
+所有正文页面（Home/文章/各独立页）都加载：`motion.js`、`next-boot.js`、`schemes/muse.js`、`utils.js`（另有 `lib/` 下 3 个脚本，页面共 7 个 `<script src>`）。页面中**没有** jQuery 脚本标签。
 
 | 文件 | 作用 / 状态 |
 |---|---|
@@ -134,14 +140,8 @@
 | `js/motion.js` | NexT 动画/过渡控制（Velocity 序列等），所有页面加载。 |
 | `js/next-boot.js` | NexT 启动引导（事件、刷新、motion 初始化），所有页面加载。 |
 | `js/schemes/muse.js` | 当前使用的 Muse 方案脚本（侧栏展开/收起、TOC 指示等），所有页面加载。 |
-| `js/schemes/pisces.js` | 备用 Pisces 方案脚本，当前方案为 Muse，未加载。 |
-| `js/bookmark.js` | 可选阅读进度/书签功能，未启用、未加载。 |
-| `js/algolia-search.js` | Algolia 搜索功能脚本，未启用、未加载。 |
-| `js/local-search.js` | 本地搜索功能脚本，未启用、未加载。 |
-| `js/script.js` | 旧主题搜索/分享/图片灯箱交互脚本（依赖 jQuery），未加载。 |
-| `js/jquery-3.6.4.min.js` | 遗留 jQuery 3.6.4 库，未加载。 |
 
-### 4.6 `lib/` — 主题依赖库（7 个）
+### 4.5 `lib/` — 主题依赖库（7 个）
 
 | 文件 | 作用 / 状态 |
 |---|---|
@@ -153,102 +153,142 @@
 | `lib/font-awesome/webfonts/fa-regular-400.woff2` | Font Awesome regular 图标字体。 |
 | `lib/font-awesome/webfonts/fa-solid-900.woff2` | Font Awesome solid 图标字体。 |
 
-### 4.7 `vision方案调研/` 图片（1 个）
+### 4.6 其他目录
 
-| 文件 | 作用 / 状态 |
-|---|---|
-| `vision方案调研/image-20241126172930223.png` | `vision方案调研/index.html` 配图的同目录副本，与 `images/image-20241126172930223.png` SHA-256 完全相同；因页面写错路径，目前两个文件都未被正确引用。 |
+- `vision方案调研/` 现在只有 `index.html`（重复图片副本已删除）。
+- 已删除的遗留/未使用资源：`css/style.css`、`css/images/banner.jpg`、`fancybox/` 两文件、旧 JS（`js/script.js`、`js/jquery-3.6.4.min.js`、`js/algolia-search.js`、`js/local-search.js`、`js/bookmark.js`、`js/schemes/pisces.js`）、`images/algolia_logo.svg`、7 个 `images/cc-*.svg`、旧 PNG 图片（含未引用的 `articles/images/image-20241217164508139.png`、重复的 `vision方案调研/image-20241126172930223.png` 等）。不要在页面里重新引用它们。
 
-### 4.8 本文件
+### 4.7 `scripts/` — 维护脚本（1 个）
 
 | 文件 | 作用 |
 |---|---|
-| `AGENTS.md` | 本维护指南。DSH 会在打开此仓库作为工作目录时自动读取（项目根目录以 `.git` 识别）。不属于站点页面。 |
+| `scripts/check_site.py` | 站点静态校验脚本，仅依赖 Python 标准库。在仓库根目录运行 `python3 scripts/check_site.py`，检查：所有 HTML 页面的本地链接/资源/图片是否存在、页内 `#锚点` 是否有对应 `id`、`<img>` 是否有非空 `alt` 与合法 `width`/`height`、`title`/`description`/`og:*`/`canonical`/`lang` 是否完整一致、是否残留 `example.com`/`John Doe`/Hexo 占位、根目录运营文件内容与换行、`sitemap.xml` 是否完整覆盖内容页，以及超大图片提示（>1MB）。通过退出码 0；有问题列明位置并退出 1。 |
 
-## 5. 已知遗留问题（截至 2026-12-26，均未在本轮修复）
+## 5. 已知遗留事项与本次已完成优化（截至 2026-12-26）
 
-1. **404 图片**：`vision方案调研/index.html` 写的是 `<img src="/image-20241126172930223.png">`，线上 404。修复可改为 `src="/images/image-20241126172930223.png"` 或相对路径 `image-20241126172930223.png`；同时可考虑删掉重复副本。
-2. **失效旧链接（线上 404）**：
-   - `index.html`、`2024/11/14/candymatch/index.html`：`https://yizhaorong.github.io/2024/10/29/candymatch/`
-     （当前文章实际地址为 `/2024/11/14/candymatch/`，独立页为 `/CandyMatch/Privacy.html`）
-   - `gaomercam/Privacy.html`：`https://yizhaorong.github.io/2024/10/29/cgaomercam/`（正确目标需确认）
-3. **疑似写错的隐私链接**：`CandyMatch/Privacy.html` 中 “AdMob Privacy Policy” 指向 `https://idealab.alibaba-inc.com/ideaTalk`（阿里内部/无关页面）；应确认后改为 Google 官方 AdMob 隐私说明链接。
-4. **旧页面默认元信息**：除 `PrintStudio/` 两页外，其他页面仍是 `http://example.com/...` 的 canonical/`og:url`、`John Doe` 作者、`Hexo` 站点名，中文页 `DSOne` 仍是 `lang="en"`。可以后续统一修，但改动会影响全站 SEO/展示，需用户确认。
-5. **内容重复/版本分叉**：
+### 本次已完成的优化
+
+1. **旧页面元信息统一（13 个页面）**：首页、3 个归档页、2 篇博客文章、CandyMatch / DSOne（2 页）/ gaomercam / template 政策页、`articles/vision.html`、`vision方案调研/index.html`：
+   - `http://example.com` → `https://yizhaorong.github.io`；`CONFIG.hostname` → `yizhaorong.github.io`；
+   - 品牌替换掉 `John Doe` / `Hexo` 占位（博客页 `Yizhaorong`，独立页按 App 品牌）；
+   - 修正 `lang` / `CONFIG.page.lang` / `og:locale`（英文 `en`/`en_US`，中文 `zh-CN`/`zh_CN`）；
+   - 填写真实 canonical / `og:url`（独立页带 `.html`，文章/归档带尾斜杠）；补充 `meta description` / `og:description`；版权年份更新为 2026。
+2. **链接与文案修复**：
+   - 首页与 CandyMatch 博客文章里的失效链接 `/2024/10/29/candymatch/` → `/2024/11/14/candymatch/`；
+   - `gaomercam/Privacy.html` 旧失效链接 `/2024/10/29/cgaomercam/` → `/gaomercam/Privacy.html`；
+   - `CandyMatch/Privacy.html`：AdMob 隐私链接改为 Google 官方说明；自链接补 `.html`；第 3/5 节正文编号与标题同步；
+   - 3 个 CandyMatch 页面与 gaomercam 页的 `1th` 改为 `1st`；`app-ads.txt`、`robots.txt` 保证末尾换行。
+3. **Vision 图片性能优化**：
+   - `articles/vision.html` 的 15 张正文 PNG 全部转为 WebP，大图缩到最大宽 1600px（动画图 720×421）；正文图从约 19.3 MB 降至约 1.72 MB；
+   - `objectTrack` 实际为 GIF 动画，已转为动画 WebP（55 帧、loop=0、保留帧时长）；
+   - 所有正文图补全描述性 `alt`、`width`/`height`、`decoding="async"`，首图外增加 `loading="lazy"`；CSS 加 `.post-body img { height: auto; }`；
+   - 15 个重复 `og:image` / `twitter:image` 合并为一个 `vision-og.jpg` 封面，`twitter:card` 改为 `summary_large_image`；
+   - `vision方案调研/index.html` 坏图修复为 `/images/image-20241126172930223.webp`（原 PNG 638KB → WebP 46.8KB），并删除重复副本。
+4. **资源清理**：删除 35 个不再引用的旧资源/重复图片/未引用图片（详见 4.6），不影响现有页面功能。
+5. **站点维护增强**：
+   - 新增 `404.html`（主题一致、双语提示、noindex、返回首页/归档）；
+   - 新增 `sitemap.xml`（15 个内容页 URL）；
+   - 新增 `.nojekyll`、`.gitignore`；
+   - 新增 `scripts/check_site.py`，提交前一键校验；本文件同步更新清单/规则/验证流程。
+
+### 仍存在的遗留事项 / 边界
+
+1. **内容版本分叉**：
    - CandyMatch 政策有博客文章版（`2024/11/14/candymatch/index.html`，无 SDK 章节）与独立页版（`CandyMatch/Privacy.html`，含 SDK 章节），内容不一致；改之前先确认用户要改哪一份、是否需要同步。
-   - Vision 调研有长文版（`articles/vision.html`，图文完整）与草稿版（`vision方案调研/index.html`，无图有效引用、较简略），内容不一致。
-6. **未使用资源**：`css/style.css`、`css/images/banner.jpg`、`fancybox/`、`js/script.js`、`js/jquery-3.6.4.min.js`、`js/algolia-search.js`、`js/local-search.js`、`js/bookmark.js`、`js/schemes/pisces.js`、`images/algolia_logo.svg`、7 个 CC 图标、`articles/images/image-20241217164508139.png` 等。删除不影响当前页面，但未经用户同意不要清理。
-7. **缺少**：`404.html`、`sitemap.xml`、`CNAME`、`.nojekyll`。当前不阻断访问，按需再加。
-8. **没有 `README.md` 或源工程**；修改 HTML 时注意保持与模板一致的标签闭合和编码（UTF-8）。
+   - Vision 调研有长文版（`articles/vision.html`，图文完整）与草稿版（`vision方案调研/index.html`，较简略），内容不一致；不要自行合并。
+2. **没有 Hexo 源工程**：首页/文章/归档/侧栏计数是手工同步的生成产物，改动时容易遗漏（例如文章数 `2 posts`、首页全文、归档列表）；只修隐私页/独立页时不要动博客文章体系。
+3. **没有自定义域名**：当前没有 `CNAME`，站点固定在 `https://yizhaorong.github.io/`；若以后绑定自定义域名，必须同时更新全部页面的 canonical/`og:url`、`sitemap.xml`，以及 `scripts/check_site.py` 顶部的 `BASE_HOST` / `BASE_URL`。
+4. **外部链接不做联网校验**：`scripts/check_site.py` 只检查本地链接与本站绝对链接；第三方 URL 是否有效需人工/curl 验证。
+5. **`robots.txt` 刻意极简**：当前只有 `User-agent: Google-adstxt` / `Disallow:`，未添加通用 `User-agent: *` 或 `Sitemap:` 行，避免影响 AdMob 抓取；如要改需谨慎并确认不破坏 app-ads.txt 验证。
+6. 旧可选功能（搜索 Algolia/local-search、Fancybox、Pisces、jQuery、阅读进度等）资源已删除且页面本来也未启用；未来如需启用需重新引入资源并更新 HTML。
 
 ## 6. 常见维护任务
 
 ### 新增一个 App 的隐私政策
 
-1. 从 `PrintStudio/Privacy.html`、`PrintStudio/Privacy-zh.html` 复制壳；新建目录 `<AppName>/`。
-2. 全局替换并核对：`title`、`meta description`、`og:title`、`og:url`、`og:description`、`og:locale`、`article:*`、`link rel=canonical`、`page-configurations` 的 `lang`、侧栏 TOC 文案与链接、`CONFIG` 里的品牌信息。
-3. 写明 `Last Updated` / `Effective Date`、语言切换链接（`/PrintStudio/...` 模板中换成新路径）、联系邮箱 `yizhaorong@gmail.com`。
-4. 更新第 3 节页面清单。
-5. 本地校验后 commit + push，等待部署并 curl 验证。
+1. 从 `PrintStudio/Privacy.html`、`PrintStudio/Privacy-zh.html` 复制壳；新建目录 `<AppName>/`（不要复用现有 App 目录）。
+2. 全局替换并核对：`title`、`meta description`、`og:title`、`og:url`、`og:description`、`og:site_name`、`og:locale`、`article:*`、`link rel=canonical`、`page-configurations` 的 `lang`、`CONFIG` 里的品牌信息、站点头部/侧栏作者/版权作者；去掉任何旧品牌/`Alt` 残留。
+3. 核对 TOC 链接与正文 `id` 一一对应；语言切换互链；日期格式与联系邮箱 `yizhaorong@gmail.com`。
+4. 把新页面的 canonical URL 加入 `sitemap.xml`；更新本文件第 3、4 节清单与总数。
+5. 运行 `python3 scripts/check_site.py` 通过后 commit + push，等待部署并 curl 验证 200。
 
 ### 修改 PrintStudio 隐私政策
 
 1. 对照独立 App 仓库：`App/PrivacyInfo.xcprivacy`、`App/Info.plist`、`App/ProjectStore.swift`、`App/ExportService.swift`、`App/SettingsView.swift`、`App/OnboardingView.swift`。
 2. 同时修改 `PrintStudio/Privacy.html` 和 `PrintStudio/Privacy-zh.html`，更新两页日期。
-3. 保持核心事实：完全本地运行；无账号/网络/广告/分析/追踪/第三方 SDK；不收集个人数据（App Store 可申报 Data Not Collected）；图片经系统选择器导入并重新编码去掉 Exif/XMP/IPTC 等元数据；数据只存本机沙盒；Clear Exports / Reset All Data 可删本地数据；分享和 AirPrint 由用户主动发起；联系邮箱 `yizhaorong@gmail.com`。
+3. 保持核心事实与 App 一致：完全本地运行；无账号/网络/广告/分析/追踪/第三方 SDK；不收集个人数据（App Store 可申报 Data Not Collected）；图片经系统选择器导入并重新编码去掉 Exif/XMP/IPTC 等元数据；数据只存本机沙盒；Clear Exports / Reset All Data 可删本地数据；分享和 AirPrint 由用户主动发起；联系邮箱 `yizhaorong@gmail.com`。
 4. 若 App 新增了网络、云同步、第三方 SDK 或权限，必须同步改写两页政策及 App Store 隐私申报，不要继续沿用“不收集/无 SDK”表述。
+5. 不要改文件名；运行 `python3 scripts/check_site.py` 并 commit + push。
 
 ### 修改博客文章 / 首页 / 归档
 
 - 文章正文在 `2024/<MM>/<DD>/<slug>/index.html`，但首页 `index.html` 也包含两篇文章的全文；改文章要同步首页。
 - 归档页列出 2 篇文章及日期；若改标题/日期/新增文章，需要同步 `archives/index.html`、`archives/2024/index.html`、`archives/2024/11/index.html` 以及各页面侧栏的 `2 posts` 计数、文章链接。
-- 这类同步是手工模拟 Hexo 输出，容易遗漏；若只是修隐私页/独立页，不要动博客文章体系。
+- 这类同步是手工模拟 Hexo 输出，容易遗漏；若只是修隐私页/独立页，不要动博客文章体系。改完运行 `python3 scripts/check_site.py`。
 
-### 修复 Vision 页面图片
+### 维护 Vision 页面图片
 
-- 最直接：把 `vision方案调研/index.html` 的 `src="/image-20241126172930223.png"` 改为 `src="/images/image-20241126172930223.png"`（或 `src="image-20241126172930223.png"`）。
-- 确认用户是否保留两份重复图片；不要擅自删除。
+- 生成优化图可用本机 `/opt/homebrew/bin/cwebp`、Python Pillow 或 ffmpeg；大图最大宽 1600px；文本/图表可无损 WebP，截图可用质量 86–90。
+- **动画图**：`articles/images/objectTrack.webp` 是由原 GIF 转出的动画 WebP，必须保留全部 55 帧、`loop=0` 和原帧时长；可用 `/opt/homebrew/bin/webpmux -info articles/images/objectTrack.webp` 验证（应显示 `Number of frames: 55`、`Loop Count : 0` 及每帧 duration）。不要用静态转码覆盖。
+- 更新 `articles/vision.html` 中的 `<img>` 时同步改 `src`、`alt`、`width`/`height`；首图不加 `loading="lazy"`，其余加 `loading="lazy"`，全部加 `decoding="async"`。
+- 社交封面只保留一个 `articles/images/vision-og.jpg`，不要恢复为 15 个 `og:image`。
+- 若替换/删除图片，先 `grep` 确认无引用再删旧文件，更新本文件清单，并运行 `python3 scripts/check_site.py`。
+- 草稿页 `vision方案调研/index.html` 配图指向 `/images/image-20241126172930223.webp`，不要改回旧 PNG 路径。
+
+### 维护 404 / sitemap
+
+- `404.html` 必须保留 `noindex`、canonical 指向 `/404.html`，不要加入 sitemap 或导航；GitHub Pages 会自动把它用于不存在的路径并返回 HTTP 404。
+- 新增/删除内容页面时，同步更新 `sitemap.xml`；`scripts/check_site.py` 会核对 sitemap 与所有内容页 canonical URL 是否完全一致。
+- 根目录运营文件（`app-ads.txt`、`robots.txt`、`googled71e3b9859e99d7a.html`）不要改动内容，除非用户明确要求并确认影响。
 
 ## 7. 验证清单
 
 在仓库根目录执行：
 
 ```bash
-# 本地预览
+# 1) 一键静态校验（优先，提交前必跑）
+python3 scripts/check_site.py
+# 当前通过输出示例：
+# 通过：检查 16 个 HTML 页面、632 个本地引用、16 张图片，sitemap 共 15 个 URL。
+
+# 2) 可选本地预览
 python3 -m http.server 8000
 # 另开终端检查
 curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8000/PrintStudio/Privacy.html
-
-# 结构与锚点校验（示例）
-python3 - <<'PY'
-import re
-from pathlib import Path
-for f in ['PrintStudio/Privacy.html', 'PrintStudio/Privacy-zh.html']:
-    s = Path(f).read_text()
-    ids = set(re.findall(r'id="([^"]+)"', s))
-    toc = re.findall(r'class="nav-link" href="#([^"]+)"', s)
-    assert all(x in ids for x in toc), (f, [x for x in toc if x not in ids])
-    print(f, 'OK', len(toc), 'anchors')
-PY
-
-# 提交与推送
-git status --short
-git diff --stat
-git add <files>
-git commit -m "..."
-git push origin master
-
-# 推送后等待 Pages 部署，验证线上 URL
-for u in \
-  https://yizhaorong.github.io/PrintStudio/Privacy.html \
-  https://yizhaorong.github.io/PrintStudio/Privacy-zh.html; do
-  curl -s -o /dev/null -w "$u -> %{http_code}\n" "$u"
-done
 ```
 
 检查项：
+
 - HTML 标签闭合、无编码乱码；标题/正文/日期正确；
-- 新页面 `canonical`、`og:url` 是真实 `https://yizhaorong.github.io/...`，没有 `example.com`；
-- TOC 所有锚点有对应正文 `id`，语言切换链接有效；
-- 页面引用的 `/css/main.css`、图标、7 个主题脚本返回 200；
-- 线上最终 200，线上正文与本地一致。
+- 新页面 `canonical`、`og:url` 是真实 `https://yizhaorong.github.io/...`，没有 `example.com` / `John Doe` / `Hexo` 占位；
+- TOC 所有锚点有对应正文 `id`；语言切换链接有效；所有本地链接/图片/CSS/JS 存在；
+- 页面引用的 `/css/main.css`、图标、7 个主题脚本返回 200；图片有 `alt`、合法 `width`/`height`；
+- `app-ads.txt` 精确内容与末尾换行、`robots.txt` 的 `Google-adstxt` 规则、Google 验证文件存在；
+- 线上最终 200，线上正文与本地一致；不存在的路径返回 404 且为自定义 `404.html`。
+
+提交与推送：
+
+```bash
+git status --short
+git diff --stat
+git add -A
+git commit -m "docs: update site content and maintenance checks"
+git push origin master
+
+# 推送后等待约 40–70 秒再验证
+for u in \
+  https://yizhaorong.github.io/ \
+  https://yizhaorong.github.io/PrintStudio/Privacy.html \
+  https://yizhaorong.github.io/PrintStudio/Privacy-zh.html \
+  https://yizhaorong.github.io/articles/vision.html \
+  https://yizhaorong.github.io/articles/images/objectTrack.webp \
+  https://yizhaorong.github.io/sitemap.xml \
+  https://yizhaorong.github.io/app-ads.txt \
+  https://yizhaorong.github.io/robots.txt; do
+  curl -s -o /dev/null -w "$u -> %{http_code}\n" "$u"
+done
+
+# 自定义 404 验证（状态码应为 404，且响应体包含页面不存在/404）
+curl -s -o /dev/null -w '404 status -> %{http_code}\n' https://yizhaorong.github.io/this-page-does-not-exist
+curl -s https://yizhaorong.github.io/this-page-does-not-exist | grep -o '页面不存在\|404' | head
+```
