@@ -28,7 +28,7 @@
 <meta property="og:description" content="Privacy Policy for PrintStudio. PrintStudio works entirely on your device. We do not collect, track, sell, or share your personal data.">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-25T12:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-25T12:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-27T12:00:00.000Z">
 <meta property="article:author" content="PrintStudio">
 <meta name="twitter:card" content="summary">
 
@@ -169,8 +169,9 @@
       
       <div class="post-body">
           <h1 id="PrintStudio-Privacy-Policy"><a href="#PrintStudio-Privacy-Policy" class="headerlink" title="PrintStudio Privacy Policy"></a>PrintStudio Privacy Policy</h1>
-<p><strong>Last Updated:</strong> December 25, 2026<br><strong>Effective Date:</strong> December 25, 2026</p>
+<p><strong>Last Updated:</strong> December 27, 2026<br><strong>Effective Date:</strong> December 27, 2026</p>
 <p><strong>Languages:</strong> <a href="/PrintStudio/Privacy.html">English</a> | <a href="/PrintStudio/Privacy-zh.html">简体中文</a></p>
+<p><strong>PrintStudio:</strong> <a href="/PrintStudio/">Home</a> | <a href="/PrintStudio/Support.html">Support</a></p>
 <p>PrintStudio ("PrintStudio", "the App", "we", "us", or "our") is a photo layout and printing application for iPhone and iPad. This Privacy Policy explains how we handle information when you download, install, or use PrintStudio. By using the App, you acknowledge that you have read and understood this Privacy Policy.</p>
 <p><strong>In short:</strong> PrintStudio works entirely on your device. We do not require an account, we do not operate servers that collect your data, and we include no advertising, analytics, tracking, or crash-reporting SDKs. We do not collect, use, sell, rent, or share your personal data.</p>
 
@@ -179,6 +180,7 @@
 <li>We do not collect personal identifiers such as your name, email address, phone number, mailing address, account ID, or advertising identifier.</li>
 <li>We do not collect location data, contacts, health or fitness data, financial information, browsing history, search history, usage data, diagnostics, or advertising data.</li>
 <li>We do not track you across apps or websites, do not use App Tracking Transparency or IDFA, and do not sell or share personal data with data brokers.</li>
+<li>We do not collect the photos or files you import, capture with the camera, create, export, or share. They are processed and stored only locally on your device.</li>
 <li>PrintStudio has no user accounts, no login, no cloud sync, and no server-side storage.</li>
 <li>The App's privacy manifest declares no tracking and no collected data types. In App Store Connect, PrintStudio is designed to be declared as <strong>Data Not Collected</strong>.</li>
 </ul>
@@ -186,27 +188,27 @@
 <h2 id="Information-Processed-on-Your-Device"><a href="#Information-Processed-on-Your-Device" class="headerlink" title="Information Processed on Your Device"></a>Information Processed on Your Device</h2>
 <p>To provide its features, PrintStudio processes the following information <strong>only locally on your device</strong>. It is never transmitted to us:</p>
 <ul>
-<li><strong>Photos and images</strong> that you explicitly select through Apple's system photo picker (PhotosPicker) or Files picker (up to 10 images per import).</li>
-<li><strong>Project data</strong> such as paper size, orientation, margins, layout items, photo positions and crops, calibration scale, cut marks, and related settings.</li>
+<li><strong>Photos and images</strong> that you explicitly select through Apple's system photo picker (PhotosPicker) or Files picker, that you capture using the Camera option when you choose it, or that you add as page background images.</li>
+<li><strong>Project data</strong> such as paper size, orientation, margins, multi-page layouts, templates, page decorations (background colors and images, borders, and corner radius), photo positions, crops, clip regions and rotation, output options, calibration scale, cut marks, and related settings.</li>
 <li><strong>Printer profiles and custom paper presets</strong> that you create.</li>
 <li><strong>App preferences</strong> such as appearance, onboarding completion status, and similar settings stored in UserDefaults.</li>
-<li><strong>Exported files</strong> in PDF, PNG, and JPEG formats that you choose to create.</li>
+<li><strong>Exported files</strong> in PDF, PNG, JPEG, HEIC, and TIFF formats that you choose to create.</li>
 </ul>
-<p>This information is stored in the App's sandbox on your device (including the Application Support/PrintStudio directory, UserDefaults, and the Exports folder). If you enable iCloud Backup, computer backups, or other device backups, your device backup may include App data; those backups are controlled by you and by Apple, not by us.</p>
+<p>This information is stored in the App's sandbox on your device (including the Application Support/PrintStudio directory, UserDefaults, local image storage, and the Exports folder). Photos captured with the camera are re-encoded and kept only in the App's local image storage; they are not added to your Photos library. If you enable iCloud Backup, computer backups, or other device backups, your device backup may include App data; those backups are controlled by you and by Apple, not by us.</p>
 
 <h2 id="Photos-and-Metadata"><a href="#Photos-and-Metadata" class="headerlink" title="Photos and Metadata"></a>Photos and Metadata</h2>
-<p>PrintStudio accesses only the photos and files that you explicitly select using Apple's system pickers. The App does not request or access your entire photo library, camera, microphone, or location.</p>
-<p>When you import an image, PrintStudio re-encodes it and removes metadata segments such as Exif, XMP, IPTC, and comments. Location (GPS) and camera details are not saved to the App's storage. Your original photos in the Photos library or Files are not modified or deleted.</p>
+<p>PrintStudio accesses only the photos and files that you explicitly select using Apple's system photo picker or Files picker, and accesses the camera only when you choose the Camera option and grant camera permission. The App does not scan or access your entire photo library, and does not request access to your microphone or location. If camera access is unavailable or denied, you can still import images using the system photo picker or Files picker.</p>
+<p>When you import an image, including a photo captured with the camera, PrintStudio re-encodes it and removes metadata segments such as Exif, XMP, IPTC, and comments. Location (GPS) and camera details are not saved to the App's storage. Your original photos in the Photos library or Files are not modified or deleted, and photos you take with the camera are not written to your Photos library.</p>
 
 <h2 id="Exports-Sharing-and-Printing"><a href="#Exports-Sharing-and-Printing" class="headerlink" title="Exports, Sharing, and Printing"></a>Exports, Sharing, and Printing</h2>
-<p>Exported PDF, PNG, and JPEG files are saved in the App's local Exports folder until you share, print, or delete them. Sharing uses Apple's system share sheet, and printing uses Apple's AirPrint or system print services.</p>
+<p>Exported PDF, PNG, JPEG, HEIC, and TIFF files are saved in the App's local Exports folder until you share, print, or delete them. Sharing uses Apple's system share sheet, and printing uses Apple's AirPrint or system print services.</p>
 <p>When you choose to share or print, the selected files are passed to the destination you choose, such as another app, a cloud service, or a printer. Those third parties handle the files under their own privacy policies. We do not receive, store, or control that transmission. AirPrint sends print jobs directly to a printer on your local network or Wi-Fi and does not route them through our servers.</p>
 
 <h2 id="Local-Storage-Retention-and-Deletion"><a href="#Local-Storage-Retention-and-Deletion" class="headerlink" title="Local Storage, Retention, and Deletion"></a>Local Storage, Retention, and Deletion</h2>
 <p>All information processed by PrintStudio is stored locally on your device. We do not retain any data on servers. You can manage local data in the App's Settings:</p>
 <ul>
 <li><strong>Clear Exports</strong> removes exported files from the App's Exports folder while keeping projects and imported photos.</li>
-<li><strong>Reset All Data</strong> permanently removes saved projects, imported photos, custom presets, printer profiles, and exports from your device.</li>
+<li><strong>Reset All Data</strong> permanently removes saved projects, imported and background photos, custom presets, printer profiles, and exports from your device.</li>
 <li><strong>Deleting or uninstalling the App</strong> removes the App's local data from your device, subject to device backup behavior controlled by Apple and your settings.</li>
 </ul>
 <p>Because we do not collect personal data, there is no developer-side data for us to retain or delete.</p>
@@ -215,7 +217,7 @@
 <p>We design PrintStudio to minimize privacy and security risks: there is no account and no network upload; photos and projects are stored in the App's sandbox; imported images are re-encoded with metadata removed; and projects, presets, and printer profiles are stored only on your device. However, no method of electronic storage is completely secure. Please protect your device with a passcode or biometric authentication and secure your backups appropriately.</p>
 
 <h2 id="Third-Party-Services-and-System-Services"><a href="#Third-Party-Services-and-System-Services" class="headerlink" title="Third-Party Services and System Services"></a>Third-Party Services and System Services</h2>
-<p>PrintStudio does not integrate any third-party SDKs, advertising networks, analytics providers, or crash-reporting services, and does not use third-party servers. The App uses Apple system frameworks and services, including the Photos and Files pickers, the share sheet, and AirPrint or printing. Apple's handling of information is governed by <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a>.</p>
+<p>PrintStudio does not integrate any third-party SDKs, advertising networks, analytics providers, or crash-reporting services, and does not use third-party servers. The App uses Apple system frameworks and services, including the system photo picker, Files picker, camera, share sheet, and AirPrint or system printing. Apple's handling of information is governed by <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a>.</p>
 <p>Your device manufacturer or platform provider may collect diagnostics or usage data under your device settings; we do not receive that data.</p>
 
 <h2 id="Childrens-Privacy"><a href="#Childrens-Privacy" class="headerlink" title="Children's Privacy"></a>Children's Privacy</h2>
@@ -234,6 +236,7 @@
 <h2 id="Contact-Us"><a href="#Contact-Us" class="headerlink" title="Contact Us"></a>Contact Us</h2>
 <p>If you have any questions, requests, or concerns about this Privacy Policy or our privacy practices, please contact us:</p>
 <p><strong>Email:</strong> <a href="mailto:yizhaorong@gmail.com">yizhaorong@gmail.com</a></p>
+<p>For support, troubleshooting, and common questions, visit <a href="/PrintStudio/Support.html">PrintStudio Support</a>.</p>
 <p>We will respond to reasonable requests within a reasonable period of time.</p>
 
       </div>

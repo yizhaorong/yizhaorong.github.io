@@ -29,8 +29,8 @@ LARGE_IMAGE_BYTES = 1_000_000
 ALLOWED_LANGS = {"zh-CN": "zh_CN", "en": "en_US"}
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".gif"}
 
-# 永久冻结的 App 政策/条款页。它们是 App Store Connect 或各渠道已提交的
-# 线上 URL：禁止改名、移动、删除，也不要移除本清单中的任何条目。
+# 永久冻结的 App 政策/条款页。它们是 App Store Connect 或各渠道已经/计划
+# 提交的线上 URL：禁止改名、移动、删除，也不要移除本清单中的任何条目。
 # 新增 App 政策页后，必须把新页面追加到这里。
 FROZEN_POLICY_PAGES: dict[str, str] = {
     "CandyMatch/Privacy.html": BASE_URL + "CandyMatch/Privacy.html",
@@ -42,11 +42,22 @@ FROZEN_POLICY_PAGES: dict[str, str] = {
     "PrintStudio/Privacy-zh.html": BASE_URL + "PrintStudio/Privacy-zh.html",
 }
 
+# App Store Connect 必填的 App 支持 URL 同样需要保护，禁止改名、移动、删除。
+# 新增对外支持页后，必须把新页面追加到这里。
+FROZEN_SUPPORT_PAGES: dict[str, str] = {
+    "PrintStudio/Support.html": BASE_URL + "PrintStudio/Support.html",
+    "PrintStudio/Support-zh.html": BASE_URL + "PrintStudio/Support-zh.html",
+}
+
 LIVE_ROOT_URLS = [
     BASE_URL + "app-ads.txt",
     BASE_URL + "robots.txt",
     BASE_URL + "sitemap.xml",
 ]
+
+
+def all_frozen_app_urls() -> list[str]:
+    return list(FROZEN_POLICY_PAGES.values()) + list(FROZEN_SUPPORT_PAGES.values())
 
 
 class PageParser(HTMLParser):
@@ -366,28 +377,31 @@ def check_sitemap(expected_urls: set[str], errors: list[str]) -> int:
     return len(locs)
 
 
-def check_frozen_policy_pages(
+def check_frozen_app_pages(
     page_canonicals: dict[str, str | None], errors: list[str]
 ) -> None:
-    """Make sure every frozen App policy URL still exists with its canonical URL."""
-    for rel_path, expected_url in FROZEN_POLICY_PAGES.items():
-        if rel_path not in page_canonicals:
-            errors.append(
-                f"冻结政策页缺失：{rel_path}（{expected_url}）；"
-                "App Store 政策链接不可失效，禁止改名/移动/删除"
-            )
-            continue
-        canonical = page_canonicals[rel_path]
-        if canonical != expected_url:
-            errors.append(
-                f"冻结政策页 canonical 被改动：{rel_path} 应为 {expected_url!r}，"
-                f"实际 {canonical!r}"
-            )
+    """Make sure every frozen App policy/support URL still exists with its canonical URL."""
+    groups = [("政策页", FROZEN_POLICY_PAGES), ("支持页", FROZEN_SUPPORT_PAGES)]
+    for label, pages in groups:
+        for rel_path, expected_url in pages.items():
+            if rel_path not in page_canonicals:
+                errors.append(
+                    f"冻结{label}缺失：{rel_path}（{expected_url}）；"
+                    "App Store 链接不可失效，禁止改名/移动/删除"
+                )
+                continue
+            canonical = page_canonicals[rel_path]
+            if canonical != expected_url:
+                errors.append(
+                    f"冻结{label} canonical 被改动：{rel_path} 应为 {expected_url!r}，"
+                    f"实际 {canonical!r}"
+                )
 
 
 def check_live(errors: list[str]) -> int:
     """Check the live GitHub Pages endpoints (retries transient failures)."""
-    urls = list(FROZEN_POLICY_PAGES.values()) + LIVE_ROOT_URLS
+    frozen_urls = all_frozen_app_urls()
+    urls = frozen_urls + LIVE_ROOT_URLS
     for url in urls:
         last_error = "unknown error"
         ok = False
@@ -402,7 +416,7 @@ def check_live(errors: list[str]) -> int:
                     body = response.read(2_000_000).decode(charset, errors="replace")
                 if status != 200:
                     last_error = f"HTTP {status}"
-                elif url in FROZEN_POLICY_PAGES.values():
+                elif url in frozen_urls:
                     if url not in body:
                         last_error = "响应内容未包含预期 canonical URL"
                     elif "example.com" in body:
@@ -421,11 +435,11 @@ def check_live(errors: list[str]) -> int:
                         last_error = "robots.txt 内容不符合预期"
                 elif url.endswith("sitemap.xml"):
                     if "<urlset" in body and all(
-                        frozen_url in body for frozen_url in FROZEN_POLICY_PAGES.values()
+                        frozen_url in body for frozen_url in frozen_urls
                     ):
                         ok = True
                     else:
-                        last_error = "sitemap.xml 未包含全部冻结政策 URL"
+                        last_error = "sitemap.xml 未包含全部冻结 App URL"
                 else:
                     ok = True
             except Exception as exc:  # network errors, timeouts, HTTP errors
@@ -481,7 +495,7 @@ def main() -> int:
 
     check_root_files(errors, warnings)
     sitemap_count = check_sitemap(canonical_urls, errors)
-    check_frozen_policy_pages(page_canonicals, errors)
+    check_frozen_app_pages(page_canonicals, errors)
     live_checked = check_live(errors) if run_live else 0
 
     if errors:
@@ -494,7 +508,7 @@ def main() -> int:
     summary = (
         f"通过：检查 {stats['pages']} 个 HTML 页面、{stats['refs']} 个本地引用、"
         f"{stats['images']} 张图片，sitemap 共 {sitemap_count} 个 URL，"
-        f"{len(FROZEN_POLICY_PAGES)} 个冻结政策页"
+        f"{len(FROZEN_POLICY_PAGES)} 个冻结政策页、{len(FROZEN_SUPPORT_PAGES)} 个冻结支持页"
     )
     if run_live:
         summary += f"，线上 {live_checked} 个核心 URL 可访问"
