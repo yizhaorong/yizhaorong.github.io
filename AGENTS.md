@@ -39,11 +39,11 @@
    - Hexo 生成的路由（首页 `/`、文章 `/2024/.../`、归档 `/archives/.../`）以及独立 App 目录首页（如 `/PrintStudio/`）canonical 以 `/` 结尾；独立静态页面统一用带 `.html` 的路径；中文目录路径在 URL/canonical/sitemap 中使用 percent-encoding（如 `/vision%E6%96%B9%E6%A1%88%E8%B0%83%E7%A0%94/`）。
 4. **页面壳结构**：保留 `PrintStudio` / `DSOne` 页里的完整结构——`<head>` 中的 `/css/main.css`、`/lib/font-awesome/css/all.min.css`、`hexo-configurations` 脚本、noscript 样式；页头（Home / Archives）；侧栏 TOC；页脚；7 个主题脚本（`anime.min.js`、`velocity*.js`、`utils.js`、`motion.js`、`schemes/muse.js`、`next-boot.js`）。不要再引入 jQuery/Fancybox/旧 `css/style.css`。
 5. **TOC 与锚点**：`post-toc-wrap` 里每个 `href="#..."` 必须能在正文找到对应 `id="..."`；正文标题 id 可用英文 ASCII（PrintStudio 中英文页共用同一套 id），中英文两页结构保持镜像对应。`scripts/check_site.py` 会检查页内锚点和所有本地链接。
-6. **双语政策与支持页**：英文页与中文页互相提供语言切换链接；两页内容、结构、日期同步更新。PrintStudio 页面日期写作 `December 27, 2026` / `2026年12月27日` 这类明确格式。
+6. **双语政策与支持页**：英文页与中文页互相提供语言切换链接；两页内容、结构、日期同步更新。PrintStudio 页面日期写作 `December 29, 2026` / `2026年12月29日` 这类明确格式。
 7. **隐私政策内容真实性**：内容必须对应 App 实际行为。修改 PrintStudio 前检查独立 App 仓库中的 `App/PrivacyInfo.xcprivacy`、`App/Info.plist`、`App/ProjectStore.swift`、`App/ExportService.swift`、`App/SettingsView.swift`、`App/OnboardingView.swift`、`App/AppModel.swift`、`App/AdvancedViews.swift`（`CameraPicker`）是否变化。**不要把其他 App 的第三方 SDK（Firebase/AdMob）条款复制到 PrintStudio**。
 8. **法律文本不要擅自合并/修改**：CandyMatch 有博客文章版与独立页版（独立页多 SDK 章节），Vision 有长文版与草稿版；改之前确认用户要改哪一份、是否需要同步，不要自行合并。其他 App 的既有法律条款也不要顺手改写。
 9. **新隐私页默认不加入首页/导航/归档**：与既有 App 政策页惯例一致，仅作为独立 URL 提供给 App Store；只有用户要求时才加导航或文章入口。
-10. **隐私页联系邮箱**：对外用 `yizhaorong@gmail.com`（`template/TermofUse.html` 例外，属于 ZAN GAMES LLC 模板，邮箱为 `zangames8899@gmail.com`）。
+10. **隐私页联系邮箱**：对外默认用 `yizhaorong@gmail.com`；PrintStudio 页面按用户确认（2026-12-29）统一使用 `yizhaorong@163.com`；`template/TermofUse.html` 例外，属于 ZAN GAMES LLC 模板，邮箱为 `zangames8899@gmail.com`。
 11. **根目录运营文件不可随意动**：
     - `app-ads.txt` 内容必须精确为 `google.com, pub-2979082957116467, DIRECT, f08c47fec0942fa0`（末尾单个换行）；
     - `robots.txt` 保持 `User-agent: Google-adstxt` / `Disallow:`（给 AdMob 用），不要随意加全站拦截；目前故意不写 `Sitemap:` 行；
@@ -86,8 +86,8 @@
 | `template/TermofUse.html` | `/template/TermofUse.html` | 英文通用使用条款模板（主体 ZAN GAMES LLC，地址 BEIJING，联系邮箱 zangames8899@gmail.com，品牌 ZAN GAMES）。未挂导航。 |
 | `PrintStudio/index.html` | `/PrintStudio/` | PrintStudio 英文产品主页（可作为 App Store Connect 的 Marketing URL，可选）。含应用图标、功能、隐私设计、支持与上架信息；canonical/`og:url` 使用目录尾斜杠 URL。 |
 | `PrintStudio/index-zh.html` | `/PrintStudio/index-zh.html` | PrintStudio 简体中文产品主页（`lang="zh-CN"`），与英文版镜像，语言切换互链。 |
-| `PrintStudio/Privacy.html` | `/PrintStudio/Privacy.html` | **PrintStudio 英文隐私政策（当前正式主 URL，App Store Connect 填这个）**。12 个 h2 章节；语言切换互链；最后更新/生效日期 2026-12-27；已按 App 实际行为补充相机权限、背景图、多页与页面装饰数据、HEIC/TIFF 导出说明；社交 meta 完整。 |
-| `PrintStudio/Privacy-zh.html` | `/PrintStudio/Privacy-zh.html` | PrintStudio 简体中文隐私政策（`lang="zh-CN"`），与英文版逐段镜像，日期 2026年12月27日，已同步相机/背景图/HEIC/TIFF 说明与中文界面按钮名，语言切换互链。 |
+| `PrintStudio/Privacy.html` | `/PrintStudio/Privacy.html` | **PrintStudio 英文隐私政策（当前正式主 URL，App Store Connect 填这个）**。12 个 h2 章节；语言切换互链；最后更新/生效日期 2026-12-29；已按 App 实际行为补充相机权限、背景图、多页与页面装饰数据、HEIC/TIFF 导出说明；联系邮箱为 `yizhaorong@163.com`；社交 meta 完整。 |
+| `PrintStudio/Privacy-zh.html` | `/PrintStudio/Privacy-zh.html` | PrintStudio 简体中文隐私政策（`lang="zh-CN"`），与英文版逐段镜像，日期 2026年12月29日，联系邮箱为 `yizhaorong@163.com`，已同步相机/背景图/HEIC/TIFF 说明与中文界面按钮名，语言切换互链。 |
 | `PrintStudio/Support.html` | `/PrintStudio/Support.html` | **PrintStudio 英文支持页（App Store Connect 的 Support URL 填这个）**。10 个 h2 章节：联系支持、快速开始、精确尺寸打印与校准、导入、相机与照片权限、导出/分享/打印、数据管理、隐私、故障排查、应用信息；联系邮箱。已加入 `FROZEN_SUPPORT_PAGES`。 |
 | `PrintStudio/Support-zh.html` | `/PrintStudio/Support-zh.html` | PrintStudio 简体中文支持页（App Store Connect 中文 Support URL），与英文版镜像、章节 id 对应；已加入 `FROZEN_SUPPORT_PAGES`。 |
 | `articles/vision.html` | `/articles/vision.html` | 技术长文《Vision方案调研》（苹果 Vision Framework 调研），含 15 张配图，正文以 `./images/<文件名>` 相对引用 `articles/images/`；图片已转 WebP 并补全 `alt/width/height/loading/decoding`；社交封面为单独的 `vision-og.jpg`。有 TOC；未挂导航/归档。 |
@@ -258,7 +258,7 @@
 
 1. 对照独立 App 仓库：`App/PrivacyInfo.xcprivacy`、`App/Info.plist`、`App/ProjectStore.swift`、`App/ExportService.swift`、`App/SettingsView.swift`、`App/OnboardingView.swift`、`App/AppModel.swift`、`App/AdvancedViews.swift`（`CameraPicker`）。
 2. 同时修改 `PrintStudio/Privacy.html` 和 `PrintStudio/Privacy-zh.html`，更新两页日期。
-3. 保持核心事实与 App 一致：完全本地运行；无账号/网络/广告/分析/追踪/第三方 SDK；不收集个人数据（App Store 可申报 Data Not Collected）；图片经系统照片选择器或“文件”选择器显式选择，相机仅在用户点击“相机”并授权时使用；导入与相机拍摄图片都重新编码去掉 Exif/XMP/IPTC/注释等元数据，原始文件不改不删，相机照片不写入相册；主屏幕一次最多选 50 张、工作区照片选择器一次最多 10 张；页面背景图最多 3 张；导出支持 PDF/PNG/JPEG/HEIC/TIFF；数据只存本机沙盒；Settings 的 Clear Exports / Reset All Data 可删本地数据；分享和 AirPrint 由用户主动发起；联系邮箱 `yizhaorong@gmail.com`。
+3. 保持核心事实与 App 一致：完全本地运行；无账号/网络/广告/分析/追踪/第三方 SDK；不收集个人数据（App Store 可申报 Data Not Collected）；图片经系统照片选择器或“文件”选择器显式选择，相机仅在用户点击“相机”并授权时使用；导入与相机拍摄图片都重新编码去掉 Exif/XMP/IPTC/注释等元数据，原始文件不改不删，相机照片不写入相册；主屏幕一次最多选 50 张、工作区照片选择器一次最多 10 张；页面背景图最多 3 张；导出支持 PDF/PNG/JPEG/HEIC/TIFF；数据只存本机沙盒；Settings 的 Clear Exports / Reset All Data 可删本地数据；分享和 AirPrint 由用户主动发起；联系邮箱 `yizhaorong@163.com`。
 4. 若 App 新增了网络、云同步、第三方 SDK 或权限，必须同步改写两页政策及 App Store 隐私申报，不要继续沿用“不收集/无 SDK”表述。
 5. 不要改文件名；运行 `python3 scripts/check_site.py` 并 commit + push。
 
