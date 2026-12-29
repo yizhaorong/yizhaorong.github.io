@@ -40,7 +40,7 @@
 4. **页面壳结构**：保留 `PrintStudio` / `DSOne` 页里的完整结构——`<head>` 中的 `/css/main.css`、`/lib/font-awesome/css/all.min.css`、`hexo-configurations` 脚本、noscript 样式；页头（Home / Archives）；侧栏 TOC；页脚；7 个主题脚本（`anime.min.js`、`velocity*.js`、`utils.js`、`motion.js`、`schemes/muse.js`、`next-boot.js`）。不要再引入 jQuery/Fancybox/旧 `css/style.css`。
 5. **TOC 与锚点**：`post-toc-wrap` 里每个 `href="#..."` 必须能在正文找到对应 `id="..."`；正文标题 id 可用英文 ASCII（PrintStudio 中英文页共用同一套 id），中英文两页结构保持镜像对应。`scripts/check_site.py` 会检查页内锚点和所有本地链接。
 6. **双语政策与支持页**：英文页与中文页互相提供语言切换链接；两页内容、结构、日期同步更新。PrintStudio 页面日期写作 `December 29, 2026` / `2026年12月29日` 这类明确格式。
-7. **隐私政策内容真实性**：内容必须对应 App 实际行为。修改 PrintStudio 前检查独立 App 仓库中的 `App/PrivacyInfo.xcprivacy`、`App/Info.plist`、`App/ProjectStore.swift`、`App/ExportService.swift`、`App/SettingsView.swift`、`App/OnboardingView.swift`、`App/AppModel.swift`、`App/AdvancedViews.swift`（`CameraPicker`）是否变化。**不要把其他 App 的第三方 SDK（Firebase/AdMob）条款复制到 PrintStudio**。
+7. **隐私政策内容真实性**：内容必须对应 App 实际行为。修改 PrintStudio 前检查独立 App 仓库中的 `App/PrivacyInfo.xcprivacy`、`App/Info.plist`、`App/ProjectStore.swift`、`App/ExportService.swift`、`App/FirebaseIntegration.swift`、`App/SettingsView.swift`、`App/OnboardingView.swift`、`App/AppModel.swift`、`App/AdvancedViews.swift`（`CameraPicker`）是否变化。PrintStudio 自 2026-12-29 起使用 Firebase Analytics 与 Crashlytics，不再适用“没有任何第三方 SDK/不收集数据”的旧表述；但仍不要把其他 App 的 AdMob 或广告追踪条款复制过来。
 8. **法律文本不要擅自合并/修改**：CandyMatch 有博客文章版与独立页版（独立页多 SDK 章节），Vision 有长文版与草稿版；改之前确认用户要改哪一份、是否需要同步，不要自行合并。其他 App 的既有法律条款也不要顺手改写。
 9. **新隐私页默认不加入首页/导航/归档**：与既有 App 政策页惯例一致，仅作为独立 URL 提供给 App Store；只有用户要求时才加导航或文章入口。
 10. **隐私页联系邮箱**：对外默认用 `yizhaorong@gmail.com`；PrintStudio 页面按用户确认（2026-12-29）统一使用 `yizhaorong@163.com`；`template/TermofUse.html` 例外，属于 ZAN GAMES LLC 模板，邮箱为 `zangames8899@gmail.com`。
@@ -86,8 +86,8 @@
 | `template/TermofUse.html` | `/template/TermofUse.html` | 英文通用使用条款模板（主体 ZAN GAMES LLC，地址 BEIJING，联系邮箱 zangames8899@gmail.com，品牌 ZAN GAMES）。未挂导航。 |
 | `PrintStudio/index.html` | `/PrintStudio/` | PrintStudio 英文产品主页（可作为 App Store Connect 的 Marketing URL，可选）。含应用图标、功能、隐私设计、支持与上架信息；canonical/`og:url` 使用目录尾斜杠 URL。 |
 | `PrintStudio/index-zh.html` | `/PrintStudio/index-zh.html` | PrintStudio 简体中文产品主页（`lang="zh-CN"`），与英文版镜像，语言切换互链。 |
-| `PrintStudio/Privacy.html` | `/PrintStudio/Privacy.html` | **PrintStudio 英文隐私政策（当前正式主 URL，App Store Connect 填这个）**。12 个 h2 章节；语言切换互链；最后更新/生效日期 2026-12-29；已按 App 实际行为补充相机权限、背景图、多页与页面装饰数据、HEIC/TIFF 导出说明；联系邮箱为 `yizhaorong@163.com`；社交 meta 完整。 |
-| `PrintStudio/Privacy-zh.html` | `/PrintStudio/Privacy-zh.html` | PrintStudio 简体中文隐私政策（`lang="zh-CN"`），与英文版逐段镜像，日期 2026年12月29日，联系邮箱为 `yizhaorong@163.com`，已同步相机/背景图/HEIC/TIFF 说明与中文界面按钮名，语言切换互链。 |
+| `PrintStudio/Privacy.html` | `/PrintStudio/Privacy.html` | **PrintStudio 英文隐私政策（当前正式主 URL，App Store Connect 填这个）**。13 个 h2 章节（含 Firebase Analytics / Crashlytics 说明、默认开启与 Settings > Privacy 关闭、不发送内容清单、Google 保留政策及隐私清单不追踪声明）；语言切换互链；最后更新/生效日期 2026-12-29；联系邮箱为 `yizhaorong@163.com`；社交 meta 完整。 |
+| `PrintStudio/Privacy-zh.html` | `/PrintStudio/Privacy-zh.html` | PrintStudio 简体中文隐私政策（`lang="zh-CN"`），与英文版逐段镜像，13 个 h2 章节、日期 2026年12月29日，联系邮箱为 `yizhaorong@163.com`，已同步 Firebase 数据实践、中文界面按钮名与语言切换互链。 |
 | `PrintStudio/Support.html` | `/PrintStudio/Support.html` | **PrintStudio 英文支持页（App Store Connect 的 Support URL 填这个）**。10 个 h2 章节：联系支持、快速开始、精确尺寸打印与校准、导入、相机与照片权限、导出/分享/打印、数据管理、隐私、故障排查、应用信息；联系邮箱。已加入 `FROZEN_SUPPORT_PAGES`。 |
 | `PrintStudio/Support-zh.html` | `/PrintStudio/Support-zh.html` | PrintStudio 简体中文支持页（App Store Connect 中文 Support URL），与英文版镜像、章节 id 对应；已加入 `FROZEN_SUPPORT_PAGES`。 |
 | `articles/vision.html` | `/articles/vision.html` | 技术长文《Vision方案调研》（苹果 Vision Framework 调研），含 15 张配图，正文以 `./images/<文件名>` 相对引用 `articles/images/`；图片已转 WebP 并补全 `alt/width/height/loading/decoding`；社交封面为单独的 `vision-og.jpg`。有 TOC；未挂导航/归档。 |
@@ -220,6 +220,10 @@
    - 新增 `PrintStudio/Support.html`、`PrintStudio/Support-zh.html`：App Store Connect 可填的支持 URL，含联系支持、快速开始、精确尺寸打印与校准、导入/相机权限、导出分享打印、本地数据管理、隐私、故障排查、应用信息；
    - 新增 `PrintStudio/index.html`、`PrintStudio/index-zh.html` 与 `PrintStudio/printstudio-icon.png`：中英文产品主页（Marketing URL 可选）；
    - `sitemap.xml` 更新为 19 个内容页；`scripts/check_site.py` 新增 `FROZEN_SUPPORT_PAGES`（PrintStudio 中英文支持页），`--live` 扩为 12 个 URL；CI 步骤改名以覆盖支持页检查；本文件清单/计数/规则同步更新。
+8. **PrintStudio 接入 Firebase 后的站点隐私文案同步（2026-12-29）**：
+   - 更新 `PrintStudio/Privacy.html` 与 `PrintStudio/Privacy-zh.html`：新增“Analytics and Crash Reports / 分析与崩溃报告”章节，说明 Firebase Analytics 匿名事件、Crashlytics 崩溃数据、默认开启与 Settings > Privacy 关闭、不发送照片/项目名/文件名/打印机名或 IP/精确位置/账号等、Google 政策与保留期限、无 IDFA/广告追踪；修正“不收集使用/诊断数据”“隐私清单不收集任何数据类型/可申报 Data Not Collected”“无第三方 SDK/无网络上传”等旧表述；TOC 同步为 13 个章节，日期保持 2026-12-29；
+   - 同步更新 `PrintStudio/Support.html`、`PrintStudio/Support-zh.html`、`PrintStudio/index.html`、`PrintStudio/index-zh.html` 中与 Firebase 冲突的隐私表述及页面 meta description；
+   - 更新 `AGENTS.md` 隐私内容真实性规则与 PrintStudio 页面清单；`sitemap.xml`、页面数量、文件/目录名和 canonical 均未变。
 
 ### 仍存在的遗留事项 / 边界
 
@@ -256,10 +260,10 @@
 
 ### 修改 PrintStudio 隐私政策
 
-1. 对照独立 App 仓库：`App/PrivacyInfo.xcprivacy`、`App/Info.plist`、`App/ProjectStore.swift`、`App/ExportService.swift`、`App/SettingsView.swift`、`App/OnboardingView.swift`、`App/AppModel.swift`、`App/AdvancedViews.swift`（`CameraPicker`）。
+1. 对照独立 App 仓库：`App/PrivacyInfo.xcprivacy`、`App/Info.plist`、`App/ProjectStore.swift`、`App/ExportService.swift`、`App/FirebaseIntegration.swift`、`App/SettingsView.swift`、`App/OnboardingView.swift`、`App/AppModel.swift`、`App/AdvancedViews.swift`（`CameraPicker`）。
 2. 同时修改 `PrintStudio/Privacy.html` 和 `PrintStudio/Privacy-zh.html`，更新两页日期。
-3. 保持核心事实与 App 一致：完全本地运行；无账号/网络/广告/分析/追踪/第三方 SDK；不收集个人数据（App Store 可申报 Data Not Collected）；图片经系统照片选择器或“文件”选择器显式选择，相机仅在用户点击“相机”并授权时使用；导入与相机拍摄图片都重新编码去掉 Exif/XMP/IPTC/注释等元数据，原始文件不改不删，相机照片不写入相册；主屏幕一次最多选 50 张、工作区照片选择器一次最多 10 张；页面背景图最多 3 张；导出支持 PDF/PNG/JPEG/HEIC/TIFF；数据只存本机沙盒；Settings 的 Clear Exports / Reset All Data 可删本地数据；分享和 AirPrint 由用户主动发起；联系邮箱 `yizhaorong@163.com`。
-4. 若 App 新增了网络、云同步、第三方 SDK 或权限，必须同步改写两页政策及 App Store 隐私申报，不要继续沿用“不收集/无 SDK”表述。
+3. 保持核心事实与 App 一致：无账号、无广告、无跨 App/网站追踪；使用 Google Firebase Analytics 与 Firebase Crashlytics，全新安装默认开启，首次引导与 Settings > Privacy 披露，用户可在 Settings > Privacy 关闭；Analytics 仅记录引导完成、照片导入来源与分组数量、内置模板与分组数量、导出/打印的开始/完成/失败及格式/分组页数/DPI/颜色模式/错误类别，Crashlytics 收集崩溃堆栈、App/系统版本、设备型号与 Firebase 安装标识符；不发送照片/缩略图、项目名、文件名、打印机名或 IP、账号/用户 ID、精确位置、通讯录、剪贴板、自由格式错误描述或文件路径；不申请 ATT、不访问 IDFA，关闭广告个性化/存储/用户数据与自动屏幕报告；Analytics/Crashlytics 数据不与身份关联、不用于追踪，按 Google 政策保留，开发者不另存副本；App Store 隐私申报不应再写“Data Not Collected”，需按 `App/PrivacyInfo.xcprivacy` 中的产品交互、设备 ID、崩溃、性能数据如实申报；图片经系统照片选择器或“文件”选择器显式选择，相机仅在用户点击“相机”并授权时使用；导入与相机拍摄图片都重新编码去掉 Exif/XMP/IPTC/注释等元数据，原始文件不改不删，相机照片不写入相册；主屏幕一次最多选 50 张、工作区照片选择器一次最多 10 张；页面背景图最多 3 张；导出支持 PDF/PNG/JPEG/HEIC/TIFF；项目/照片/打印机配置/导出文件只存本机沙盒；Settings 的 Clear Exports / Reset All Data 可删本地数据；分享和 AirPrint 由用户主动发起；联系邮箱 `yizhaorong@163.com`。
+4. 若 App 新增或调整了网络、云同步、第三方 SDK、追踪或权限，必须同步改写两页政策及 App Store 隐私申报；修改后核对中英文正文、TOC 章节数与 id 镜像（当前 13 个 h2），不要继续沿用旧表述。
 5. 不要改文件名；运行 `python3 scripts/check_site.py` 并 commit + push。
 
 ### 修改博客文章 / 首页 / 归档
