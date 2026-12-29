@@ -232,7 +232,7 @@
 5. **`robots.txt` 刻意极简**：当前只有 `User-agent: Google-adstxt` / `Disallow:`，未添加通用 `User-agent: *` 或 `Sitemap:` 行，避免影响 AdMob 抓取；如要改需谨慎并确认不破坏 app-ads.txt 验证。
 6. 旧可选功能（搜索 Algolia/local-search、Fancybox、Pisces、jQuery、阅读进度等）资源已删除且页面本来也未启用；未来如需启用需重新引入资源并更新 HTML。
 7. **外部监控未自动配置**：GitHub Actions 定时任务可能因仓库长期无活动而被暂停；如需持续 5 分钟级告警，请在 UptimeRobot/Better Stack 等外部服务中添加 9 个冻结 App URL（7 个政策页 + 2 个支持页）的监控。
-8. **PrintStudio App 侧上架前提示（不在本仓库）**：`App/AdvancedViews.swift` 中的 `CameraPicker` 在设备无可用相机时回退到系统相册选择器（`.photoLibrary`），但当前 `App/Info.plist` 只有 `NSCameraUsageDescription`、没有 `NSPhotoLibraryUsageDescription`。本次只修改网站、未改 App 仓库；上架前需在 App 侧确认补上相册用途说明，或避免回退到相册选择器（例如改为提示用户用“导入照片”）。
+8. **PrintStudio App 侧上架前提示（不在本仓库）**：`App/AdvancedViews.swift` 中的 `CameraPicker` 在设备无可用相机时回退到系统相册选择器（`.photoLibrary`）。2026-12-29 核对 PrintStudio R24 已补齐 `App/Info.plist` 的 `NSPhotoLibraryUsageDescription`（3 个 key × 13 语言本地化），此项已解决；后续若调整相机/相册路径仍需同步核对。
 
 ## 6. 常见维护任务
 
