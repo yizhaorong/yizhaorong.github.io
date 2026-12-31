@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Support | PrintStudio</title>
-  <meta name="description" content="PrintStudio Support: setup, exact-size printing and calibration, imports, permissions, exports, data deletion, privacy, troubleshooting, and how to contact support.">
+  <meta name="description" content="PrintStudio Support: setup, exact-size printing and calibration, imports, permissions, exports, data deletion, privacy, troubleshooting, and contact.">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="Support | PrintStudio">
@@ -13,8 +13,51 @@
   <meta property="og:url" content="https://yizhaorong.github.io/PrintStudio/Support.html">
   <meta property="og:site_name" content="PrintStudio">
   <meta property="og:locale" content="en_US">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:image" content="https://yizhaorong.github.io/PrintStudio/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PrintStudio — exact-size photo layout and printing for iPhone and iPad">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Support | PrintStudio">
+  <meta name="twitter:description" content="Get help with PrintStudio: exact-size printing and calibration, imports, exports, data management, privacy, and support contact.">
+  <meta name="twitter:image" content="https://yizhaorong.github.io/PrintStudio/og-image.jpg">
+  <meta name="twitter:image:alt" content="PrintStudio — exact-size photo layout and printing for iPhone and iPad">
+  <link rel="icon" href="./favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="./favicon-16x16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" sizes="180x180">
   <link rel="canonical" href="https://yizhaorong.github.io/PrintStudio/Support.html">
+  <link rel="alternate" hreflang="en" href="https://yizhaorong.github.io/PrintStudio/Support.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://yizhaorong.github.io/PrintStudio/Support-zh.html">
+  <link rel="alternate" hreflang="x-default" href="https://yizhaorong.github.io/PrintStudio/Support.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://yizhaorong.github.io/PrintStudio/Support.html#webpage",
+    "url": "https://yizhaorong.github.io/PrintStudio/Support.html",
+    "name": "Support | PrintStudio",
+    "description": "PrintStudio Support: setup, exact-size printing and calibration, imports, permissions, exports, data deletion, privacy, troubleshooting, and how to contact support.",
+    "inLanguage": "en",
+    "dateModified": "2026-12-31",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "PrintStudio",
+      "url": "https://yizhaorong.github.io/PrintStudio/"
+    },
+    "about": {
+      "@type": "SoftwareApplication",
+      "@id": "https://yizhaorong.github.io/PrintStudio/#app",
+      "name": "PrintStudio",
+      "url": "https://yizhaorong.github.io/PrintStudio/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "iOS 17.0+, iPadOS 17.0+",
+      "description": "PrintStudio is a privacy-first photo layout and exact-size printing app for iPhone and iPad."
+    },
+    "publisher": { "@type": "Person", "name": "Yizhaorong" }
+  }
+  </script>
   <style>
     :root {
       color-scheme: light dark;
@@ -40,7 +83,7 @@
       }
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
     body {
       margin: 0;
       background: var(--bg);
@@ -59,6 +102,7 @@
       border-radius: 0 0 8px 0;
     }
     .skip-link:focus { left: 0; }
+    main:focus { outline: none; }
     a { color: var(--accent); text-underline-offset: 2px; }
     a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
     .site-header {
@@ -143,7 +187,6 @@
       font-size: clamp(2rem, 5vw, 2.65rem);
       line-height: 1.12;
       letter-spacing: -.03em;
-      scroll-margin-top: 84px;
     }
     .meta {
       margin: 0;
@@ -182,7 +225,6 @@
       font-size: 1.35rem;
       line-height: 1.25;
       letter-spacing: -.015em;
-      scroll-margin-top: 84px;
     }
     p { margin: 0 0 14px; }
     ul, ol { margin: 0 0 16px; padding-left: 1.35rem; }
@@ -207,17 +249,41 @@
       .header-inner, .footer-inner { padding-left: 16px; padding-right: 16px; }
       .wrap { padding-left: 16px; padding-right: 16px; }
       main.wrap { padding-top: 24px; padding-bottom: 40px; }
+      .header-inner { flex-direction: column; align-items: flex-start; gap: 2px 0; padding-top: 10px; padding-bottom: 10px; }
+      .header-inner nav { gap: 4px 14px; font-size: .9rem; }
+      .header-inner nav a { padding: 3px 0; }
+      html { scroll-padding-top: 104px; }
       .support-toc { padding: 15px 16px; }
       .support-toc ol { columns: 1; }
       .policy h2 { margin-top: 30px; padding-top: 20px; font-size: 1.25rem; }
+    }
+    @media (max-width: 360px) {
+      .header-inner nav { gap: 3px 10px; font-size: .82rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
     }
     @media print {
+      :root {
+        color-scheme: light;
+        --bg: #fff;
+        --surface: #fff;
+        --text: #000;
+        --muted: #333;
+        --border: #999;
+        --accent: #000;
+        --accent-soft: #fff;
+      }
       .site-header { position: static; }
       body { background: #fff; color: #000; font-size: 11pt; }
-      a { color: #000; }
+      .skip-link { display: none !important; }
+      .brand, .brand-mark, nav a, .btn, .btn-primary, .eyebrow, .meta, .section-note, .shot figcaption, .pills li, footer, .footer a { color: #000 !important; background: #fff !important; border-color: #999 !important; }
+      .brand-mark { border: 1px solid #000 !important; }
+      .summary, .callout, .support-toc, th, td, table { background: #fff !important; color: #000 !important; }
+      a { color: #000 !important; text-decoration: underline; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; }
+      h2, h3, h4 { break-after: avoid; }
+      figure, table, .callout, .card, .summary { break-inside: avoid; }
     }
   </style>
 </head>
@@ -234,7 +300,7 @@
     </nav>
   </div>
 </header>
-<main class="wrap" id="main">
+<main class="wrap" id="main" tabindex="-1">
   <article class="policy">
     <header class="policy-header">
       <p class="eyebrow">PrintStudio Support</p>
@@ -277,14 +343,14 @@
 
     <h2 id="Getting-Started">Getting Started</h2>
     <ol>
-      <li>There is no account, sign-in, subscription, or in-app purchase. To explore a bundled sample layout, tap <strong>Try demo</strong> on the Home screen; it opens the “Travel prints” sample project.</li>
+      <li>There is no account, sign-in, subscription, or in-app purchase. All core layout, export, and calibration features work offline.</li>
       <li>On the Home screen, tap <strong>New Print</strong> to start a blank project, or tap <strong>Import photos</strong> / <strong>Import files</strong> to create a project from your images.</li>
       <li>In the workspace, choose a paper size and orientation, then add or select photos.</li>
       <li>Use <strong>Arrange</strong> for automatic layout, <strong>Layout templates</strong> for multi-photo designs, and <strong>Page style</strong> for background colors or images, photo borders, and corner radius.</li>
       <li>Tap <strong>Output</strong> to review <strong>Print Check</strong>, then export or print from <strong>Export &amp; Print</strong>.</li>
       <li>For direct printing, connect an AirPrint-compatible printer to the same Wi-Fi network as your device.</li>
     </ol>
-    <p>All core layout, export, and calibration features work offline. Printing requires an AirPrint-capable printer on the same local network. You can inspect layouts, run Print Check, and create exports without a printer.</p>
+    <p>Printing requires an AirPrint-capable printer on the same local network; when you print, iOS may ask for Local Network permission so PrintStudio can discover and send print jobs to your printer. If you deny Local Network access, you can enable it later in <strong>Settings &gt; Privacy &amp; Security &gt; Local Network &gt; PrintStudio</strong>. You can inspect layouts, run Print Check, and create exports without a printer.</p>
 
     <h2 id="Exact-Size-Printing">Exact-Size Printing and Calibration</h2>
     <p>PrintStudio lays out photos using real physical dimensions (millimetres or inches). Printer drivers and print dialogs sometimes rescale pages, so check these settings before printing:</p>
@@ -298,15 +364,15 @@
 
     <h2 id="Importing-Photos-Files-and-Camera">Importing Photos, Files, and Camera</h2>
     <ul>
-      <li><strong>Photos:</strong> uses Apple’s system photo picker. PrintStudio receives only the photos you explicitly select. You can select up to 50 photos at once from the Home screen; the workspace photo picker accepts up to 10 at a time.</li>
+      <li><strong>Photos:</strong> uses Apple’s system photo picker. PrintStudio receives only the photos you explicitly select. You can select up to 50 photos at once from the Home screen or in the workspace.</li>
       <li><strong>Files:</strong> uses Apple’s system Files picker and supports selecting multiple image files.</li>
-      <li><strong>Camera:</strong> in the workspace, tap <strong>Camera</strong> on a device with a camera and grant camera permission when prompted. On a device or simulator without a camera, the Camera option opens the system photo library picker instead.</li>
+      <li><strong>Camera:</strong> in the workspace, tap <strong>Camera</strong> on a device with a camera and grant camera permission when prompted. On a device or simulator without a camera, the Camera option opens the system photo library picker instead, and iOS may request photo library access so you can select a photo.</li>
       <li><strong>Drag and drop:</strong> on iPad, you can drag images into the workspace.</li>
       <li>Imported and camera-captured images are re-encoded and stripped of metadata such as Exif, XMP, IPTC, and comments. Your original files and photos are not changed or deleted.</li>
     </ul>
 
     <h2 id="Camera-and-Photo-Permissions">Camera and Photo Permissions</h2>
-    <p>PrintStudio uses Apple’s system photo picker, which does not require access to your entire photo library. Camera permission is requested only when you tap <strong>Camera</strong>; photos taken with the camera are stored only in the app’s local image storage and are not saved to your Photos library. PrintStudio does not request microphone, location, contacts, or tracking permissions.</p>
+    <p>PrintStudio uses Apple’s system photo picker and does not scan your photo library; it receives only the photos you choose. Camera permission is requested only when you tap <strong>Camera</strong> on a device with a camera; photos taken with the camera are stored only in the app’s local image storage and are not saved to your Photos library. On a device without a camera, <strong>Camera</strong> opens the system photo library picker instead, and iOS may request photo library access so you can select a photo for your layout. PrintStudio does not request microphone, location, contacts, or tracking permissions.</p>
     <p>If camera access was denied, enable it in <strong>Settings &gt; Privacy &amp; Security &gt; Camera &gt; PrintStudio</strong>, or use <strong>Import photos</strong> or <strong>Import files</strong> instead.</p>
 
     <h2 id="Exports-Sharing-and-Printing">Exports, Sharing, and Printing</h2>
@@ -337,6 +403,7 @@
       <li><strong>I cannot find an export:</strong> open <strong>Settings &gt; Storage</strong> to see how many exports are stored locally, or return to <strong>Output &gt; Export &amp; Print</strong> to create a new export and share or print it.</li>
       <li><strong>A photo will not import:</strong> make sure it is an image file supported by iOS, not a PDF or document. Try importing through the other picker (Photos or Files) and check available device storage.</li>
       <li><strong>Camera does not open:</strong> check camera permission in iOS Settings and note that Simulator has no camera; use Import photos or Import files instead.</li>
+      <li><strong>No AirPrint printer appears:</strong> make sure your iPhone or iPad and the printer are on the same Wi-Fi network, allow Local Network access in <strong>Settings &gt; Privacy &amp; Security &gt; Local Network &gt; PrintStudio</strong>, and confirm the printer supports AirPrint. Then reopen the print panel.</li>
       <li><strong>A saved project could not be read:</strong> PrintStudio moves unreadable project files aside so your other projects can still open. If you need help, email us the details shown in the notice.</li>
     </ul>
 

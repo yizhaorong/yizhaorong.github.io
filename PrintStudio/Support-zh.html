@@ -13,8 +13,51 @@
   <meta property="og:url" content="https://yizhaorong.github.io/PrintStudio/Support-zh.html">
   <meta property="og:site_name" content="PrintStudio">
   <meta property="og:locale" content="zh_CN">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://yizhaorong.github.io/PrintStudio/og-image-zh.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PrintStudio — 适用于 iPhone 与 iPad 的精确尺寸照片排版与打印应用">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="支持 | PrintStudio">
+  <meta name="twitter:description" content="获取 PrintStudio 帮助：精确尺寸打印与校准、导入、导出、数据管理、隐私说明以及联系支持。">
+  <meta name="twitter:image" content="https://yizhaorong.github.io/PrintStudio/og-image-zh.jpg">
+  <meta name="twitter:image:alt" content="PrintStudio — 适用于 iPhone 与 iPad 的精确尺寸照片排版与打印应用">
+  <link rel="icon" href="./favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="./favicon-16x16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" sizes="180x180">
   <link rel="canonical" href="https://yizhaorong.github.io/PrintStudio/Support-zh.html">
+  <link rel="alternate" hreflang="en" href="https://yizhaorong.github.io/PrintStudio/Support.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://yizhaorong.github.io/PrintStudio/Support-zh.html">
+  <link rel="alternate" hreflang="x-default" href="https://yizhaorong.github.io/PrintStudio/Support.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://yizhaorong.github.io/PrintStudio/Support-zh.html#webpage",
+    "url": "https://yizhaorong.github.io/PrintStudio/Support-zh.html",
+    "name": "支持 | PrintStudio",
+    "description": "PrintStudio 支持页面：快速开始、精确尺寸打印与校准、照片与文件导入、权限、导出、数据删除、隐私、常见问题排查以及联系支持的方式。",
+    "inLanguage": "zh-CN",
+    "dateModified": "2026-12-31",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "PrintStudio",
+      "url": "https://yizhaorong.github.io/PrintStudio/"
+    },
+    "about": {
+      "@type": "SoftwareApplication",
+      "@id": "https://yizhaorong.github.io/PrintStudio/#app",
+      "name": "PrintStudio",
+      "url": "https://yizhaorong.github.io/PrintStudio/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "iOS 17.0+, iPadOS 17.0+",
+      "description": "PrintStudio 是一款注重隐私的 iPhone 与 iPad 照片排版及精确尺寸打印应用。"
+    },
+    "publisher": { "@type": "Person", "name": "Yizhaorong" }
+  }
+  </script>
   <style>
     :root {
       color-scheme: light dark;
@@ -40,7 +83,7 @@
       }
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
     body {
       margin: 0;
       background: var(--bg);
@@ -59,6 +102,7 @@
       border-radius: 0 0 8px 0;
     }
     .skip-link:focus { left: 0; }
+    main:focus { outline: none; }
     a { color: var(--accent); text-underline-offset: 2px; }
     a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
     .site-header {
@@ -143,7 +187,6 @@
       font-size: clamp(2rem, 5vw, 2.65rem);
       line-height: 1.12;
       letter-spacing: -.03em;
-      scroll-margin-top: 84px;
     }
     .meta {
       margin: 0;
@@ -182,7 +225,6 @@
       font-size: 1.35rem;
       line-height: 1.25;
       letter-spacing: -.015em;
-      scroll-margin-top: 84px;
     }
     p { margin: 0 0 14px; }
     ul, ol { margin: 0 0 16px; padding-left: 1.35rem; }
@@ -207,17 +249,41 @@
       .header-inner, .footer-inner { padding-left: 16px; padding-right: 16px; }
       .wrap { padding-left: 16px; padding-right: 16px; }
       main.wrap { padding-top: 24px; padding-bottom: 40px; }
+      .header-inner { flex-direction: column; align-items: flex-start; gap: 2px 0; padding-top: 10px; padding-bottom: 10px; }
+      .header-inner nav { gap: 4px 14px; font-size: .9rem; }
+      .header-inner nav a { padding: 3px 0; }
+      html { scroll-padding-top: 104px; }
       .support-toc { padding: 15px 16px; }
       .support-toc ol { columns: 1; }
       .policy h2 { margin-top: 30px; padding-top: 20px; font-size: 1.25rem; }
+    }
+    @media (max-width: 360px) {
+      .header-inner nav { gap: 3px 10px; font-size: .82rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
     }
     @media print {
+      :root {
+        color-scheme: light;
+        --bg: #fff;
+        --surface: #fff;
+        --text: #000;
+        --muted: #333;
+        --border: #999;
+        --accent: #000;
+        --accent-soft: #fff;
+      }
       .site-header { position: static; }
       body { background: #fff; color: #000; font-size: 11pt; }
-      a { color: #000; }
+      .skip-link { display: none !important; }
+      .brand, .brand-mark, nav a, .btn, .btn-primary, .eyebrow, .meta, .section-note, .shot figcaption, .pills li, footer, .footer a { color: #000 !important; background: #fff !important; border-color: #999 !important; }
+      .brand-mark { border: 1px solid #000 !important; }
+      .summary, .callout, .support-toc, th, td, table { background: #fff !important; color: #000 !important; }
+      a { color: #000 !important; text-decoration: underline; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; }
+      h2, h3, h4 { break-after: avoid; }
+      figure, table, .callout, .card, .summary { break-inside: avoid; }
     }
   </style>
 </head>
@@ -234,7 +300,7 @@
     </nav>
   </div>
 </header>
-<main class="wrap" id="main">
+<main class="wrap" id="main" tabindex="-1">
   <article class="policy">
     <header class="policy-header">
       <p class="eyebrow">PrintStudio 支持</p>
@@ -277,14 +343,14 @@
 
     <h2 id="Getting-Started">快速开始</h2>
     <ol>
-      <li>本应用无需账号、无需登录，也没有订阅或 App 内购买。如需体验内置示例，请点击主屏幕上的<strong>“试用示例”</strong>（Try demo），它会打开“Travel prints”示例项目。</li>
-      <li>在主屏幕点击<strong>“新建打印”</strong>新建空白项目，或点击<strong>“导入照片”</strong> / <strong>“导入文件”</strong>从图片创建项目。</li>
+      <li>本应用无需账号、无需登录，也没有订阅或 App 内购买。所有核心排版、导出与校准功能均可离线使用。</li>
+      <li>在主页点击<strong>“新建打印项目”</strong>新建空白项目，或点击<strong>“导入照片”</strong> / <strong>“导入文件”</strong>从图片创建项目。</li>
       <li>在工作区选择纸张尺寸与方向，然后添加或选择照片。</li>
       <li>使用<strong>“排列”</strong>自动排版，使用<strong>“布局模板”</strong>选择多图版式，使用<strong>“页面样式”</strong>设置背景颜色或背景图像、照片边框和圆角半径。</li>
       <li>点击<strong>“输出”</strong>查看<strong>“打印检查”</strong>，然后在<strong>“导出与打印”</strong>中导出或打印。</li>
       <li>如需直接打印，请将支持 AirPrint 的打印机连接到与设备相同的 Wi-Fi 网络。</li>
     </ol>
-    <p>所有核心排版、导出与校准功能均可离线使用。打印需要本地网络中有支持 AirPrint 的打印机；即使没有打印机，也可以查看排版、运行打印检查并创建导出文件。</p>
+    <p>打印需要本地网络中有支持 AirPrint 的打印机；打印时，iOS 可能会请求“本地网络”权限，以便 PrintStudio 发现打印机并发送打印任务。如果拒绝本地网络权限，可稍后在<strong>“设置” &gt; “隐私与安全性” &gt; “本地网络” &gt; “PrintStudio”</strong>中开启。即使没有打印机，也可以查看排版、运行打印检查并创建导出文件。</p>
 
     <h2 id="Exact-Size-Printing">精确尺寸打印与校准</h2>
     <p>PrintStudio 按真实物理尺寸（毫米或英寸）排版照片。打印机驱动程序和打印对话框有时会缩放页面，因此打印前请检查以下设置：</p>
@@ -298,15 +364,15 @@
 
     <h2 id="Importing-Photos-Files-and-Camera">导入照片、文件与相机</h2>
     <ul>
-      <li><strong>照片：</strong>使用 Apple 系统照片选择器。PrintStudio 只会接收您明确选择的照片。主屏幕一次最多可选择 50 张；工作区照片选择器一次最多可选择 10 张。</li>
+      <li><strong>照片：</strong>使用 Apple 系统照片选择器。PrintStudio 只会接收您明确选择的照片。在主页或工作区一次最多可选择 50 张。</li>
       <li><strong>文件：</strong>使用 Apple 系统“文件”选择器，支持一次选择多个图片文件。</li>
-      <li><strong>相机：</strong>在带有相机的设备上，于工作区点击“相机”并在提示时授予相机权限。在无相机的设备或模拟器上，“相机”选项会改为打开系统照片图库选择器。</li>
+      <li><strong>相机：</strong>在带有相机的设备上，于工作区点击“相机”并在提示时授予相机权限。在无相机的设备或模拟器上，“相机”选项会改为打开系统照片图库选择器，iOS 可能会请求照片图库访问权限，以便您选择一张照片。</li>
       <li><strong>拖放：</strong>在 iPad 上，您可以将图片拖入工作区。</li>
       <li>导入和相机拍摄的图片都会重新编码，并移除 Exif、XMP、IPTC 和注释等元数据。您的原始文件与照片不会被更改或删除。</li>
     </ul>
 
     <h2 id="Camera-and-Photo-Permissions">相机与照片权限</h2>
-    <p>PrintStudio 使用 Apple 系统照片选择器，无需访问您的整个照片图库。只有当您点击“相机”时才会请求相机权限；相机拍摄的照片仅存储在本应用的本地图片存储中，不会写入您的相册。PrintStudio 不会请求麦克风、位置、通讯录或追踪权限。</p>
+    <p>PrintStudio 使用 Apple 系统照片选择器，不会扫描您的相册，只会接收您选择的照片。只有在带相机的设备上点击“相机”时才会请求相机权限；相机拍摄的照片仅存储在本应用的本地图片存储中，不会写入您的相册。在无相机的设备上点击“相机”时，会改为打开系统照片图库选择器，iOS 可能会请求照片图库访问权限，以便您选择一张照片用于排版。PrintStudio 不会请求麦克风、位置、通讯录或追踪权限。</p>
     <p>如果相机权限曾被拒绝，请在<strong>“设置” &gt; “隐私与安全性” &gt; “相机” &gt; “PrintStudio”</strong>中启用，或改用“导入照片”/“导入文件”。</p>
 
     <h2 id="Exports-Sharing-and-Printing">导出、分享与打印</h2>
@@ -320,7 +386,7 @@
     <h2 id="Managing-Your-Data">管理您的数据</h2>
     <p>您导入或创建的所有内容都只留在您的设备上。PrintStudio 没有账号、没有云同步，也不会将您的照片、项目或导出文件存储到服务器。</p>
     <ul>
-      <li><strong>“清除导出”</strong>（<strong>“设置” &gt; “存储” &gt; “清除导出”</strong>）：从本应用的“导出”文件夹中删除导出文件，同时保留项目和导入的图片。</li>
+      <li><strong>“清除导出文件”</strong>（<strong>“设置” &gt; “存储” &gt; “清除导出文件”</strong>）：从本应用的“导出”文件夹中删除导出文件，同时保留项目和导入的图片。</li>
       <li><strong>“重置所有数据”</strong>（<strong>“设置” &gt; “存储” &gt; “重置所有数据”</strong>）：从您的设备上永久删除已保存的项目、导入的图片和背景图像、自定义预设、打印机配置和导出文件。此操作无法撤销。</li>
       <li><strong>卸载本应用：</strong>会从您的设备上移除本应用及其本地数据，具体受您与 Apple 控制的备份设置影响。</li>
       <li><strong>可选的分析与崩溃报告：</strong>您可以随时在<strong>“设置” &gt; “隐私”</strong>中关闭。关闭后会停止收集，并删除尚未发送的崩溃报告。</li>
@@ -337,6 +403,7 @@
       <li><strong>找不到导出的文件：</strong>打开“设置” &gt; “存储”查看本地保存的导出文件数量，或返回“输出” &gt; “导出与打印”重新导出并分享或打印。</li>
       <li><strong>照片无法导入：</strong>请确认它是 iOS 支持的图片文件，而不是 PDF 或文档。可以尝试改用另一种选择器（照片或文件）导入，并检查设备可用存储空间。</li>
       <li><strong>相机无法打开：</strong>请在 iOS“设置”中检查相机权限；模拟器没有相机，请改用“导入照片”或“导入文件”。</li>
+      <li><strong>打印面板中找不到 AirPrint 打印机：</strong>请确认 iPhone 或 iPad 与打印机连接到同一 Wi-Fi 网络，并在<strong>“设置” &gt; “隐私与安全性” &gt; “本地网络” &gt; “PrintStudio”</strong>中允许本地网络访问，同时确认打印机支持 AirPrint。然后重新打开打印面板。</li>
       <li><strong>已保存的项目无法读取：</strong>PrintStudio 会将无法读取的项目文件移开，以便其他项目仍可正常打开。如需帮助，请将提示中的信息通过邮件发送给我们。</li>
     </ul>
 

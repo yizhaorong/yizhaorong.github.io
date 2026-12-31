@@ -4,17 +4,66 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PrintStudio — 精确尺寸照片排版与打印（iPhone / iPad）</title>
-  <meta name="description" content="PrintStudio 是一款注重隐私的 iPhone 与 iPad 照片排版及精确尺寸打印应用。支持智能排版与布局模板、打印机校准，并可导出 PDF、PNG、JPEG、HEIC 或 TIFF。">
+  <meta name="description" content="PrintStudio 是一款注重隐私的 iPhone 与 iPad 照片排版与精确尺寸打印应用，支持布局模板、打印机校准及 PDF、PNG、JPEG、HEIC、TIFF 导出。">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="PrintStudio — 精确尺寸照片排版与打印（iPhone / iPad）">
-  <meta property="og:description" content="PrintStudio 是一款注重隐私的 iPhone 与 iPad 照片排版及精确尺寸打印应用。支持智能排版与布局模板、打印机校准，并可导出 PDF、PNG、JPEG、HEIC 或 TIFF。">
+  <meta property="og:description" content="PrintStudio 是一款注重隐私的 iPhone 与 iPad 照片排版与精确尺寸打印应用，支持布局模板、打印机校准及 PDF、PNG、JPEG、HEIC、TIFF 导出。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://yizhaorong.github.io/PrintStudio/index-zh.html">
   <meta property="og:site_name" content="PrintStudio">
   <meta property="og:locale" content="zh_CN">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://yizhaorong.github.io/PrintStudio/og-image-zh.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PrintStudio — 适用于 iPhone 与 iPad 的精确尺寸照片排版与打印应用">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PrintStudio — 精确尺寸照片排版与打印（iPhone / iPad）">
+  <meta name="twitter:description" content="PrintStudio 是一款注重隐私的 iPhone 与 iPad 照片排版与精确尺寸打印应用，支持布局模板、打印机校准及 PDF、PNG、JPEG、HEIC、TIFF 导出。">
+  <meta name="twitter:image" content="https://yizhaorong.github.io/PrintStudio/og-image-zh.jpg">
+  <meta name="twitter:image:alt" content="PrintStudio — 适用于 iPhone 与 iPad 的精确尺寸照片排版与打印应用">
+  <link rel="icon" href="./favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="./favicon-16x16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" sizes="180x180">
   <link rel="canonical" href="https://yizhaorong.github.io/PrintStudio/index-zh.html">
+  <link rel="alternate" hreflang="en" href="https://yizhaorong.github.io/PrintStudio/">
+  <link rel="alternate" hreflang="zh-CN" href="https://yizhaorong.github.io/PrintStudio/index-zh.html">
+  <link rel="alternate" hreflang="x-default" href="https://yizhaorong.github.io/PrintStudio/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": "https://yizhaorong.github.io/PrintStudio/#app",
+    "name": "PrintStudio",
+    "url": "https://yizhaorong.github.io/PrintStudio/",
+    "image": "https://yizhaorong.github.io/PrintStudio/og-image-zh.jpg",
+    "icon": "https://yizhaorong.github.io/PrintStudio/printstudio-icon.png",
+    "screenshot": [
+      "https://yizhaorong.github.io/PrintStudio/screenshots/printstudio-home.webp",
+      "https://yizhaorong.github.io/PrintStudio/screenshots/printstudio-workspace.webp",
+      "https://yizhaorong.github.io/PrintStudio/screenshots/printstudio-templates.webp",
+      "https://yizhaorong.github.io/PrintStudio/screenshots/printstudio-export.webp"
+    ],
+    "description": "PrintStudio 是一款注重隐私的 iPhone 与 iPad 照片排版与精确尺寸打印应用，支持布局模板、打印机校准及 PDF、PNG、JPEG、HEIC、TIFF 导出。",
+    "applicationCategory": "MultimediaApplication",
+    "applicationSubCategory": "Photography",
+    "operatingSystem": "iOS 17.0+, iPadOS 17.0+",
+    "softwareVersion": "1.0.0",
+    "inLanguage": ["en", "zh-CN", "zh-TW", "ja", "ko", "es", "fr", "de", "pt-BR", "it", "ru", "ar", "he"],
+    "featureList": [
+      "智能排版与 25 个布局模板",
+      "精确尺寸打印与 100 mm 打印机校准",
+      "多页项目与海报分页拼接",
+      "证件照与 2/4/6/9 宫格多联排版",
+      "导出 150/300/600 DPI 的 PDF、PNG、JPEG、HEIC 或 TIFF",
+      "数据保存在设备本地，可选分析与崩溃报告默认关闭"
+    ],
+    "author": { "@type": "Person", "name": "Yizhaorong" },
+    "publisher": { "@type": "Person", "name": "Yizhaorong" }
+  }
+  </script>
   <style>
     :root {
       color-scheme: light dark;
@@ -40,7 +89,7 @@
       }
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
     body {
       margin: 0;
       background: var(--bg);
@@ -59,6 +108,7 @@
       border-radius: 0 0 8px 0;
     }
     .skip-link:focus { left: 0; }
+    main:focus { outline: none; }
     a { color: var(--accent); text-underline-offset: 2px; }
     a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
     .site-header {
@@ -142,7 +192,6 @@
       font-size: clamp(2.1rem, 6vw, 2.8rem);
       line-height: 1.1;
       letter-spacing: -.03em;
-      scroll-margin-top: 84px;
     }
     .hero {
       display: flex;
@@ -214,7 +263,6 @@
       font-size: 1.35rem;
       line-height: 1.25;
       letter-spacing: -.015em;
-      scroll-margin-top: 84px;
     }
     .policy h3 {
       margin: 0 0 6px;
@@ -238,6 +286,42 @@
       border-radius: 14px;
     }
     .card p { margin: 0; font-size: .95rem; }
+    .section-note { margin: 0 0 16px; color: var(--muted); font-size: .95rem; }
+    .shots {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      margin: 18px 0 8px;
+    }
+    .shot {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .shot img {
+      display: block;
+      width: 100%;
+      max-width: 230px;
+      height: auto;
+      margin: 0 auto;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: 0 14px 34px rgba(15, 30, 60, .14);
+    }
+    .shot figcaption {
+      color: var(--muted);
+      font-size: .84rem;
+      line-height: 1.45;
+      text-align: center;
+    }
+    @media (prefers-color-scheme: dark) {
+      .shot img { box-shadow: 0 14px 34px rgba(0, 0, 0, .45); }
+    }
+    @media (max-width: 640px) {
+      .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+    }
     .callout {
       margin: 20px 0;
       padding: 16px 18px;
@@ -270,15 +354,39 @@
       .header-inner, .footer-inner { padding-left: 16px; padding-right: 16px; }
       .wrap { padding-left: 16px; padding-right: 16px; }
       main.wrap { padding-top: 24px; padding-bottom: 40px; }
+      .header-inner { flex-direction: column; align-items: flex-start; gap: 2px 0; padding-top: 10px; padding-bottom: 10px; }
+      .header-inner nav { gap: 4px 14px; font-size: .9rem; }
+      .header-inner nav a { padding: 3px 0; }
+      html { scroll-padding-top: 104px; }
       .policy h2 { margin-top: 30px; padding-top: 20px; font-size: 1.25rem; }
+    }
+    @media (max-width: 360px) {
+      .header-inner nav { gap: 3px 10px; font-size: .82rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
     }
     @media print {
+      :root {
+        color-scheme: light;
+        --bg: #fff;
+        --surface: #fff;
+        --text: #000;
+        --muted: #333;
+        --border: #999;
+        --accent: #000;
+        --accent-soft: #fff;
+      }
       .site-header { position: static; }
       body { background: #fff; color: #000; font-size: 11pt; }
-      a { color: #000; }
+      .skip-link { display: none !important; }
+      .brand, .brand-mark, nav a, .btn, .btn-primary, .eyebrow, .meta, .section-note, .shot figcaption, .pills li, footer, .footer a { color: #000 !important; background: #fff !important; border-color: #999 !important; }
+      .brand-mark { border: 1px solid #000 !important; }
+      .summary, .callout, .support-toc, th, td, table { background: #fff !important; color: #000 !important; }
+      a { color: #000 !important; text-decoration: underline; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; }
+      h2, h3, h4 { break-after: avoid; }
+      figure, table, .callout, .card, .summary { break-inside: avoid; }
     }
   </style>
 </head>
@@ -295,7 +403,7 @@
     </nav>
   </div>
 </header>
-<main class="wrap" id="main">
+<main class="wrap" id="main" tabindex="-1">
   <article class="policy">
     <header class="hero">
       <img class="hero-icon" src="/PrintStudio/printstudio-icon.png" alt="PrintStudio 应用图标" width="128" height="128" decoding="async">
@@ -317,11 +425,32 @@
       </div>
     </header>
 
+    <h2 id="Screenshots">看看 PrintStudio 的实际界面</h2>
+    <p class="section-note">来自 iPhone 应用的真实截图。排版、打印检查与导出全部在您的设备本地完成。</p>
+    <div class="shots">
+      <figure class="shot">
+        <img src="./screenshots/printstudio-home.webp" alt="PrintStudio 首页（英文界面），显示 New Print、Import photos、Import files 按钮，Smart print 与 Travel prints 最近项目，以及最近导出。" width="880" height="1912" decoding="async" loading="lazy">
+        <figcaption>首页：新建打印项目与最近项目</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="./screenshots/printstudio-workspace.webp" alt="PrintStudio 工作区（英文界面），显示 A4 页面上的 Travel prints 项目、选中的 100 × 150 mm Photo A、编辑控件，以及 Add、Layout、View、Inspector、Undo、Redo 工具栏。" width="880" height="1912" decoding="async" loading="lazy">
+        <figcaption>工作区：A4 页面上的 100 × 150 mm 精确尺寸排版</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="./screenshots/printstudio-templates.webp" alt="PrintStudio 打印模板界面（英文界面），选中 Multi-up 标签与 4-up 网格，纸张选中 A4，并显示使用 Photo A 的 4 张照片 2 × 2 网格预览。" width="880" height="1912" decoding="async" loading="lazy">
+        <figcaption>A4 纸张上的多联排版布局模板</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="./screenshots/printstudio-export.webp" alt="PrintStudio 导出与打印界面（英文界面），显示含 2 页 A4、8 张照片的 Smart print 项目、已选择 PDF、已开启裁切线、颜色与照片质量选项，以及 Save PDF 按钮。" width="880" height="1912" decoding="async" loading="lazy">
+        <figcaption>导出与打印：PDF、PNG、JPEG、HEIC 与 TIFF</figcaption>
+      </figure>
+    </div>
+
     <h2 id="What-You-Can-Do">主要功能</h2>
     <div class="grid">
       <section class="card">
         <h3>智能排版与布局模板</h3>
-        <p>导入照片后，“智能排版”（Smart Arrange）会自动生成保留每张照片原始宽高比的均衡网格。提供 25 套适用于 2–5 张照片的布局模板、针对 1 张和 6 张以上照片自动生成的版式、证件照尺寸，以及 2/4/6/9 宫格拼版。</p>
+        <p>导入照片后，“智能排版”（Smart Arrange）会自动生成保留每张照片原始宽高比的均衡网格。提供 25 套适用于 2–5 张照片的布局模板、针对 1 张和 6 张以上照片自动生成的版式、证件照尺寸，以及 2/4/6/9 宫格多联排版。</p>
       </section>
       <section class="card">
         <h3>精确尺寸打印与打印机校准</h3>
@@ -357,7 +486,7 @@
     <h2 id="Support">支持</h2>
     <p>在 <a href="./Support-zh.html">PrintStudio 支持页面</a> 查看快速开始、精确尺寸打印与校准技巧、常见问题排查、数据删除说明以及应用信息。您也可以通过 <a href="mailto:yizhaorong@163.com">yizhaorong@163.com</a> 联系我们。</p>
     <div class="callout">
-      <p><strong>试用 PrintStudio：</strong>无需账号或登录。点击主屏幕上的<strong>“试用示例”</strong>（Try demo）可打开内置的“Travel prints”示例项目；即使没有打印机，也可以查看排版、运行打印检查并创建导出文件。</p>
+      <p><strong>试用 PrintStudio：</strong>无需账号或登录。在主页点击<strong>“新建打印项目”</strong>，或导入照片 / 文件即可开始排版；即使没有打印机，也可以查看排版、运行打印检查并创建导出文件。</p>
     </div>
 
     <h2 id="Availability">上架信息</h2>

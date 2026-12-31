@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>隐私政策 | PrintStudio</title>
-  <meta name="description" content="PrintStudio 隐私政策：照片、项目和导出文件保留在您的设备上。Firebase Analytics 与 Crashlytics 默认关闭，仅在您主动选择开启后收集去标识化的使用与崩溃数据。">
+  <meta name="description" content="PrintStudio 隐私政策：照片、项目和导出文件保留在设备上。Firebase Analytics 与 Crashlytics 默认关闭，仅在主动选择开启后收集去标识化数据。">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="隐私政策 | PrintStudio">
@@ -13,8 +13,52 @@
   <meta property="og:url" content="https://yizhaorong.github.io/PrintStudio/Privacy-zh.html">
   <meta property="og:site_name" content="PrintStudio">
   <meta property="og:locale" content="zh_CN">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://yizhaorong.github.io/PrintStudio/og-image-zh.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PrintStudio — 适用于 iPhone 与 iPad 的精确尺寸照片排版与打印应用">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="隐私政策 | PrintStudio">
+  <meta name="twitter:description" content="PrintStudio 让您的照片保留在设备上。可选的分析与崩溃诊断默认关闭，需要您的同意才会收集。">
+  <meta name="twitter:image" content="https://yizhaorong.github.io/PrintStudio/og-image-zh.jpg">
+  <meta name="twitter:image:alt" content="PrintStudio — 适用于 iPhone 与 iPad 的精确尺寸照片排版与打印应用">
+  <link rel="icon" href="./favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="./favicon-16x16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" sizes="180x180">
   <link rel="canonical" href="https://yizhaorong.github.io/PrintStudio/Privacy-zh.html">
+  <link rel="alternate" hreflang="en" href="https://yizhaorong.github.io/PrintStudio/Privacy.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://yizhaorong.github.io/PrintStudio/Privacy-zh.html">
+  <link rel="alternate" hreflang="x-default" href="https://yizhaorong.github.io/PrintStudio/Privacy.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://yizhaorong.github.io/PrintStudio/Privacy-zh.html#webpage",
+    "url": "https://yizhaorong.github.io/PrintStudio/Privacy-zh.html",
+    "name": "隐私政策 | PrintStudio",
+    "description": "PrintStudio 隐私政策：照片、项目和导出文件保留在您的设备上。Firebase Analytics 与 Crashlytics 默认关闭，仅在您主动选择开启后收集去标识化的使用与崩溃数据。",
+    "inLanguage": "zh-CN",
+    "dateModified": "2026-12-31",
+    "version": "2.0",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "PrintStudio",
+      "url": "https://yizhaorong.github.io/PrintStudio/"
+    },
+    "about": {
+      "@type": "SoftwareApplication",
+      "@id": "https://yizhaorong.github.io/PrintStudio/#app",
+      "name": "PrintStudio",
+      "url": "https://yizhaorong.github.io/PrintStudio/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "iOS 17.0+, iPadOS 17.0+",
+      "description": "PrintStudio 是一款注重隐私的 iPhone 与 iPad 照片排版及精确尺寸打印应用。"
+    },
+    "publisher": { "@type": "Person", "name": "Yizhaorong" }
+  }
+  </script>
   <style>
     :root {
       color-scheme: light dark;
@@ -40,7 +84,7 @@
       }
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
     body {
       margin: 0;
       background: var(--bg);
@@ -59,6 +103,7 @@
       border-radius: 0 0 8px 0;
     }
     .skip-link:focus { left: 0; }
+    main:focus { outline: none; }
     a { color: var(--accent); text-underline-offset: 2px; }
     a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
     .site-header {
@@ -100,6 +145,9 @@
       font-weight: 700;
       line-height: 1;
     }
+    @media (prefers-color-scheme: dark) {
+      .brand-mark { color: #0e1116; }
+    }
     nav[aria-label="主导航"] {
       display: flex;
       align-items: center;
@@ -140,7 +188,6 @@
       font-size: clamp(2rem, 5vw, 2.65rem);
       line-height: 1.15;
       letter-spacing: -.02em;
-      scroll-margin-top: 84px;
     }
     .meta {
       margin: 0;
@@ -169,7 +216,6 @@
       font-size: 1.35rem;
       line-height: 1.3;
       letter-spacing: -.015em;
-      scroll-margin-top: 84px;
     }
     .policy h3 {
       margin: 22px 0 8px;
@@ -220,17 +266,41 @@
       .header-inner, .footer-inner { padding-left: 16px; padding-right: 16px; }
       .wrap { padding-left: 16px; padding-right: 16px; }
       main.wrap { padding-top: 24px; padding-bottom: 40px; }
+      .header-inner { flex-direction: column; align-items: flex-start; gap: 2px 0; padding-top: 10px; padding-bottom: 10px; }
+      .header-inner nav { gap: 4px 14px; font-size: .9rem; }
+      .header-inner nav a { padding: 3px 0; }
+      html { scroll-padding-top: 104px; }
       .summary { padding: 17px 16px; }
       .policy h2 { margin-top: 30px; padding-top: 20px; font-size: 1.25rem; }
       th, td { padding: 8px 9px; }
+    }
+    @media (max-width: 360px) {
+      .header-inner nav { gap: 3px 10px; font-size: .82rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
     }
     @media print {
+      :root {
+        color-scheme: light;
+        --bg: #fff;
+        --surface: #fff;
+        --text: #000;
+        --muted: #333;
+        --border: #999;
+        --accent: #000;
+        --accent-soft: #fff;
+      }
       .site-header { position: static; }
       body { background: #fff; color: #000; font-size: 11pt; }
-      a { color: #000; }
+      .skip-link { display: none !important; }
+      .brand, .brand-mark, nav a, .btn, .btn-primary, .eyebrow, .meta, .section-note, .shot figcaption, .pills li, footer, .footer a { color: #000 !important; background: #fff !important; border-color: #999 !important; }
+      .brand-mark { border: 1px solid #000 !important; }
+      .summary, .callout, .support-toc, th, td, table { background: #fff !important; color: #000 !important; }
+      a { color: #000 !important; text-decoration: underline; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; }
+      h2, h3, h4 { break-after: avoid; }
+      figure, table, .callout, .card, .summary { break-inside: avoid; }
     }
   </style>
 </head>
@@ -247,7 +317,7 @@
     </nav>
   </div>
 </header>
-<main class="wrap" id="main">
+<main class="wrap" id="main" tabindex="-1">
   <article class="policy">
     <header class="policy-header">
       <p class="eyebrow">PrintStudio 法律文件</p>
@@ -295,7 +365,7 @@
     <h2 id="Information-Processed-on-Your-Device">仅在设备本地处理的信息</h2>
     <p>为实现各项功能，PrintStudio 仅在<strong>您的设备本地</strong>处理以下信息，绝不会传输给我们或 Firebase：</p>
     <ul>
-      <li><strong>照片和图片</strong>：您通过 Apple 系统照片选择器（PhotosPicker）或“文件”选择器明确选择的图片、您主动选择“相机”选项时拍摄的照片，以及您为页面添加的背景图片。</li>
+      <li><strong>照片和图片</strong>：您通过 Apple 系统照片选择器（PhotosPicker）、无可用相机时使用的系统照片图库选择器或“文件”选择器明确选择的图片、您主动选择“相机”选项时拍摄的照片，以及您为页面添加的背景图片。</li>
       <li><strong>项目数据</strong>：纸张尺寸、方向、边距、多页排版、模板、页面装饰（背景色、背景图片、边框、圆角）、图片位置与裁剪、裁剪区域、旋转、输出选项、校准比例、裁切线及相关设置。</li>
       <li><strong>打印机配置和自定义纸张预设</strong>：由您创建的内容。</li>
       <li><strong>应用偏好设置</strong>：外观、首次引导完成状态、您对分析与崩溃数据收集的同意选择（默认关闭）等存储在 UserDefaults 中的设置。</li>
@@ -304,17 +374,17 @@
     <p>上述信息存储在您设备上本应用的沙盒内（包括 Application Support/PrintStudio 目录、UserDefaults、本地图片存储和“导出”文件夹）。相机拍摄的照片会重新编码，仅保存在本应用的本地图片存储中，不会写入您的相册。如果您启用了 iCloud 备份、电脑备份或其他设备备份，设备备份可能包含本应用数据；此类备份由您和 Apple 控制，而非我们。</p>
 
     <h2 id="Photos-and-Metadata">图片与元数据</h2>
-    <p>PrintStudio 仅访问您通过 Apple 系统照片选择器或“文件”选择器明确选择的照片和文件，并且仅在您选择“相机”选项并授予相机权限时使用相机。本应用不会扫描或访问您的整个相册，也不会申请访问您的麦克风或位置。如果相机不可用或您拒绝相机权限，您仍可通过系统照片选择器或“文件”选择器导入图片。</p>
+    <p>PrintStudio 仅访问您通过 Apple 系统照片选择器或“文件”选择器明确选择的照片和文件，并且仅在您选择“相机”选项并授予相机权限时使用相机。PrintStudio 不会扫描您的相册。在无相机的设备上选择“相机”时，会改为打开系统照片图库选择器，iOS 可能会请求照片图库访问权限，以便您选择一张照片用于排版。PrintStudio 不会申请访问您的麦克风或位置。如果相机不可用或您拒绝相机权限，您仍可通过系统照片选择器或“文件”选择器导入图片。</p>
     <p>当您导入图片（包括使用相机拍摄的照片）时，PrintStudio 会重新编码图片并移除 Exif、XMP、IPTC 和注释等元数据段。位置（GPS）和相机信息不会保存到本应用的存储中。您相册或“文件”中的原始照片不会被修改或删除，相机拍摄的照片也不会写入您的相册。</p>
 
     <h2 id="Exports-Sharing-and-Printing">导出、分享与打印</h2>
     <p>导出的 PDF、PNG、JPEG、HEIC、TIFF 文件会保存在本应用本地的“导出”文件夹中，直到您分享、打印或删除它们。分享功能使用 Apple 系统分享面板，打印功能使用 Apple AirPrint 或系统打印服务。</p>
-    <p>当您选择分享或打印时，所选文件会传递给由您选择的目标（例如其他应用、云服务或打印机）。这些第三方按其各自的隐私政策处理文件，我们不会接收、存储或控制该传输。AirPrint 打印任务会直接发送到您本地网络或 Wi-Fi 中的打印机，不会经过我们的服务器。</p>
+    <p>当您选择分享或打印时，所选文件会传递给由您选择的目标（例如其他应用、云服务或打印机）。这些第三方按其各自的隐私政策处理文件，我们不会接收、存储或控制该传输。AirPrint 打印任务会直接发送到您本地网络或 Wi-Fi 中的打印机，不会经过我们的服务器。打印时，iOS 可能会请求“本地网络”权限，以便 PrintStudio 发现并发送打印任务到 AirPrint 打印机；PrintStudio 仅将此权限用于打印。</p>
 
     <h2 id="Local-Storage-Retention-and-Deletion">本地存储、保留与删除</h2>
     <p>您的照片、项目、打印机配置和导出文件均存储在您的设备本地。我们不会在服务器上保留这些内容。您可以在本应用的“设置”中管理本地数据：</p>
     <ul>
-      <li><strong>“清除导出”（Clear Exports）</strong>：从本应用的“导出”文件夹中删除导出文件，同时保留项目和导入的图片。</li>
+      <li><strong>“清除导出文件”（Clear Exports）</strong>：从本应用的“导出”文件夹中删除导出文件，同时保留项目和导入的图片。</li>
       <li><strong>“重置所有数据”（Reset All Data）</strong>：从您的设备上永久删除已保存的项目、导入的图片和背景图片、自定义预设、打印机配置和导出文件。</li>
       <li><strong>删除或卸载本应用</strong>：会从设备上移除本应用的本地数据，具体受 Apple 及您的设备备份设置控制。</li>
     </ul>
@@ -353,17 +423,17 @@
       <li>向当地数据保护或隐私监管机构投诉；以及</li>
       <li>在加州法律下，知悉所收集的信息并请求删除或更正。我们不出售个人信息，也不将其用于跨上下文行为广告而共享，且在过去 12 个月内未这样做。</li>
     </ul>
-    <p>我们不维护用户账号，也不另行保存您的照片、项目或导出文件的开发者侧副本。您可以随时通过<strong>“设置” &gt; “重置所有数据”</strong>、<strong>“清除导出”</strong>或卸载本应用来删除本地数据。您可以随时在<strong>“设置” &gt; “隐私”</strong>中停止 Firebase 收集；有关如何请求删除历史 Firebase 数据，请参见<a href="#Local-Storage-Retention-and-Deletion">本地存储、保留与删除</a>。</p>
+    <p>我们不维护用户账号，也不另行保存您的照片、项目或导出文件的开发者侧副本。您可以随时通过<strong>“设置” &gt; “存储” &gt; “重置所有数据”</strong>、<strong>“设置” &gt; “存储” &gt; “清除导出文件”</strong>或卸载本应用来删除本地数据。您可以随时在<strong>“设置” &gt; “隐私”</strong>中停止 Firebase 收集；有关如何请求删除历史 Firebase 数据，请参见<a href="#Local-Storage-Retention-and-Deletion">本地存储、保留与删除</a>。</p>
     <p>如欲行使您的权利，请发送邮件至 <a href="mailto:yizhaorong@163.com">yizhaorong@163.com</a>。我们将在适用法律要求的期限内回复（通常为 30 天内；加州请求为 45 天内）。我们可能需要您提供有助于定位相关 Firebase 安装的信息；由于数据不与身份关联，我们可能无法识别具体记录，届时我们会向您说明，并按您的要求停止后续收集。我们不出售或共享个人信息，也不会因您行使隐私权利而对您进行歧视。</p>
 
     <h2 id="International-Users-and-Language">国际用户与语言</h2>
-    <p>PrintStudio 面向全球用户提供。您的照片、项目和导出文件在您的设备本地处理。如您主动选择开启，分析与崩溃数据将由 Google Firebase 在可能位于您所在国家或地区之外（包括美国）的服务器上处理。在适用情况下，Google 依据其数据处理与安全条款采用标准合同条款（以及适用的英国附录）等适当保障措施。本应用支持 13 种语言。本隐私政策提供英文和简体中文版本；如不同语言版本之间存在歧义或冲突，在适用法律允许的范围内以英文版本为准。</p>
+    <p>PrintStudio 计划面向全球用户提供。您的照片、项目和导出文件在您的设备本地处理。如您主动选择开启，分析与崩溃数据将由 Google Firebase 在可能位于您所在国家或地区之外（包括美国）的服务器上处理。在适用情况下，Google 依据其数据处理与安全条款采用标准合同条款（以及适用的英国附录）等适当保障措施。本应用支持 13 种语言。本隐私政策提供英文和简体中文版本；如不同语言版本之间存在歧义或冲突，在适用法律允许的范围内以英文版本为准。</p>
 
     <h2 id="Changes-to-This-Privacy-Policy">隐私政策变更</h2>
     <p>我们可能不时更新本隐私政策，以反映本应用、我们的服务提供商或适用法律的变化。更新时，我们会在本页面发布修订后的政策，更新上方的版本号和“最后更新”日期，并在发布新版本 App 之前更新我们的 App Store 隐私披露。如果我们做出重大变更——特别是涉及我们收集的分析或崩溃数据或使用方式——我们会在本应用内或本页面提供额外提示，并在适用情况下、变更对您生效前再次征得您的同意。建议您定期查看本页面。</p>
 
     <h2 id="Policy-History">政策版本历史</h2>
-    <table>
+    <table aria-labelledby="Policy-History">
       <thead>
         <tr>
           <th scope="col">版本</th>

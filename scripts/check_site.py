@@ -10,6 +10,7 @@ Uses only the Python standard library. Exits non-zero when a problem is found.
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import sys
@@ -59,6 +60,11 @@ PRINTSTUDIO_STANDALONE_PAGES = [
     "PrintStudio/Support.html",
     "PrintStudio/Support-zh.html",
 ]
+PRINTSTUDIO_LANG_PAIRS = [
+    ("PrintStudio/index.html", "PrintStudio/index-zh.html"),
+    ("PrintStudio/Support.html", "PrintStudio/Support-zh.html"),
+    ("PrintStudio/Privacy.html", "PrintStudio/Privacy-zh.html"),
+]
 HEXO_SHELL_MARKERS = (
     "hexo-configurations",
     "/archives/",
@@ -94,12 +100,18 @@ class PageParser(HTMLParser):
         self.assets: list[tuple[str, str, str, int]] = []
         self.images: list[tuple[dict[str, str], int]] = []
         self.ids: set[str] = set()
+        self.duplicate_ids: set[str] = set()
         self.h1_count = 0
+        self.ld_json: list[str] = []
+        self._in_ld_json = False
+        self._ld_parts: list[str] = []
 
     def _collect(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         line = self.getpos()[0]
         attr = {k.lower(): (v if v is not None else "") for k, v in attrs}
         if "id" in attr and attr["id"]:
+            if attr["id"] in self.ids:
+                self.duplicate_ids.add(attr["id"])
             self.ids.add(attr["id"])
         if tag == "html" and "lang" in attr:
             self.lang = attr["lang"]
@@ -126,14 +138,70 @@ class PageParser(HTMLParser):
             self._in_title = True
         elif tag == "h1":
             self.h1_count += 1
+        elif tag == "script":
+            attr = {k.lower(): (v if v is not None else "") for k, v in attrs}
+            if attr.get("type", "").strip().lower() == "application/ld+json":
+                self._in_ld_json = True
+                self._ld_parts = []
 
     def handle_endtag(self, tag: str) -> None:
         if tag == "title":
             self._in_title = False
+        elif tag == "script" and self._in_ld_json:
+            self.ld_json.append("".join(self._ld_parts))
+            self._in_ld_json = False
+            self._ld_parts = []
 
     def handle_data(self, data: str) -> None:
         if self._in_title:
             self.title_parts.append(data)
+        if self._in_ld_json:
+            self._ld_parts.append(data)
+
+
+VOID_TAGS = {
+    "area", "base", "br", "col", "embed", "hr", "img", "input",
+    "link", "meta", "param", "source", "track", "wbr",
+}
+
+
+class NestingParser(HTMLParser):
+    """Check start/end tag nesting for the standalone PrintStudio pages."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.stack: list[tuple[str, int]] = []
+        self.errors: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag not in VOID_TAGS:
+            self.stack.append((tag, self.getpos()[0]))
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        return
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in VOID_TAGS:
+            return
+        line = self.getpos()[0]
+        if not self.stack:
+            self.errors.append(f"多余的结束标签 </{tag}>（line {line}）")
+            return
+        open_tag, open_line = self.stack[-1]
+        if open_tag == tag:
+            self.stack.pop()
+            return
+        self.errors.append(
+            f"标签嵌套不匹配：<{open_tag}>（line {open_line}）被 </{tag}> 关闭（line {line}）"
+        )
+        for index in range(len(self.stack) - 1, -1, -1):
+            if self.stack[index][0] == tag:
+                del self.stack[index:]
+                break
+
+    def finish(self) -> None:
+        for tag, line in self.stack:
+            self.errors.append(f"未闭合标签 <{tag}>（line {line}）")
 
 
 def rel(path: Path) -> str:
@@ -147,6 +215,87 @@ def expected_page_path(rel_path: str) -> str:
     if rel_path.endswith("/index.html"):
         return "/" + rel_path[: -len("index.html")]
     return "/" + rel_path
+
+
+def image_dimensions(path: Path) -> tuple[int, int] | None:
+    """Read intrinsic dimensions for PNG, JPEG and WebP without third-party libraries."""
+    try:
+        data = path.read_bytes()
+    except OSError:
+        return None
+    if data[:8] == b"\x89PNG\r\n\x1a\n" and len(data) >= 24:
+        return int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+    if data[:2] == b"\xff\xd8":
+        index = 2
+        sof_markers = {
+            0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7,
+            0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF,
+        }
+        while index + 9 <= len(data):
+            if data[index] != 0xFF:
+                index += 1
+                continue
+            while index < len(data) and data[index] == 0xFF:
+                index += 1
+            if index >= len(data):
+                break
+            marker = data[index]
+            index += 1
+            if marker in (0x01, 0xD8, 0xD9) or 0xD0 <= marker <= 0xD7:
+                continue
+            if index + 2 > len(data):
+                break
+            segment_length = int.from_bytes(data[index:index + 2], "big")
+            if segment_length < 2:
+                break
+            if marker in sof_markers and index + 7 <= len(data):
+                height = int.from_bytes(data[index + 3:index + 5], "big")
+                width = int.from_bytes(data[index + 5:index + 7], "big")
+                return width, height
+            index += segment_length
+        return None
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP" and len(data) >= 30:
+        chunk = data[12:16]
+        if chunk == b"VP8X":
+            width = 1 + int.from_bytes(data[24:27], "little")
+            height = 1 + int.from_bytes(data[27:30], "little")
+            return width, height
+        if chunk == b"VP8 ":
+            width = int.from_bytes(data[26:28], "little") & 0x3FFF
+            height = int.from_bytes(data[28:30], "little") & 0x3FFF
+            return width, height
+        if chunk == b"VP8L" and len(data) >= 25:
+            bits = int.from_bytes(data[21:25], "little")
+            width = (bits & 0x3FFF) + 1
+            height = ((bits >> 14) & 0x3FFF) + 1
+            return width, height
+    return None
+
+
+def printstudio_alternates(rel_path: str) -> dict[str, str] | None:
+    """Expected en / zh-CN / x-default alternates for a PrintStudio page pair."""
+    for en_rel, zh_rel in PRINTSTUDIO_LANG_PAIRS:
+        if rel_path in (en_rel, zh_rel):
+            en_url = BASE_URL.rstrip("/") + expected_page_path(en_rel)
+            zh_url = BASE_URL.rstrip("/") + expected_page_path(zh_rel)
+            return {"en": en_url, "zh-CN": zh_url, "x-default": en_url}
+    return None
+
+
+def check_json_asset_url(
+    rel_path: str, label: str, url: str, errors: list[str]
+) -> None:
+    parts = urlsplit(url)
+    if (
+        parts.scheme != "https"
+        or parts.netloc != BASE_HOST
+        or not parts.path
+    ):
+        errors.append(f"{rel_path}: JSON-LD {label} 应为本站 https 绝对 URL：{url!r}")
+        return
+    target = ROOT / unquote(parts.path).lstrip("/")
+    if not target.is_file():
+        errors.append(f"{rel_path}: JSON-LD {label} 指向不存在的文件：{url!r}")
 
 
 def resolve_local_ref(
@@ -198,6 +347,254 @@ def resolve_local_ref(
         errors.append(f"{rel(page)}: 本地引用不存在 {label}={raw!r} -> {shown}")
 
 
+def check_printstudio_metadata(
+    rel_path: str,
+    parser: PageParser,
+    one_meta,
+    twitter_card: str | None,
+    errors: list[str],
+) -> None:
+    """Validate SEO/social/icon/hreflang/JSON-LD metadata on PrintStudio pages."""
+    if twitter_card != "summary_large_image":
+        errors.append(
+            f"{rel_path}: PrintStudio 页面 twitter:card 应为 'summary_large_image'，"
+            f"实际 {twitter_card!r}"
+        )
+    og_image = one_meta("og:image")
+    og_image_type = one_meta("og:image:type")
+    og_image_width = one_meta("og:image:width")
+    og_image_height = one_meta("og:image:height")
+    one_meta("og:image:alt")
+    one_meta("twitter:title")
+    one_meta("twitter:description")
+    twitter_image = one_meta("twitter:image")
+    one_meta("twitter:image:alt")
+    locale_alt = one_meta("og:locale:alternate")
+
+    expected_locale_alt = "en_US" if parser.lang == "zh-CN" else "zh_CN"
+    if locale_alt != expected_locale_alt:
+        errors.append(
+            f"{rel_path}: og:locale:alternate 应为 {expected_locale_alt!r}，"
+            f"实际 {locale_alt!r}"
+        )
+    expected_og_rel = (
+        "PrintStudio/og-image-zh.jpg"
+        if rel_path.endswith("-zh.html")
+        else "PrintStudio/og-image.jpg"
+    )
+    expected_og_url = BASE_URL.rstrip("/") + "/" + expected_og_rel
+    if og_image != expected_og_url:
+        errors.append(f"{rel_path}: og:image 应为 {expected_og_url!r}，实际 {og_image!r}")
+    if twitter_image != og_image:
+        errors.append(f"{rel_path}: twitter:image 应与 og:image 一致")
+    if og_image_type != "image/jpeg":
+        errors.append(f"{rel_path}: og:image:type 应为 'image/jpeg'")
+    if og_image_width != "1200" or og_image_height != "630":
+        errors.append(
+            f"{rel_path}: og:image 尺寸声明应为 1200×630，"
+            f"实际 {og_image_width!r}×{og_image_height!r}"
+        )
+    og_path = ROOT / expected_og_rel
+    if not og_path.is_file():
+        errors.append(f"{rel_path}: OG 图片不存在 {expected_og_rel}")
+    elif image_dimensions(og_path) != (1200, 630):
+        errors.append(
+            f"{rel_path}: {expected_og_rel} 实际尺寸应为 1200×630，"
+            f"实际 {image_dimensions(og_path)}"
+        )
+
+    icon_links = [
+        (link.get("sizes", "").strip(), link.get("href", "").strip())
+        for link in parser.links
+        if "icon" in link.get("rel", "").lower().split()
+    ]
+    for size, href in (
+        ("32x32", "./favicon-32x32.png"),
+        ("16x16", "./favicon-16x16.png"),
+    ):
+        if (size, href) not in icon_links:
+            errors.append(f"{rel_path}: 缺少 rel=icon sizes={size} href={href}")
+    apple_icons = [
+        link.get("href", "").strip()
+        for link in parser.links
+        if "apple-touch-icon" in link.get("rel", "").lower().split()
+    ]
+    if "./apple-touch-icon.png" not in apple_icons:
+        errors.append(f"{rel_path}: 缺少 rel=apple-touch-icon ./apple-touch-icon.png")
+    for icon_rel, expected_size in (
+        ("PrintStudio/favicon-16x16.png", (16, 16)),
+        ("PrintStudio/favicon-32x32.png", (32, 32)),
+        ("PrintStudio/apple-touch-icon.png", (180, 180)),
+    ):
+        icon_path = ROOT / icon_rel
+        if not icon_path.is_file():
+            errors.append(f"PrintStudio 图标缺失：{icon_rel}")
+        elif image_dimensions(icon_path) != expected_size:
+            errors.append(
+                f"{icon_rel}: 尺寸应为 {expected_size[0]}×{expected_size[1]}，"
+                f"实际 {image_dimensions(icon_path)}"
+            )
+
+    expected_alts = printstudio_alternates(rel_path)
+    if expected_alts is not None:
+        alternates = [
+            (
+                link.get("hreflang", "").strip(),
+                link.get("href", "").strip(),
+            )
+            for link in parser.links
+            if "alternate" in link.get("rel", "").lower().split()
+            and link.get("hreflang", "").strip()
+        ]
+        if len(alternates) != len(expected_alts) or dict(alternates) != expected_alts:
+            errors.append(
+                f"{rel_path}: hreflang alternates 应为 {expected_alts}，实际 {alternates}"
+            )
+        own_url = expected_alts.get(parser.lang or "")
+        canonical = BASE_URL.rstrip("/") + expected_page_path(rel_path)
+        if own_url != canonical:
+            errors.append(f"{rel_path}: 页面语言与 hreflang/canonical 不一致")
+
+    if len(parser.ld_json) != 1:
+        errors.append(
+            f"{rel_path}: 需要且只能有一个 JSON-LD 脚本，实际 {len(parser.ld_json)} 个"
+        )
+    else:
+        raw_ld = parser.ld_json[0].strip()
+        try:
+            ld = json.loads(raw_ld)
+        except json.JSONDecodeError as exc:
+            errors.append(f"{rel_path}: JSON-LD 不是合法 JSON：{exc}")
+            ld = None
+        if ld is not None and not isinstance(ld, dict):
+            errors.append(f"{rel_path}: JSON-LD 顶层应为对象")
+        elif isinstance(ld, dict):
+            if "schema.org" not in str(ld.get("@context", "")):
+                errors.append(f"{rel_path}: JSON-LD @context 应包含 schema.org")
+            ld_type = ld.get("@type")
+            if rel_path in ("PrintStudio/index.html", "PrintStudio/index-zh.html"):
+                if ld_type != "SoftwareApplication":
+                    errors.append(
+                        f"{rel_path}: 产品页 JSON-LD @type 应为 SoftwareApplication，"
+                        f"实际 {ld_type!r}"
+                    )
+                for field in (
+                    "name", "url", "description", "image", "icon",
+                    "applicationCategory", "operatingSystem", "softwareVersion",
+                    "featureList", "author", "publisher",
+                ):
+                    if not ld.get(field):
+                        errors.append(
+                            f"{rel_path}: JSON-LD SoftwareApplication 缺少 {field}"
+                        )
+                if ld.get("name") != "PrintStudio":
+                    errors.append(f"{rel_path}: JSON-LD name 应为 PrintStudio")
+                if ld.get("url") != BASE_URL + "PrintStudio/":
+                    errors.append(
+                        f"{rel_path}: JSON-LD url 应为 {BASE_URL + 'PrintStudio/'!r}"
+                    )
+                for forbidden in ("offers", "aggregateRating", "downloadUrl", "installUrl"):
+                    if forbidden in ld:
+                        errors.append(
+                            f"{rel_path}: JSON-LD 不应包含未证实字段 {forbidden!r}"
+                        )
+                langs = ld.get("inLanguage")
+                if (
+                    not isinstance(langs, list)
+                    or len(langs) != 13
+                    or "en" not in langs
+                    or "zh-CN" not in langs
+                ):
+                    errors.append(
+                        f"{rel_path}: JSON-LD inLanguage 应为 13 种语言且含 en/zh-CN"
+                    )
+                screenshots = ld.get("screenshot")
+                if not isinstance(screenshots, list) or len(screenshots) != 4:
+                    errors.append(
+                        f"{rel_path}: JSON-LD screenshot 应为 4 张真实截图的 URL 数组"
+                    )
+                else:
+                    for shot_url in screenshots:
+                        if not isinstance(shot_url, str):
+                            errors.append(f"{rel_path}: JSON-LD screenshot 应为字符串 URL")
+                        else:
+                            check_json_asset_url(rel_path, "screenshot", shot_url, errors)
+                for key in ("image", "icon"):
+                    value = ld.get(key)
+                    if not isinstance(value, str):
+                        errors.append(f"{rel_path}: JSON-LD {key} 应为字符串 URL")
+                    else:
+                        check_json_asset_url(rel_path, key, value, errors)
+                for role in ("author", "publisher"):
+                    value = ld.get(role)
+                    if (
+                        not isinstance(value, dict)
+                        or value.get("@type") != "Person"
+                        or value.get("name") != "Yizhaorong"
+                    ):
+                        errors.append(
+                            f"{rel_path}: JSON-LD {role} 应为 Person/Yizhaorong"
+                        )
+            else:
+                if ld_type != "WebPage":
+                    errors.append(
+                        f"{rel_path}: 支持/隐私页 JSON-LD @type 应为 WebPage，"
+                        f"实际 {ld_type!r}"
+                    )
+                expected_url = BASE_URL.rstrip("/") + expected_page_path(rel_path)
+                if ld.get("url") != expected_url:
+                    errors.append(
+                        f"{rel_path}: JSON-LD url 应为 {expected_url!r}"
+                    )
+                for field in (
+                    "name", "description", "dateModified", "isPartOf", "about",
+                ):
+                    if not ld.get(field):
+                        errors.append(f"{rel_path}: JSON-LD WebPage 缺少 {field}")
+                if ld.get("inLanguage") != parser.lang:
+                    errors.append(
+                        f"{rel_path}: JSON-LD inLanguage 应与 lang={parser.lang!r} 一致"
+                    )
+                is_part_of = ld.get("isPartOf")
+                if (
+                    not isinstance(is_part_of, dict)
+                    or is_part_of.get("@type") != "WebSite"
+                    or is_part_of.get("url") != BASE_URL + "PrintStudio/"
+                ):
+                    errors.append(
+                        f"{rel_path}: JSON-LD isPartOf 应为本站 PrintStudio WebSite"
+                    )
+                about = ld.get("about")
+                if (
+                    not isinstance(about, dict)
+                    or about.get("@type") != "SoftwareApplication"
+                    or about.get("name") != "PrintStudio"
+                    or about.get("url") != BASE_URL + "PrintStudio/"
+                    or not about.get("description")
+                    or not about.get("applicationCategory")
+                    or not about.get("operatingSystem")
+                ):
+                    errors.append(
+                        f"{rel_path}: JSON-LD about 应为完整的 PrintStudio SoftwareApplication"
+                    )
+                for forbidden in ("offers", "aggregateRating", "FAQPage"):
+                    if forbidden in raw_ld:
+                        errors.append(
+                            f"{rel_path}: JSON-LD 不应包含未证实/未使用字段 {forbidden!r}"
+                        )
+
+    for index, (attr, line) in enumerate(parser.images):
+        src = attr.get("src", "").strip()
+        if attr.get("decoding") != "async":
+            errors.append(
+                f'{rel_path}:{line}: <img> 需要 decoding="async" ({src})'
+            )
+        if index > 0 and attr.get("loading") != "lazy":
+            errors.append(
+                f'{rel_path}:{line}: 非首图需要 loading="lazy" ({src})'
+            )
+
+
 def check_page(page: Path, errors: list[str], stats: dict[str, int]) -> str | None:
     rel_path = rel(page)
     text = page.read_text(encoding="utf-8")
@@ -247,7 +644,7 @@ def check_page(page: Path, errors: list[str], stats: dict[str, int]) -> str | No
     og_type = one_meta("og:type")
     og_locale = one_meta("og:locale")
     twitter_card = one_meta("twitter:card")
-    del desc, og_title, og_desc, og_site, og_type, twitter_card
+    del desc, og_title, og_desc, og_site, og_type
 
     if parser.lang in ALLOWED_LANGS and og_locale and og_locale != ALLOWED_LANGS[parser.lang]:
         errors.append(
@@ -321,6 +718,18 @@ def check_page(page: Path, errors: list[str], stats: dict[str, int]) -> str | No
             if not re.fullmatch(r"[1-9]\d*", attr.get(dim, "")):
                 errors.append(f"{rel_path}:{line}: <img> 缺少有效 {dim} ({src})")
 
+    if rel_path in PRINTSTUDIO_STANDALONE_PAGES:
+        nesting = NestingParser()
+        nesting.feed(text)
+        nesting.finish()
+        for message in nesting.errors:
+            errors.append(f"{rel_path}: HTML 嵌套错误：{message}")
+        for duplicate_id in sorted(parser.duplicate_ids):
+            errors.append(f"{rel_path}: 重复的 id={duplicate_id!r}")
+        check_printstudio_metadata(
+            rel_path, parser, one_meta, twitter_card, errors
+        )
+
     return canonical
 
 
@@ -351,6 +760,14 @@ def check_root_files(errors: list[str], warnings: list[str]) -> None:
     verification = ROOT / VERIFICATION_HTML
     if not verification.is_file() or not verification.read_text(encoding="utf-8").strip():
         errors.append(f"{VERIFICATION_HTML}: 缺失或为空")
+
+    favicon = ROOT / "favicon.ico"
+    if not favicon.is_file():
+        errors.append("favicon.ico: 缺失")
+    else:
+        favicon_data = favicon.read_bytes()
+        if len(favicon_data) < 6 or favicon_data[:4] != b"\x00\x00\x01\x00":
+            errors.append("favicon.ico: 不是有效的 ICO 文件")
 
     for required in ["404.html", "sitemap.xml", ".nojekyll", "AGENTS.md"]:
         if not (ROOT / required).exists():
@@ -402,6 +819,47 @@ def check_sitemap(expected_urls: set[str], errors: list[str]) -> int:
         errors.append(f"sitemap.xml: 缺少内容页面 {missing}")
     for extra in sorted(normalized - expected_norm):
         errors.append(f"sitemap.xml: 包含未收录/不存在的页面 {extra}")
+
+    expected_alts_by_url: dict[str, dict[str, str]] = {}
+    for en_rel, zh_rel in PRINTSTUDIO_LANG_PAIRS:
+        en_url = BASE_URL.rstrip("/") + expected_page_path(en_rel)
+        zh_url = BASE_URL.rstrip("/") + expected_page_path(zh_rel)
+        alternates = {"en": en_url, "zh-CN": zh_url, "x-default": en_url}
+        expected_alts_by_url[en_url] = alternates
+        expected_alts_by_url[zh_url] = alternates
+    for url_node in tree.getroot():
+        if url_node.tag.rsplit("}", 1)[-1] != "url":
+            continue
+        loc = None
+        alternates_list: list[tuple[str, str]] = []
+        for child in url_node:
+            child_tag = child.tag.rsplit("}", 1)[-1]
+            if child_tag == "loc" and child.text:
+                loc = child.text.strip()
+            elif child_tag == "link":
+                if (
+                    child.get("rel", "").strip() == "alternate"
+                    and child.get("hreflang", "").strip()
+                ):
+                    alternates_list.append(
+                        (
+                            child.get("hreflang", "").strip(),
+                            child.get("href", "").strip(),
+                        )
+                    )
+        expected_alt = expected_alts_by_url.get(loc or "")
+        if expected_alt is not None:
+            if (
+                len(alternates_list) != len(expected_alt)
+                or dict(alternates_list) != expected_alt
+            ):
+                errors.append(
+                    f"sitemap.xml: {loc} 的 xhtml:link hreflang 与页面 head 不一致"
+                )
+        elif alternates_list:
+            errors.append(
+                f"sitemap.xml: {loc} 不应包含 xhtml:link hreflang"
+            )
     return len(locs)
 
 
@@ -448,6 +906,13 @@ def check_printstudio_app_pages(errors: list[str]) -> None:
         for link in expected_links:
             if link not in text:
                 errors.append(f"{rel_path}: 缺少站内互链 {link}")
+        if 'class="skip-link" href="#main"' not in text:
+            errors.append(f"{rel_path}: 缺少跳转正文链接 class=\"skip-link\" href=\"#main\"")
+        main_tags = re.findall(r"<main\b[^>]*>", text)
+        if len(main_tags) != 1 or not re.search(r'\bid="main"', main_tags[0]):
+            errors.append(f"{rel_path}: 需要有且只有一个 id=\"main\" 的 <main>")
+        if 'aria-current="page"' not in text:
+            errors.append(f"{rel_path}: 导航缺少 aria-current=\"page\"")
 
 
 def check_live(errors: list[str]) -> int:
@@ -561,7 +1026,8 @@ def main() -> int:
     summary = (
         f"通过：检查 {stats['pages']} 个 HTML 页面、{stats['refs']} 个本地引用、"
         f"{stats['images']} 张图片，sitemap 共 {sitemap_count} 个 URL，"
-        f"{len(PRINTSTUDIO_STANDALONE_PAGES)} 个 PrintStudio 独立页，"
+        f"{len(PRINTSTUDIO_STANDALONE_PAGES)} 个 PrintStudio 独立页"
+        "（含 OG/图标/hreflang/JSON-LD/结构校验），"
         f"{len(FROZEN_POLICY_PAGES)} 个冻结政策页、{len(FROZEN_SUPPORT_PAGES)} 个冻结支持页"
     )
     if run_live:

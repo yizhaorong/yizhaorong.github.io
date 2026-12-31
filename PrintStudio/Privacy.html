@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy | PrintStudio</title>
-  <meta name="description" content="PrintStudio Privacy Policy: photos, projects and exports stay on your device. Firebase Analytics and Crashlytics are off by default and only collect de-identified usage and crash data if you opt in.">
+  <meta name="description" content="PrintStudio Privacy Policy: photos, projects, and exports stay on your device. Firebase Analytics and Crashlytics are off by default and opt-in only.">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="Privacy Policy | PrintStudio">
@@ -13,8 +13,52 @@
   <meta property="og:url" content="https://yizhaorong.github.io/PrintStudio/Privacy.html">
   <meta property="og:site_name" content="PrintStudio">
   <meta property="og:locale" content="en_US">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:image" content="https://yizhaorong.github.io/PrintStudio/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PrintStudio — exact-size photo layout and printing for iPhone and iPad">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Privacy Policy | PrintStudio">
+  <meta name="twitter:description" content="PrintStudio keeps your photos on your device. Optional analytics and crash diagnostics are off by default and require your consent.">
+  <meta name="twitter:image" content="https://yizhaorong.github.io/PrintStudio/og-image.jpg">
+  <meta name="twitter:image:alt" content="PrintStudio — exact-size photo layout and printing for iPhone and iPad">
+  <link rel="icon" href="./favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="./favicon-16x16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" sizes="180x180">
   <link rel="canonical" href="https://yizhaorong.github.io/PrintStudio/Privacy.html">
+  <link rel="alternate" hreflang="en" href="https://yizhaorong.github.io/PrintStudio/Privacy.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://yizhaorong.github.io/PrintStudio/Privacy-zh.html">
+  <link rel="alternate" hreflang="x-default" href="https://yizhaorong.github.io/PrintStudio/Privacy.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://yizhaorong.github.io/PrintStudio/Privacy.html#webpage",
+    "url": "https://yizhaorong.github.io/PrintStudio/Privacy.html",
+    "name": "Privacy Policy | PrintStudio",
+    "description": "PrintStudio Privacy Policy: photos, projects and exports stay on your device. Firebase Analytics and Crashlytics are off by default and only collect de-identified usage and crash data if you opt in.",
+    "inLanguage": "en",
+    "dateModified": "2026-12-31",
+    "version": "2.0",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "PrintStudio",
+      "url": "https://yizhaorong.github.io/PrintStudio/"
+    },
+    "about": {
+      "@type": "SoftwareApplication",
+      "@id": "https://yizhaorong.github.io/PrintStudio/#app",
+      "name": "PrintStudio",
+      "url": "https://yizhaorong.github.io/PrintStudio/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "iOS 17.0+, iPadOS 17.0+",
+      "description": "PrintStudio is a privacy-first photo layout and exact-size printing app for iPhone and iPad."
+    },
+    "publisher": { "@type": "Person", "name": "Yizhaorong" }
+  }
+  </script>
   <style>
     :root {
       color-scheme: light dark;
@@ -40,7 +84,7 @@
       }
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
     body {
       margin: 0;
       background: var(--bg);
@@ -59,6 +103,7 @@
       border-radius: 0 0 8px 0;
     }
     .skip-link:focus { left: 0; }
+    main:focus { outline: none; }
     a { color: var(--accent); text-underline-offset: 2px; }
     a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
     .site-header {
@@ -100,6 +145,9 @@
       font-weight: 700;
       line-height: 1;
     }
+    @media (prefers-color-scheme: dark) {
+      .brand-mark { color: #0e1116; }
+    }
     nav[aria-label="Primary"] {
       display: flex;
       align-items: center;
@@ -140,7 +188,6 @@
       font-size: clamp(2rem, 5vw, 2.65rem);
       line-height: 1.12;
       letter-spacing: -.03em;
-      scroll-margin-top: 84px;
     }
     .meta {
       margin: 0;
@@ -169,7 +216,6 @@
       font-size: 1.35rem;
       line-height: 1.25;
       letter-spacing: -.015em;
-      scroll-margin-top: 84px;
     }
     .policy h3 {
       margin: 22px 0 8px;
@@ -220,17 +266,41 @@
       .header-inner, .footer-inner { padding-left: 16px; padding-right: 16px; }
       .wrap { padding-left: 16px; padding-right: 16px; }
       main.wrap { padding-top: 24px; padding-bottom: 40px; }
+      .header-inner { flex-direction: column; align-items: flex-start; gap: 2px 0; padding-top: 10px; padding-bottom: 10px; }
+      .header-inner nav { gap: 4px 14px; font-size: .9rem; }
+      .header-inner nav a { padding: 3px 0; }
+      html { scroll-padding-top: 104px; }
       .summary { padding: 17px 16px; }
       .policy h2 { margin-top: 30px; padding-top: 20px; font-size: 1.25rem; }
       th, td { padding: 8px 9px; }
+    }
+    @media (max-width: 360px) {
+      .header-inner nav { gap: 3px 10px; font-size: .82rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
     }
     @media print {
+      :root {
+        color-scheme: light;
+        --bg: #fff;
+        --surface: #fff;
+        --text: #000;
+        --muted: #333;
+        --border: #999;
+        --accent: #000;
+        --accent-soft: #fff;
+      }
       .site-header { position: static; }
       body { background: #fff; color: #000; font-size: 11pt; }
-      a { color: #000; }
+      .skip-link { display: none !important; }
+      .brand, .brand-mark, nav a, .btn, .btn-primary, .eyebrow, .meta, .section-note, .shot figcaption, .pills li, footer, .footer a { color: #000 !important; background: #fff !important; border-color: #999 !important; }
+      .brand-mark { border: 1px solid #000 !important; }
+      .summary, .callout, .support-toc, th, td, table { background: #fff !important; color: #000 !important; }
+      a { color: #000 !important; text-decoration: underline; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; }
+      h2, h3, h4 { break-after: avoid; }
+      figure, table, .callout, .card, .summary { break-inside: avoid; }
     }
   </style>
 </head>
@@ -247,7 +317,7 @@
     </nav>
   </div>
 </header>
-<main class="wrap" id="main">
+<main class="wrap" id="main" tabindex="-1">
   <article class="policy">
     <header class="policy-header">
       <p class="eyebrow">PrintStudio Legal</p>
@@ -295,7 +365,7 @@
     <h2 id="Information-Processed-on-Your-Device">Information Processed on Your Device</h2>
     <p>To provide its features, PrintStudio processes the following information <strong>only locally on your device</strong>. It is never transmitted to us or to Firebase:</p>
     <ul>
-      <li><strong>Photos and images</strong> that you explicitly select through Apple’s system photo picker (PhotosPicker) or Files picker, that you capture using the Camera option when you choose it, or that you add as page background images.</li>
+      <li><strong>Photos and images</strong> that you explicitly select through Apple’s system photo picker (PhotosPicker), the system photo library picker used when no camera is available, or Files picker, that you capture using the Camera option when you choose it, or that you add as page background images.</li>
       <li><strong>Project data</strong> such as paper size, orientation, margins, multi-page layouts, templates, page decorations (background colors and images, borders, and corner radius), photo positions, crops, clip regions and rotation, output options, calibration scale, cut marks, and related settings.</li>
       <li><strong>Printer profiles and custom paper presets</strong> that you create.</li>
       <li><strong>App preferences</strong> such as appearance, onboarding completion status, your analytics and crash-reporting consent choice (off by default), and similar settings stored in UserDefaults.</li>
@@ -304,12 +374,12 @@
     <p>This information is stored in the App’s sandbox on your device (including the Application Support/PrintStudio directory, UserDefaults, local image storage, and the Exports folder). Photos captured with the camera are re-encoded and kept only in the App’s local image storage; they are not added to your Photos library. If you enable iCloud Backup, computer backups, or other device backups, your device backup may include App data; those backups are controlled by you and by Apple, not by us.</p>
 
     <h2 id="Photos-and-Metadata">Photos and Metadata</h2>
-    <p>PrintStudio accesses only the photos and files that you explicitly select using Apple’s system photo picker or Files picker, and accesses the camera only when you choose the Camera option and grant camera permission. The App does not scan or access your entire photo library, and does not request access to your microphone or location. If camera access is unavailable or denied, you can still import images using the system photo picker or Files picker.</p>
+    <p>PrintStudio accesses only the photos and files that you explicitly select using Apple’s system photo picker or Files picker, and accesses the camera only when you choose the Camera option and grant camera permission. PrintStudio does not scan your photo library. On a device without a camera, choosing the Camera option opens the system photo library picker instead, and iOS may request photo library access so you can select a photo for your layout. PrintStudio does not request access to your microphone or location. If camera access is unavailable or denied, you can still import images using the system photo picker or Files picker.</p>
     <p>When you import an image, including a photo captured with the camera, PrintStudio re-encodes it and removes metadata segments such as Exif, XMP, IPTC, and comments. Location (GPS) and camera details are not saved to the App’s storage. Your original photos in the Photos library or Files are not modified or deleted, and photos you take with the camera are not written to your Photos library.</p>
 
     <h2 id="Exports-Sharing-and-Printing">Exports, Sharing, and Printing</h2>
     <p>Exported PDF, PNG, JPEG, HEIC, and TIFF files are saved in the App’s local Exports folder until you share, print, or delete them. Sharing uses Apple’s system share sheet, and printing uses Apple’s AirPrint or system print services.</p>
-    <p>When you choose to share or print, the selected files are passed to the destination you choose, such as another app, a cloud service, or a printer. Those third parties handle the files under their own privacy policies. We do not receive, store, or control that transmission. AirPrint sends print jobs directly to a printer on your local network or Wi-Fi and does not route them through our servers.</p>
+    <p>When you choose to share or print, the selected files are passed to the destination you choose, such as another app, a cloud service, or a printer. Those third parties handle the files under their own privacy policies. We do not receive, store, or control that transmission. AirPrint sends print jobs directly to a printer on your local network or Wi-Fi and does not route them through our servers. When you print, iOS may request Local Network permission so PrintStudio can discover and send print jobs to AirPrint printers; PrintStudio uses this access only for printing.</p>
 
     <h2 id="Local-Storage-Retention-and-Deletion">Local Storage, Retention, and Deletion</h2>
     <p>All of your photos, projects, printer profiles, and exports are stored locally on your device. We do not retain any of that content on servers. You can manage local data in the App’s Settings:</p>
@@ -353,17 +423,17 @@
       <li>lodge a complaint with your local data protection or privacy authority; and</li>
       <li>under California law, know what information is collected and request deletion or correction. We do not sell personal information or share it for cross-context behavioral advertising, and we have not done so in the preceding 12 months.</li>
     </ul>
-    <p>We do not maintain user accounts and do not keep developer-side copies of your photos, projects, or exports. You can delete local data at any time using <strong>Settings &gt; Reset All Data</strong>, <strong>Clear Exports</strong>, or by uninstalling the App. You can stop Firebase collection at any time in <strong>Settings &gt; Privacy</strong>; see <a href="#Local-Storage-Retention-and-Deletion">Local Storage, Retention, and Deletion</a> for how to request deletion of historical Firebase data.</p>
+    <p>We do not maintain user accounts and do not keep developer-side copies of your photos, projects, or exports. You can delete local data at any time using <strong>Settings &gt; Storage &gt; Reset All Data</strong>, <strong>Settings &gt; Storage &gt; Clear Exports</strong>, or by uninstalling the App. You can stop Firebase collection at any time in <strong>Settings &gt; Privacy</strong>; see <a href="#Local-Storage-Retention-and-Deletion">Local Storage, Retention, and Deletion</a> for how to request deletion of historical Firebase data.</p>
     <p>To exercise your rights, email <a href="mailto:yizhaorong@163.com">yizhaorong@163.com</a>. We will respond within the timeframe required by applicable law (generally within 30 days, and within 45 days for California requests). We may need to ask for information that helps us locate the relevant Firebase installation; because the data is not linked to an identity, we may be unable to identify specific records, in which case we will explain that and stop future collection as requested. We do not sell or share personal information and will not discriminate against you for exercising your privacy rights.</p>
 
     <h2 id="International-Users-and-Language">International Users and Language</h2>
-    <p>PrintStudio is available worldwide. Your photos, projects, and exports are processed locally on your device. If you opt in, analytics and crash data are processed by Google Firebase on servers that may be located outside your country or region, including in the United States. Where required, Google uses appropriate safeguards such as Standard Contractual Clauses (and the UK Addendum, where applicable) under its Data Processing and Security Terms. The App supports 13 languages. This Privacy Policy is available in English and Simplified Chinese; if there is any conflict or inconsistency between language versions, the English version controls to the extent permitted by law.</p>
+    <p>PrintStudio is intended to be available worldwide. Your photos, projects, and exports are processed locally on your device. If you opt in, analytics and crash data are processed by Google Firebase on servers that may be located outside your country or region, including in the United States. Where required, Google uses appropriate safeguards such as Standard Contractual Clauses (and the UK Addendum, where applicable) under its Data Processing and Security Terms. The App supports 13 languages. This Privacy Policy is available in English and Simplified Chinese; if there is any conflict or inconsistency between language versions, the English version controls to the extent permitted by law.</p>
 
     <h2 id="Changes-to-This-Privacy-Policy">Changes to This Privacy Policy</h2>
     <p>We may update this Privacy Policy from time to time to reflect changes to the App, our service providers, or applicable law. When we do, we will post the revised policy on this page, update the version number and “Last updated” date above, and update our App Store privacy disclosures before a new App version is released. If we make material changes—especially to what analytics or crash data we collect or how we use it—we will provide additional notice in the App or on this page and, where required, ask for your consent again before the change applies to you. We encourage you to review this page periodically.</p>
 
     <h2 id="Policy-History">Policy Version History</h2>
-    <table>
+    <table aria-labelledby="Policy-History">
       <thead>
         <tr>
           <th scope="col">Version</th>

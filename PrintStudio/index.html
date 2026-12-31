@@ -3,18 +3,67 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PrintStudio — Exact-Size Photo Layout and Printing for iPhone and iPad</title>
-  <meta name="description" content="PrintStudio is a privacy-first photo layout and exact-size printing app for iPhone and iPad. Arrange photos with smart layouts and templates, calibrate your printer, and export PDF, PNG, JPEG, HEIC, or TIFF.">
+  <title>PrintStudio — Exact-Size Photo Layout and Printing</title>
+  <meta name="description" content="Privacy-first photo layout and exact-size printing for iPhone and iPad. Arrange photos with templates, calibrate printers, and export PDF, PNG, JPEG, HEIC, or TIFF.">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
-  <meta property="og:title" content="PrintStudio — Exact-Size Photo Layout and Printing for iPhone and iPad">
-  <meta property="og:description" content="PrintStudio is a privacy-first photo layout and exact-size printing app for iPhone and iPad. Arrange photos with smart layouts and templates, calibrate your printer, and export PDF, PNG, JPEG, HEIC, or TIFF.">
+  <meta property="og:title" content="PrintStudio — Exact-Size Photo Layout and Printing">
+  <meta property="og:description" content="Privacy-first photo layout and exact-size printing for iPhone and iPad. Arrange photos with templates, calibrate printers, and export PDF, PNG, JPEG, HEIC, or TIFF.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://yizhaorong.github.io/PrintStudio/">
   <meta property="og:site_name" content="PrintStudio">
   <meta property="og:locale" content="en_US">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:image" content="https://yizhaorong.github.io/PrintStudio/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PrintStudio — exact-size photo layout and printing for iPhone and iPad">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PrintStudio — Exact-Size Photo Layout and Printing">
+  <meta name="twitter:description" content="Privacy-first photo layout and exact-size printing for iPhone and iPad. Arrange photos with templates, calibrate printers, and export PDF, PNG, JPEG, HEIC, or TIFF.">
+  <meta name="twitter:image" content="https://yizhaorong.github.io/PrintStudio/og-image.jpg">
+  <meta name="twitter:image:alt" content="PrintStudio — exact-size photo layout and printing for iPhone and iPad">
+  <link rel="icon" href="./favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="./favicon-16x16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" sizes="180x180">
   <link rel="canonical" href="https://yizhaorong.github.io/PrintStudio/">
+  <link rel="alternate" hreflang="en" href="https://yizhaorong.github.io/PrintStudio/">
+  <link rel="alternate" hreflang="zh-CN" href="https://yizhaorong.github.io/PrintStudio/index-zh.html">
+  <link rel="alternate" hreflang="x-default" href="https://yizhaorong.github.io/PrintStudio/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": "https://yizhaorong.github.io/PrintStudio/#app",
+    "name": "PrintStudio",
+    "url": "https://yizhaorong.github.io/PrintStudio/",
+    "image": "https://yizhaorong.github.io/PrintStudio/og-image.jpg",
+    "icon": "https://yizhaorong.github.io/PrintStudio/printstudio-icon.png",
+    "screenshot": [
+      "https://yizhaorong.github.io/PrintStudio/screenshots/printstudio-home.webp",
+      "https://yizhaorong.github.io/PrintStudio/screenshots/printstudio-workspace.webp",
+      "https://yizhaorong.github.io/PrintStudio/screenshots/printstudio-templates.webp",
+      "https://yizhaorong.github.io/PrintStudio/screenshots/printstudio-export.webp"
+    ],
+    "description": "Privacy-first photo layout and exact-size printing for iPhone and iPad. Arrange photos with templates, calibrate printers, and export PDF, PNG, JPEG, HEIC, or TIFF.",
+    "applicationCategory": "MultimediaApplication",
+    "applicationSubCategory": "Photography",
+    "operatingSystem": "iOS 17.0+, iPadOS 17.0+",
+    "softwareVersion": "1.0.0",
+    "inLanguage": ["en", "zh-CN", "zh-TW", "ja", "ko", "es", "fr", "de", "pt-BR", "it", "ru", "ar", "he"],
+    "featureList": [
+      "Smart Arrange and 25 layout templates",
+      "Exact-size printing and 100 mm printer calibration",
+      "Multi-page projects and poster tiling",
+      "ID photo and 2/4/6/9-up multi-up sheets",
+      "Export PDF, PNG, JPEG, HEIC, or TIFF at 150/300/600 DPI",
+      "On-device storage with optional, off-by-default analytics and crash reports"
+    ],
+    "author": { "@type": "Person", "name": "Yizhaorong" },
+    "publisher": { "@type": "Person", "name": "Yizhaorong" }
+  }
+  </script>
   <style>
     :root {
       color-scheme: light dark;
@@ -40,7 +89,7 @@
       }
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
     body {
       margin: 0;
       background: var(--bg);
@@ -59,6 +108,7 @@
       border-radius: 0 0 8px 0;
     }
     .skip-link:focus { left: 0; }
+    main:focus { outline: none; }
     a { color: var(--accent); text-underline-offset: 2px; }
     a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
     .site-header {
@@ -142,7 +192,6 @@
       font-size: clamp(2.1rem, 6vw, 2.8rem);
       line-height: 1.1;
       letter-spacing: -.03em;
-      scroll-margin-top: 84px;
     }
     .hero {
       display: flex;
@@ -214,7 +263,6 @@
       font-size: 1.35rem;
       line-height: 1.25;
       letter-spacing: -.015em;
-      scroll-margin-top: 84px;
     }
     .policy h3 {
       margin: 0 0 6px;
@@ -238,6 +286,42 @@
       border-radius: 14px;
     }
     .card p { margin: 0; font-size: .95rem; }
+    .section-note { margin: 0 0 16px; color: var(--muted); font-size: .95rem; }
+    .shots {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      margin: 18px 0 8px;
+    }
+    .shot {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .shot img {
+      display: block;
+      width: 100%;
+      max-width: 230px;
+      height: auto;
+      margin: 0 auto;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: 0 14px 34px rgba(15, 30, 60, .14);
+    }
+    .shot figcaption {
+      color: var(--muted);
+      font-size: .84rem;
+      line-height: 1.45;
+      text-align: center;
+    }
+    @media (prefers-color-scheme: dark) {
+      .shot img { box-shadow: 0 14px 34px rgba(0, 0, 0, .45); }
+    }
+    @media (max-width: 640px) {
+      .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+    }
     .callout {
       margin: 20px 0;
       padding: 16px 18px;
@@ -270,15 +354,39 @@
       .header-inner, .footer-inner { padding-left: 16px; padding-right: 16px; }
       .wrap { padding-left: 16px; padding-right: 16px; }
       main.wrap { padding-top: 24px; padding-bottom: 40px; }
+      .header-inner { flex-direction: column; align-items: flex-start; gap: 2px 0; padding-top: 10px; padding-bottom: 10px; }
+      .header-inner nav { gap: 4px 14px; font-size: .9rem; }
+      .header-inner nav a { padding: 3px 0; }
+      html { scroll-padding-top: 104px; }
       .policy h2 { margin-top: 30px; padding-top: 20px; font-size: 1.25rem; }
+    }
+    @media (max-width: 360px) {
+      .header-inner nav { gap: 3px 10px; font-size: .82rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
     }
     @media print {
+      :root {
+        color-scheme: light;
+        --bg: #fff;
+        --surface: #fff;
+        --text: #000;
+        --muted: #333;
+        --border: #999;
+        --accent: #000;
+        --accent-soft: #fff;
+      }
       .site-header { position: static; }
       body { background: #fff; color: #000; font-size: 11pt; }
-      a { color: #000; }
+      .skip-link { display: none !important; }
+      .brand, .brand-mark, nav a, .btn, .btn-primary, .eyebrow, .meta, .section-note, .shot figcaption, .pills li, footer, .footer a { color: #000 !important; background: #fff !important; border-color: #999 !important; }
+      .brand-mark { border: 1px solid #000 !important; }
+      .summary, .callout, .support-toc, th, td, table { background: #fff !important; color: #000 !important; }
+      a { color: #000 !important; text-decoration: underline; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; }
+      h2, h3, h4 { break-after: avoid; }
+      figure, table, .callout, .card, .summary { break-inside: avoid; }
     }
   </style>
 </head>
@@ -295,7 +403,7 @@
     </nav>
   </div>
 </header>
-<main class="wrap" id="main">
+<main class="wrap" id="main" tabindex="-1">
   <article class="policy">
     <header class="hero">
       <img class="hero-icon" src="/PrintStudio/printstudio-icon.png" alt="PrintStudio app icon" width="128" height="128" decoding="async">
@@ -316,6 +424,27 @@
         </p>
       </div>
     </header>
+
+    <h2 id="Screenshots">See PrintStudio in Action</h2>
+    <p class="section-note">Real screens from the iPhone app. Layout, Print Check, and export all happen on your device.</p>
+    <div class="shots">
+      <figure class="shot">
+        <img src="./screenshots/printstudio-home.webp" alt="PrintStudio Home screen with New Print, Import photos, and Import files buttons above the recent Smart print and Travel prints projects and recent exports." width="880" height="1912" decoding="async" loading="lazy">
+        <figcaption>Home screen with New Print and recent projects</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="./screenshots/printstudio-workspace.webp" alt="PrintStudio workspace showing the Travel prints project on an A4 page with Photo A selected at 100 × 150 mm, editing controls, and the Add, Layout, View, Inspector, Undo, and Redo toolbar." width="880" height="1912" decoding="async" loading="lazy">
+        <figcaption>Workspace with an A4 page and an exact-size 100 × 150 mm photo</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="./screenshots/printstudio-templates.webp" alt="PrintStudio Print templates screen with the Multi-up tab and 4-up grid selected, A4 paper selected, and a preview of 4 photos in a 2 × 2 grid using Photo A." width="880" height="1912" decoding="async" loading="lazy">
+        <figcaption>Multi-up layout templates on A4 paper</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="./screenshots/printstudio-export.webp" alt="PrintStudio Export &amp; Print screen showing a Smart print project with 2 A4 pages and 8 photos, PDF selected, cut marks enabled, Color and Photo quality options, and the Save PDF button." width="880" height="1912" decoding="async" loading="lazy">
+        <figcaption>Export &amp; Print with PDF, PNG, JPEG, HEIC, and TIFF</figcaption>
+      </figure>
+    </div>
 
     <h2 id="What-You-Can-Do">What You Can Do</h2>
     <div class="grid">
@@ -357,7 +486,7 @@
     <h2 id="Support">Support</h2>
     <p>Find setup guides, exact-size printing and calibration tips, troubleshooting, data deletion instructions, and answers to common questions on the <a href="./Support.html">PrintStudio Support</a> page. You can also email us at <a href="mailto:yizhaorong@163.com">yizhaorong@163.com</a>.</p>
     <div class="callout">
-      <p><strong>Trying PrintStudio:</strong> no account or sign-in is required. Tap <strong>Try demo</strong> on the Home screen to open the bundled “Travel prints” sample project, and no printer is needed to inspect layouts, Print Check, and exports.</p>
+      <p><strong>Trying PrintStudio:</strong> no account or sign-in is required. Tap <strong>New Print</strong> or import photos or files on the Home screen to start a layout. You can inspect layouts, run Print Check, and create exports without a printer.</p>
     </div>
 
     <h2 id="Availability">Availability</h2>
