@@ -1,416 +1,404 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
-<meta name="theme-color" content="#222">
-<meta name="generator" content="Hexo 7.3.0">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
-  <link rel="mask-icon" href="/images/logo.svg" color="#222">
-
-<link rel="stylesheet" href="/css/main.css">
-
-
-<link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
-
-<script id="hexo-configurations">
-    var NexT = window.NexT || {};
-    var CONFIG = {"hostname":"yizhaorong.github.io","root":"/","scheme":"Muse","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
-  </script>
-
-  <meta name="description" content="PrintStudio 隐私政策。PrintStudio 在设备本地处理照片和项目，并使用 Firebase Analytics 与 Crashlytics 收集匿名使用数据和崩溃报告，您可以关闭这项数据收集。">
-<meta property="og:type" content="website">
-<meta property="og:title" content="PrintStudio 隐私政策">
-<meta property="og:url" content="https://yizhaorong.github.io/PrintStudio/Privacy-zh.html">
-<meta property="og:site_name" content="PrintStudio">
-<meta property="og:description" content="PrintStudio 隐私政策。PrintStudio 在设备本地处理照片和项目，并使用 Firebase Analytics 与 Crashlytics 收集匿名使用数据和崩溃报告，您可以关闭这项数据收集。">
-<meta property="og:locale" content="zh_CN">
-<meta property="article:published_time" content="2026-12-25T12:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-29T12:00:00.000Z">
-<meta property="article:author" content="PrintStudio">
-<meta name="twitter:card" content="summary">
-
-<link rel="canonical" href="https://yizhaorong.github.io/PrintStudio/Privacy-zh.html">
-
-
-<script id="page-configurations">
-  // https://hexo.io/docs/variables.html
-  CONFIG.page = {
-    sidebar: "",
-    isHome : false,
-    isPost : false,
-    lang   : 'zh-CN'
-  };
-</script>
-
-  <title>PrintStudio 隐私政策
-</title>
-  
-
-
-
-
-
-
-  <noscript>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>隐私政策 | PrintStudio</title>
+  <meta name="description" content="PrintStudio 隐私政策：照片、项目和导出文件保留在您的设备上。Firebase Analytics 与 Crashlytics 默认关闭，仅在您主动选择开启后收集去标识化的使用与崩溃数据。">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="隐私政策 | PrintStudio">
+  <meta property="og:description" content="PrintStudio 让您的照片保留在设备上。可选的分析与崩溃诊断默认关闭，需要您的同意才会收集。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yizhaorong.github.io/PrintStudio/Privacy-zh.html">
+  <meta property="og:site_name" content="PrintStudio">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://yizhaorong.github.io/PrintStudio/Privacy-zh.html">
   <style>
-  .use-motion .brand,
-  .use-motion .menu-item,
-  .sidebar-inner,
-  .use-motion .post-block,
-  .use-motion .pagination,
-  .use-motion .comments,
-  .use-motion .post-header,
-  .use-motion .post-body,
-  .use-motion .collection-header { opacity: initial; }
-
-  .use-motion .site-title,
-  .use-motion .site-subtitle {
-    opacity: initial;
-    top: initial;
-  }
-
-  .use-motion .logo-line-before i { left: initial; }
-  .use-motion .logo-line-after i { right: initial; }
-  </style>
-</noscript>
-
-</head>
-
-<body itemscope itemtype="http://schema.org/WebPage">
-  <div class="container use-motion">
-    <div class="headband"></div>
-
-    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
-      <div class="header-inner"><div class="site-brand-container">
-  <div class="site-nav-toggle">
-    <div class="toggle" aria-label="Toggle navigation bar">
-      <span class="toggle-line toggle-line-first"></span>
-      <span class="toggle-line toggle-line-middle"></span>
-      <span class="toggle-line toggle-line-last"></span>
-    </div>
-  </div>
-
-  <div class="site-meta">
-
-    <a href="/" class="brand" rel="start">
-      <span class="logo-line-before"><i></i></span>
-      <h1 class="site-title">PrintStudio</h1>
-      <span class="logo-line-after"><i></i></span>
-    </a>
-  </div>
-
-  <div class="site-nav-right">
-    <div class="toggle popup-trigger">
-    </div>
-  </div>
-</div>
-
-
-
-
-<nav class="site-nav">
-  <ul id="menu" class="main-menu menu">
-        <li class="menu-item menu-item-home">
-
-    <a href="/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a>
-
-  </li>
-        <li class="menu-item menu-item-archives">
-
-    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a>
-
-  </li>
-  </ul>
-</nav>
-
-
-
-
-</div>
-    </header>
-
-    
-  <div class="back-to-top">
-    <i class="fa fa-arrow-up"></i>
-    <span>0%</span>
-  </div>
-
-
-    <main class="main">
-      <div class="main-inner">
-        <div class="content-wrap">
-          
-  
-
-          <div class="content page posts-expand">
-            
-
-    
-    
-    
-    <div class="post-block" lang="zh-CN">
-      <header class="post-header">
-
-<h1 class="post-title" itemprop="name headline">PrintStudio 隐私政策
-</h1>
-
-<div class="post-meta">
-  
-
-</div>
-
-</header>
-
-      
-      
-      
-      <div class="post-body">
-          <h1 id="PrintStudio-Privacy-Policy"><a href="#PrintStudio-Privacy-Policy" class="headerlink" title="PrintStudio 隐私政策"></a>PrintStudio 隐私政策</h1>
-<p><strong>最后更新日期：</strong>2026年12月30日<br><strong>生效日期：</strong>2026年12月30日</p>
-<p><strong>语言：</strong><a href="/PrintStudio/Privacy.html">English</a> | <a href="/PrintStudio/Privacy-zh.html">简体中文</a></p>
-<p><strong>PrintStudio：</strong><a href="/PrintStudio/index-zh.html">首页</a> | <a href="/PrintStudio/Support-zh.html">支持</a></p>
-<p>PrintStudio（以下简称“本应用”或“我们”）是一款适用于 iPhone 和 iPad 的照片排版与打印应用。本隐私政策说明您下载、安装或使用 PrintStudio 时，我们如何处理相关信息。使用本应用即表示您已阅读并理解本隐私政策。</p>
-<p><strong>简要说明：</strong>PrintStudio 旨在让您的照片、项目和打印机信息保留在设备上。本应用没有账号，我们不会出售您的信息，也不会跨应用或网站追踪您。为了发现问题并改进本应用，PrintStudio 使用 Google 的 Firebase Analytics 与 Firebase Crashlytics。您可以随时在<strong>“设置” &gt; “隐私”</strong>中关闭这项数据收集。</p>
-
-<h2 id="Analytics-and-Crash-Reports"><a href="#Analytics-and-Crash-Reports" class="headerlink" title="分析与崩溃报告"></a>分析与崩溃报告</h2>
-<p>PrintStudio 使用 Google 的 Firebase Analytics 与 Firebase Crashlytics 来了解本应用的使用情况，并诊断崩溃和性能问题。全新安装后，数据收集<strong>默认开启</strong>，我们会在首次引导流程和<strong>“设置” &gt; “隐私”</strong>中向您说明。这些数据<strong>不会与您的身份关联</strong>，<strong>不会用于追踪您</strong>，我们也<strong>不会出于广告目的共享这些数据</strong>。</p>
-<ul>
-<li><strong>Firebase Analytics</strong> 记录匿名使用事件，仅包含分类元数据、分组计数区间（0、1、2–5、6–10、11–25、26+）、布尔标记和脱敏后的错误代码：首次引导完成或跳过时的最后步骤和入口；照片导入来源、模式、照片数量区间和失败原因；套用内置布局模板时的模板样式标识、模板类型和照片数量区间；智能排版与自动拼版的计数区间、海报分块的网格尺寸；照片编辑动作（旋转、翻转、裁剪、重置裁剪、适应模式、缩放、复制、删除）及分组数量；页面操作（添加、复制、删除、移动）、页面设置（纸张尺寸、方向、单位、裁切线）和页面样式标记（背景色、背景图、边框、圆角）；项目、预设、校准、数据与外观操作的动作类型及校准是否调整；导出开始、完成、预览、分享或失败时的格式、页数区间、范围、用途、DPI、颜色模式和错误类别；打印提示结果、预检状态与错误/警告数量区间，以及打印面板打开、完成、取消或失败时的来源和错误类别。</li>
-<li><strong>Firebase Crashlytics</strong> 收集崩溃堆栈跟踪、应用版本、操作系统版本、设备型号以及 Firebase 应用实例标识符/安装标识符，用于诊断崩溃和性能问题。</li>
-<li>Firebase 还会在 Google 的服务器（可能位于您所在国家或地区之外）处理设备标识符、应用实例标识符、根据网络信息推断的大致区域，以及本应用的使用数据和诊断数据。Google 作为我们的服务提供商，依据 <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase 隐私与安全条款</a>及 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隐私政策</a>处理这些数据。</li>
-<li>我们<strong>绝不会发送</strong>您的照片或缩略图、项目名称、文件名、打印机名称或 IP 地址、账号或用户 ID、精确位置、通讯录、剪贴板内容、自由格式的错误描述或文件路径。</li>
-<li>我们不申请 App Tracking Transparency 权限，不访问广告标识符（IDFA），并在 Firebase 中关闭广告个性化、广告存储、广告用户数据和自动屏幕报告。</li>
-<li>您可以随时在<strong>“设置” &gt; “隐私”</strong>中关闭收集。关闭后，本应用会停止记录事件，并指示 Firebase 停用 Analytics 和 Crashlytics 的数据收集功能，同时删除尚未发送的崩溃报告。您关闭前已经传输的数据可能仍保存在 Google 的系统中，具体取决于 Google 的保留政策；我们不会另行保存该数据的副本。</li>
-</ul>
-
-<h2 id="Data-We-Do-Not-Collect"><a href="#Data-We-Do-Not-Collect" class="headerlink" title="我们不收集的数据"></a>我们不收集的数据</h2>
-<ul>
-<li>我们不要求您拥有账号，也不收集您的姓名、电子邮箱地址、电话号码、邮寄地址、账号 ID 或广告标识符等个人身份标识信息。</li>
-<li>我们不收集精确位置、通讯录、健康或健身数据、财务信息、浏览历史、搜索历史、剪贴板内容或广告数据。我们发送至 Firebase 的使用和诊断数据仅限于上方<a href="#Analytics-and-Crash-Reports">分析与崩溃报告</a>中所述的内容。</li>
-<li>我们不跨应用或网站追踪您，不使用 App Tracking Transparency 或 IDFA，也不向数据经纪商出售或共享个人数据。</li>
-<li>我们不收集您导入、拍摄、创建、导出或分享的照片和文件；它们仅在您的设备本地处理与存储。</li>
-<li>PrintStudio 没有用户账号、没有登录、没有云同步，也不会将您的照片、项目或导出文件存储到服务器。</li>
-<li>本应用的隐私清单声明不进行追踪。上述产品交互、设备标识符、崩溃和性能数据不会与您的身份关联，也不会用于追踪。</li>
-</ul>
-
-<h2 id="Information-Processed-on-Your-Device"><a href="#Information-Processed-on-Your-Device" class="headerlink" title="仅在设备本地处理的信息"></a>仅在设备本地处理的信息</h2>
-<p>为实现各项功能，PrintStudio 仅在<strong>您的设备本地</strong>处理以下信息，绝不会传输给我们或 Firebase：</p>
-<ul>
-<li><strong>照片和图片</strong>：您通过 Apple 系统照片选择器（PhotosPicker）或“文件”选择器明确选择的图片、您主动选择“相机”选项时拍摄的照片，以及您为页面添加的背景图片。</li>
-<li><strong>项目数据</strong>：纸张尺寸、方向、边距、多页排版、模板、页面装饰（背景色、背景图片、边框、圆角）、图片位置与裁剪、裁剪区域、旋转、输出选项、校准比例、裁切线及相关设置。</li>
-<li><strong>打印机配置和自定义纸张预设</strong>：由您创建的内容。</li>
-<li><strong>应用偏好设置</strong>：外观、首次引导完成状态、分析与崩溃数据收集偏好等存储在 UserDefaults 中的设置。</li>
-<li><strong>导出文件</strong>：您选择创建的 PDF、PNG、JPEG、HEIC、TIFF 文件。</li>
-</ul>
-<p>上述信息存储在您设备上本应用的沙盒内（包括 Application Support/PrintStudio 目录、UserDefaults、本地图片存储和“导出”文件夹）。相机拍摄的照片会重新编码，仅保存在本应用的本地图片存储中，不会写入您的相册。如果您启用了 iCloud 备份、电脑备份或其他设备备份，设备备份可能包含本应用数据；此类备份由您和 Apple 控制，而非我们。</p>
-
-<h2 id="Photos-and-Metadata"><a href="#Photos-and-Metadata" class="headerlink" title="图片与元数据"></a>图片与元数据</h2>
-<p>PrintStudio 仅访问您通过 Apple 系统照片选择器或“文件”选择器明确选择的照片和文件，并且仅在您选择“相机”选项并授予相机权限时使用相机。本应用不会扫描或访问您的整个相册，也不会申请访问您的麦克风或位置。如果相机不可用或您拒绝相机权限，您仍可通过系统照片选择器或“文件”选择器导入图片。</p>
-<p>当您导入图片（包括使用相机拍摄的照片）时，PrintStudio 会重新编码图片并移除 Exif、XMP、IPTC 和注释等元数据段。位置（GPS）和相机信息不会保存到本应用的存储中。您相册或“文件”中的原始照片不会被修改或删除，相机拍摄的照片也不会写入您的相册。</p>
-
-<h2 id="Exports-Sharing-and-Printing"><a href="#Exports-Sharing-and-Printing" class="headerlink" title="导出、分享与打印"></a>导出、分享与打印</h2>
-<p>导出的 PDF、PNG、JPEG、HEIC、TIFF 文件会保存在本应用本地的“导出”文件夹中，直到您分享、打印或删除它们。分享功能使用 Apple 系统分享面板，打印功能使用 Apple AirPrint 或系统打印服务。</p>
-<p>当您选择分享或打印时，所选文件会传递给由您选择的目标（例如其他应用、云服务或打印机）。这些第三方按其各自的隐私政策处理文件，我们不会接收、存储或控制该传输。AirPrint 打印任务会直接发送到您本地网络或 Wi-Fi 中的打印机，不会经过我们的服务器。</p>
-
-<h2 id="Local-Storage-Retention-and-Deletion"><a href="#Local-Storage-Retention-and-Deletion" class="headerlink" title="本地存储、保留与删除"></a>本地存储、保留与删除</h2>
-<p>您的照片、项目、打印机配置和导出文件均存储在您的设备本地。我们不会在服务器上保留这些内容。您可以在本应用的“设置”中管理本地数据：</p>
-<ul>
-<li><strong>“清除导出”（Clear Exports）</strong>：从本应用的“导出”文件夹中删除导出文件，同时保留项目和导入的图片。</li>
-<li><strong>“重置所有数据”（Reset All Data）</strong>：从您的设备上永久删除已保存的项目、导入的图片和背景图片、自定义预设、打印机配置和导出文件。</li>
-<li><strong>删除或卸载本应用</strong>：会从设备上移除本应用的本地数据，具体受 Apple 及您的设备备份设置控制。</li>
-</ul>
-<p>发送至 Firebase 的分析与崩溃数据由 Google 按照其 Firebase 保留政策保留。我们不会另行保存该数据的副本。在<strong>“设置” &gt; “隐私”</strong>中关闭收集将停止后续的数据收集，并指示 Firebase 删除尚未发送的崩溃报告；您关闭前已经传输的数据可能仍保存在 Google 的系统中，具体取决于 Google 的政策。</p>
-
-<h2 id="Security"><a href="#Security" class="headerlink" title="安全"></a>安全</h2>
-<p>我们在设计 PrintStudio 时尽可能降低隐私和安全风险：没有账号，您的照片和项目不会上传给我们或 Firebase；它们存储在本应用的沙盒中；导入的图片会重新编码并移除元数据；项目、预设和打印机配置仅保存在您的设备本地。本政策所述的分析与崩溃数据会通过加密连接传输至 Google Firebase。但是，任何电子存储或传输方式都无法保证绝对安全。请使用设备密码或生物识别认证保护您的设备，并妥善保护您的备份。</p>
-
-<h2 id="Third-Party-Services-and-System-Services"><a href="#Third-Party-Services-and-System-Services" class="headerlink" title="第三方服务与系统服务"></a>第三方服务与系统服务</h2>
-<p>PrintStudio 使用 Google 的 Firebase Analytics 与 Firebase Crashlytics 处理上述匿名使用数据和崩溃数据。Google 作为我们的服务提供商，依据 <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase 隐私与安全条款</a>及 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隐私政策</a>处理这些数据；Google 的服务器可能位于您所在国家或地区之外。我们不集成广告网络或数据经纪商，也不使用其他第三方分析或崩溃报告 SDK。</p>
-<p>本应用还使用 Apple 系统框架和服务，包括系统照片选择器、“文件”选择器、相机、分享面板以及 AirPrint 或系统打印功能。Apple 对信息的处理适用 <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple 隐私政策</a>。您的设备制造商或平台提供商可能根据您的设备设置收集诊断或使用数据；我们不会收到此类数据。</p>
-
-<h2 id="Childrens-Privacy"><a href="#Childrens-Privacy" class="headerlink" title="儿童隐私"></a>儿童隐私</h2>
-<p>PrintStudio 是通用工具，并非面向儿童。我们不会在明知对方是儿童的情况下收集其个人信息，上述匿名使用事件和崩溃数据也不旨在识别任何用户。如果您认为儿童向我们提供了个人信息，请通过下方方式联系我们以便处理。</p>
-
-<h2 id="Your-Privacy-Rights"><a href="#Your-Privacy-Rights" class="headerlink" title="您的隐私权利"></a>您的隐私权利</h2>
-<p>根据您所在地区的适用隐私法律（例如 GDPR、UK GDPR 或 CCPA/CPRA），您可能享有访问、更正、删除、限制处理、反对处理、数据可携带以及拒绝出售或共享个人数据等权利。</p>
-<p>我们不维护用户账号，也不另行保存您的照片、项目或导出文件的开发者侧副本。您可以随时通过<strong>“设置” &gt; “重置所有数据”（Reset All Data）</strong>、<strong>“清除导出”（Clear Exports）</strong>或卸载本应用来删除本地数据。您可以随时在<strong>“设置” &gt; “隐私”</strong>中关闭 Firebase 分析数据和崩溃数据的收集；关闭后，本应用会停止记录事件，并指示 Firebase 停用数据收集功能并删除尚未发送的崩溃报告。已经传输的数据可能仍保存在 Google 的系统中，具体取决于 Google 的保留政策。我们不会出售或共享个人数据，也不会因您行使隐私权利而歧视您。如您有疑问或希望提交请求，请通过下方联系方式与我们联系。</p>
-
-<h2 id="International-Users-and-Language"><a href="#International-Users-and-Language" class="headerlink" title="国际用户与语言"></a>国际用户与语言</h2>
-<p>PrintStudio 面向全球用户提供。您的照片、项目和导出文件在您的设备本地处理。如上方<a href="#Analytics-and-Crash-Reports">分析与崩溃报告</a>所述，分析与崩溃数据由 Google Firebase 在可能位于您所在国家或地区之外的服务器上处理；Google 作为我们的服务提供商，依据 <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase 隐私与安全条款</a>处理这些数据。本应用支持 13 种语言。本隐私政策提供英文和简体中文版本；如不同语言版本之间存在歧义或冲突，以英文版本为准，翻译版本仅供参考。</p>
-
-<h2 id="Changes-to-This-Privacy-Policy"><a href="#Changes-to-This-Privacy-Policy" class="headerlink" title="隐私政策变更"></a>隐私政策变更</h2>
-<p>我们可能不时更新本隐私政策，以反映本应用或适用法律要求的变化。如果数据实践发生变化，我们会在发布新版本前更新本政策及 App Store 隐私信息，并更新上方的“最后更新日期”。如果变更重大，我们可能会在本应用内或本页面提供额外提示。政策更新生效后您继续使用本应用，即表示您接受更新后的隐私政策。建议您定期查看本页面。</p>
-
-<h2 id="Contact-Us"><a href="#Contact-Us" class="headerlink" title="联系我们"></a>联系我们</h2>
-<p>如果您对本隐私政策或我们的隐私实践有任何疑问、请求或意见，请通过以下方式联系我们：</p>
-<p><strong>电子邮箱：</strong><a href="mailto:yizhaorong@163.com">yizhaorong@163.com</a></p>
-<p>如需技术支持、故障排查或查看常见问题，请访问 <a href="/PrintStudio/Support-zh.html">PrintStudio 支持页面</a>。</p>
-<p>我们将在合理期限内回复合理的请求。</p>
-
-      </div>
-      
-      
-      
-    </div>
-    
-
-    
-    
-    
-
-
-          </div>
-          
-
-<script>
-  window.addEventListener('tabs:register', () => {
-    let { activeClass } = CONFIG.comments;
-    if (CONFIG.comments.storage) {
-      activeClass = localStorage.getItem('comments_active') || activeClass;
+    :root {
+      color-scheme: light dark;
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --text: #1c1f23;
+      --muted: #5c6470;
+      --border: #e3e7ed;
+      --accent: #0a5bd7;
+      --accent-soft: #eef4ff;
+      --max: 860px;
+      --radius: 16px;
     }
-    if (activeClass) {
-      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
-      if (activeTab) {
-        activeTab.click();
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e1116;
+        --surface: #151a21;
+        --text: #e8edf4;
+        --muted: #9aa5b4;
+        --border: #28303b;
+        --accent: #8ab4ff;
+        --accent-soft: #172233;
       }
     }
-  });
-  if (CONFIG.comments.storage) {
-    window.addEventListener('tabs:click', event => {
-      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
-      let commentClass = event.target.classList[1];
-      localStorage.setItem('comments_active', commentClass);
-    });
-  }
-</script>
-
-        </div>
-          
-  
-
-  <div class="toggle sidebar-toggle">
-    <span class="toggle-line toggle-line-first"></span>
-    <span class="toggle-line toggle-line-middle"></span>
-    <span class="toggle-line toggle-line-last"></span>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 17px/1.75 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 14px;
+      z-index: 20;
+      border-radius: 0 0 8px 0;
+    }
+    .skip-link:focus { left: 0; }
+    a { color: var(--accent); text-underline-offset: 2px; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--text);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 25px;
+      height: 25px;
+      border-radius: 7px;
+      background: var(--accent);
+      color: #fff;
+      display: inline-grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    nav[aria-label="主导航"] {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: .94rem;
+    }
+    nav[aria-label="主导航"] a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+    }
+    nav[aria-label="主导航"] a:hover { color: var(--text); }
+    nav[aria-label="主导航"] a[aria-current="page"] {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+      font-weight: 600;
+    }
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding-left: 22px;
+      padding-right: 22px;
+    }
+    main.wrap { padding-top: 36px; padding-bottom: 56px; }
+    .policy-header { margin-bottom: 26px; }
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 5vw, 2.65rem);
+      line-height: 1.15;
+      letter-spacing: -.02em;
+      scroll-margin-top: 84px;
+    }
+    .meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+    .lede { margin: 18px 0 0; font-size: 1.07rem; }
+    .summary {
+      margin: 26px 0 6px;
+      padding: 20px 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .summary h2 {
+      margin: 0 0 10px;
+      padding: 0;
+      border: 0;
+      font-size: 1.03rem;
+    }
+    .summary ul { margin: 0; }
+    .policy h2 {
+      margin: 38px 0 12px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 1.35rem;
+      line-height: 1.3;
+      letter-spacing: -.015em;
+      scroll-margin-top: 84px;
+    }
+    .policy h3 {
+      margin: 22px 0 8px;
+      font-size: 1.02rem;
+      line-height: 1.4;
+    }
+    p { margin: 0 0 14px; }
+    ul, ol { margin: 0 0 16px; padding-left: 1.35rem; }
+    li { margin: 7px 0; }
+    strong { font-weight: 650; }
+    .callout {
+      margin: 18px 0;
+      padding: 14px 16px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+    }
+    .callout p:last-child { margin-bottom: 0; }
+    table {
+      width: 100%;
+      margin: 14px 0 20px;
+      border-collapse: collapse;
+      font-size: .94rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--surface); font-weight: 650; }
+    footer {
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    .footer-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 22px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+    }
+    @media (max-width: 560px) {
+      body { font-size: 16px; }
+      .header-inner, .footer-inner { padding-left: 16px; padding-right: 16px; }
+      .wrap { padding-left: 16px; padding-right: 16px; }
+      main.wrap { padding-top: 24px; padding-bottom: 40px; }
+      .summary { padding: 17px 16px; }
+      .policy h2 { margin-top: 30px; padding-top: 20px; font-size: 1.25rem; }
+      th, td { padding: 8px 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+    @media print {
+      .site-header { position: static; }
+      body { background: #fff; color: #000; font-size: 11pt; }
+      a { color: #000; }
+    }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/PrintStudio/"><span class="brand-mark" aria-hidden="true">P</span>PrintStudio</a>
+    <nav aria-label="主导航">
+      <a href="./Privacy-zh.html" aria-current="page">隐私政策</a>
+      <a href="./Support-zh.html">支持</a>
+      <a href="./Privacy.html" lang="en" hreflang="en">English</a>
+    </nav>
   </div>
+</header>
+<main class="wrap" id="main">
+  <article class="policy">
+    <header class="policy-header">
+      <p class="eyebrow">PrintStudio 法律文件</p>
+      <h1 id="PrintStudio-Privacy-Policy">PrintStudio 隐私政策</h1>
+      <p class="meta">版本 2.0 · 最后更新：<time datetime="2026-12-31">2026年12月31日</time> · 生效日期：<time datetime="2026-12-31">2026年12月31日</time></p>
+      <p class="lede">PrintStudio（以下简称“PrintStudio”“本应用”或“我们”）是一款适用于 iPhone 和 iPad 的照片排版与打印应用。本隐私政策说明您下载、安装或使用 PrintStudio 时，我们如何处理相关信息。</p>
+    </header>
 
-  <aside class="sidebar">
-    <div class="sidebar-inner">
-
-      <ul class="sidebar-nav motion-element">
-        <li class="sidebar-nav-toc">
-          Table of Contents
-        </li>
-        <li class="sidebar-nav-overview">
-          Overview
-        </li>
+    <aside class="summary" aria-label="摘要">
+      <h2>简要说明</h2>
+      <ul>
+        <li>您的照片、项目、打印机信息和导出文件始终保留在您的设备上，绝不会上传给我们或 Firebase。</li>
+        <li>本应用没有账号、不投放广告、不跨应用或网站追踪您，也不出售个人信息。</li>
+        <li>Firebase Analytics 与 Firebase Crashlytics <strong>默认关闭</strong>。只有在首次引导流程中或之后在<strong>“设置” &gt; “隐私”</strong>中主动开启后，我们才会收集使用数据和崩溃诊断；您可以随时撤回同意。</li>
+        <li>开启后，这些数据经过去标识化处理，<strong>不会与您的身份关联</strong>；使用的是假名化的 Firebase 安装标识符，而非您的姓名、电子邮箱、账号或广告标识符。</li>
       </ul>
+    </aside>
 
-      <!--noindex-->
-      <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#PrintStudio-Privacy-Policy"><span class="nav-number">1.</span> <span class="nav-text">PrintStudio 隐私政策</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#Analytics-and-Crash-Reports"><span class="nav-number">1.1.</span> <span class="nav-text">分析与崩溃报告</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Data-We-Do-Not-Collect"><span class="nav-number">1.2.</span> <span class="nav-text">我们不收集的数据</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Information-Processed-on-Your-Device"><span class="nav-number">1.3.</span> <span class="nav-text">仅在设备本地处理的信息</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Photos-and-Metadata"><span class="nav-number">1.4.</span> <span class="nav-text">图片与元数据</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Exports-Sharing-and-Printing"><span class="nav-number">1.5.</span> <span class="nav-text">导出、分享与打印</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Local-Storage-Retention-and-Deletion"><span class="nav-number">1.6.</span> <span class="nav-text">本地存储、保留与删除</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Security"><span class="nav-number">1.7.</span> <span class="nav-text">安全</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Third-Party-Services-and-System-Services"><span class="nav-number">1.8.</span> <span class="nav-text">第三方服务与系统服务</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Childrens-Privacy"><span class="nav-number">1.9.</span> <span class="nav-text">儿童隐私</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Your-Privacy-Rights"><span class="nav-number">1.10.</span> <span class="nav-text">您的隐私权利</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#International-Users-and-Language"><span class="nav-number">1.11.</span> <span class="nav-text">国际用户与语言</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Changes-to-This-Privacy-Policy"><span class="nav-number">1.12.</span> <span class="nav-text">隐私政策变更</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Contact-Us"><span class="nav-number">1.13.</span> <span class="nav-text">联系我们</span></a></li></ol></li></ol></div>
-      </div>
-      <!--/noindex-->
+    <h2 id="Data-Controller-and-Contact">数据控制者与联系方式</h2>
+    <p>PrintStudio 由独立开发者 <strong>Yizhaorong</strong> 开发并运营。Yizhaorong 是本隐私政策所述处理活动的数据控制者。您可以通过 <a href="mailto:yizhaorong@163.com">yizhaorong@163.com</a> 联系我们。</p>
+    <p>PrintStudio 没有用户账号，也没有服务器端的客户数据库。如对隐私有疑问或请求，发送邮件是最直接的联系方式。如需技术支持，请访问 <a href="./Support-zh.html">PrintStudio 支持页面</a>。</p>
 
-      <div class="site-overview-wrap sidebar-panel">
-        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
-  <p class="site-author-name" itemprop="name">PrintStudio</p>
-  <div class="site-description" itemprop="description"></div>
-</div>
-<div class="site-state-wrap motion-element">
-  <nav class="site-state">
-      <div class="site-state-item site-state-posts">
-          <a href="/archives/">
+    <h2 id="Analytics-and-Crash-Reports">分析与崩溃报告</h2>
+    <p>PrintStudio 使用 Google 的 Firebase Analytics 与 Firebase Crashlytics 提供可选的用量分析与崩溃诊断。<strong>数据收集默认关闭。</strong>除非您在首次引导流程中或之后在<strong>“设置” &gt; “隐私”</strong>中明确开启共享，否则我们不会初始化 Firebase 数据收集。如果您跳过首次引导或保持开关关闭，本应用不会通过 Firebase 收集使用事件或崩溃报告。所有核心功能均不依赖开启此项数据收集。</p>
+    <p>开启后，这些数据<strong>不会与您的身份关联</strong>，<strong>不会用于追踪您</strong>，我们也不会<strong>出于广告目的共享这些数据</strong>。它使用假名化的 Firebase 安装标识符（Crashlytics 还使用 Crashlytics 安装 UUID），而不是账号、姓名、电子邮箱或广告标识符。</p>
+    <ul>
+      <li><strong>Firebase Analytics</strong> 记录去标识化的使用事件，仅包含分类元数据、分组计数区间（0、1、2–5、6–10、11–25、26+）、布尔标记和脱敏后的错误代码：首次引导完成或跳过时的最后步骤和入口；照片导入来源、模式、照片数量区间和失败原因；套用内置布局模板时的模板样式标识符、模板类型和照片数量区间；智能排版与自动拼版的计数区间、海报分块的网格尺寸；照片编辑动作（旋转、翻转、裁剪、重置裁剪、适应模式、缩放、复制、删除）及分组数量；页面操作（添加、复制、删除、移动）、页面设置（纸张尺寸、方向、单位、裁切线）和页面样式标记（背景色、背景图、边框、圆角）；项目、预设、校准、数据与外观操作的动作类型及校准是否调整；导出开始、完成、预览、分享或失败时的格式、页数区间、范围、用途、DPI、颜色模式和错误类别；打印提示结果、预检状态与错误/警告数量区间，以及打印面板打开、完成、取消或失败时的来源和错误类别。</li>
+      <li><strong>Firebase Crashlytics</strong> 收集崩溃堆栈跟踪、minidump 数据、应用版本、操作系统版本、设备型号以及相关安装标识符（Crashlytics 安装 UUID 和 Firebase 安装 ID），用于诊断崩溃和性能问题。</li>
+      <li>Firebase 还会在 Google 的服务器（可能位于您所在国家或地区之外）处理设备标识符、应用实例标识符、根据网络信息推断的大致区域，以及应用使用和诊断数据。Google 作为我们的服务提供商，依据 <a href="https://firebase.google.com/terms/data-processing-terms" target="_blank" rel="noopener">Firebase 数据处理与安全条款</a>、<a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase 隐私与安全条款</a>及 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隐私政策</a>处理这些数据。这些条款要求 Google 采取至少与本政策同等水平的保护措施，包括保密义务、适当的技术与组织措施以及传输加密。</li>
+      <li>我们<strong>绝不会发送</strong>您的照片或缩略图、项目名称、文件名、打印机名称或打印机 IP 地址、账号或用户 ID、电子邮箱地址、精确位置、通讯录、剪贴板内容、自由格式的错误描述或文件路径。</li>
+      <li>我们不申请 App Tracking Transparency 权限，不访问广告标识符（IDFA），并在 Firebase 中关闭广告个性化、广告存储、广告用户数据和自动屏幕报告。</li>
+      <li>您可以随时在<strong>“设置” &gt; “隐私”</strong>中关闭收集。关闭后，本应用会停止记录事件，并指示 Firebase 停用 Analytics 和 Crashlytics 的数据收集功能，同时删除尚未发送的崩溃报告。撤回同意不影响撤回前基于同意进行处理的合法性，也不影响任何核心功能。您关闭前已经传输的数据可能根据下方所述的保留期限继续保存在 Google 的系统中；我们不会另行保存副本。</li>
+    </ul>
 
-          <span class="site-state-item-count">2</span>
-          <span class="site-state-item-name">posts</span>
-        </a>
-      </div>
-  </nav>
-</div>
+    <h2 id="Data-We-Do-Not-Collect">我们不收集的数据</h2>
+    <ul>
+      <li>我们不要求您拥有账号，也不收集可直接识别身份的信息，如姓名、电子邮箱地址、电话号码、邮寄地址、账号 ID 或广告标识符。可选分析功能所用假名化 Firebase 安装标识符见上方<a href="#Analytics-and-Crash-Reports">分析与崩溃报告</a>。</li>
+      <li>我们不收集精确位置、通讯录、健康或健身数据、财务信息、浏览历史、搜索历史、剪贴板内容或广告数据。我们发送至 Firebase 的使用和诊断数据仅限于上方<a href="#Analytics-and-Crash-Reports">分析与崩溃报告</a>中所述的内容。</li>
+      <li>我们不跨应用或网站追踪您，不使用 App Tracking Transparency 或 IDFA，也不向数据经纪商出售或共享个人数据。</li>
+      <li>我们不收集您导入、拍摄、创建、导出或分享的照片和文件；它们仅在您的设备本地处理与存储。</li>
+      <li>PrintStudio 没有用户账号、没有登录、没有云同步，也不会将您的照片、项目或导出文件存储到服务器。</li>
+      <li>本应用的隐私清单声明不进行追踪。产品交互、设备 ID、崩溃数据和性能数据仅用于分析，不与您的身份关联，不用于追踪，且仅在您主动选择开启后才收集。</li>
+    </ul>
 
+    <h2 id="Information-Processed-on-Your-Device">仅在设备本地处理的信息</h2>
+    <p>为实现各项功能，PrintStudio 仅在<strong>您的设备本地</strong>处理以下信息，绝不会传输给我们或 Firebase：</p>
+    <ul>
+      <li><strong>照片和图片</strong>：您通过 Apple 系统照片选择器（PhotosPicker）或“文件”选择器明确选择的图片、您主动选择“相机”选项时拍摄的照片，以及您为页面添加的背景图片。</li>
+      <li><strong>项目数据</strong>：纸张尺寸、方向、边距、多页排版、模板、页面装饰（背景色、背景图片、边框、圆角）、图片位置与裁剪、裁剪区域、旋转、输出选项、校准比例、裁切线及相关设置。</li>
+      <li><strong>打印机配置和自定义纸张预设</strong>：由您创建的内容。</li>
+      <li><strong>应用偏好设置</strong>：外观、首次引导完成状态、您对分析与崩溃数据收集的同意选择（默认关闭）等存储在 UserDefaults 中的设置。</li>
+      <li><strong>导出文件</strong>：您选择创建的 PDF、PNG、JPEG、HEIC、TIFF 文件。</li>
+    </ul>
+    <p>上述信息存储在您设备上本应用的沙盒内（包括 Application Support/PrintStudio 目录、UserDefaults、本地图片存储和“导出”文件夹）。相机拍摄的照片会重新编码，仅保存在本应用的本地图片存储中，不会写入您的相册。如果您启用了 iCloud 备份、电脑备份或其他设备备份，设备备份可能包含本应用数据；此类备份由您和 Apple 控制，而非我们。</p>
 
+    <h2 id="Photos-and-Metadata">图片与元数据</h2>
+    <p>PrintStudio 仅访问您通过 Apple 系统照片选择器或“文件”选择器明确选择的照片和文件，并且仅在您选择“相机”选项并授予相机权限时使用相机。本应用不会扫描或访问您的整个相册，也不会申请访问您的麦克风或位置。如果相机不可用或您拒绝相机权限，您仍可通过系统照片选择器或“文件”选择器导入图片。</p>
+    <p>当您导入图片（包括使用相机拍摄的照片）时，PrintStudio 会重新编码图片并移除 Exif、XMP、IPTC 和注释等元数据段。位置（GPS）和相机信息不会保存到本应用的存储中。您相册或“文件”中的原始照片不会被修改或删除，相机拍摄的照片也不会写入您的相册。</p>
 
-      </div>
+    <h2 id="Exports-Sharing-and-Printing">导出、分享与打印</h2>
+    <p>导出的 PDF、PNG、JPEG、HEIC、TIFF 文件会保存在本应用本地的“导出”文件夹中，直到您分享、打印或删除它们。分享功能使用 Apple 系统分享面板，打印功能使用 Apple AirPrint 或系统打印服务。</p>
+    <p>当您选择分享或打印时，所选文件会传递给由您选择的目标（例如其他应用、云服务或打印机）。这些第三方按其各自的隐私政策处理文件，我们不会接收、存储或控制该传输。AirPrint 打印任务会直接发送到您本地网络或 Wi-Fi 中的打印机，不会经过我们的服务器。</p>
 
+    <h2 id="Local-Storage-Retention-and-Deletion">本地存储、保留与删除</h2>
+    <p>您的照片、项目、打印机配置和导出文件均存储在您的设备本地。我们不会在服务器上保留这些内容。您可以在本应用的“设置”中管理本地数据：</p>
+    <ul>
+      <li><strong>“清除导出”（Clear Exports）</strong>：从本应用的“导出”文件夹中删除导出文件，同时保留项目和导入的图片。</li>
+      <li><strong>“重置所有数据”（Reset All Data）</strong>：从您的设备上永久删除已保存的项目、导入的图片和背景图片、自定义预设、打印机配置和导出文件。</li>
+      <li><strong>删除或卸载本应用</strong>：会从设备上移除本应用的本地数据，具体受 Apple 及您的设备备份设置控制。</li>
+    </ul>
+    <h3>Firebase 数据的保留期限与删除</h3>
+    <ul>
+      <li><strong>Firebase Analytics：</strong>我们不会另行保存副本。Google Analytics for Firebase 会按照我们为 Firebase/Google Analytics 媒体资源配置的保留期限（最长 14 个月，为 Google 标准默认设置；我们不会将其延长至超过 14 个月）保留事件级数据，之后按月自动滚动删除。汇总后的非识别性报告可能按照 <a href="https://support.google.com/analytics/answer/7667196" target="_blank" rel="noopener">Google 的数据保留文档</a>保留更长时间。</li>
+      <li><strong>Firebase Crashlytics：</strong>Crashlytics 会保留崩溃堆栈跟踪、提取的 minidump 数据及相关安装标识符 90 天，之后开始从在线和备份系统中移除，详见 <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase 隐私与安全</a>。</li>
+      <li><strong>关闭收集或撤回同意</strong>会立即停止后续收集，并指示 Firebase 停用 Analytics 和 Crashlytics 数据收集及删除尚未发送的崩溃报告；但不会自动删除已经传输的分析事件。您可以按下方方式提交删除请求。</li>
+      <li><strong>删除请求：</strong>由于 PrintStudio 没有账号，且 Firebase 标识符为假名化标识符，我们无法仅凭电子邮箱地址定位 Firebase 记录。您可以随时在<strong>“设置” &gt; “隐私”</strong>中停止收集、通过<strong>“重置所有数据”</strong>清除本地数据，或卸载本应用。如需请求删除与您的安装相关的历史 Firebase 数据，请发送邮件至 <a href="mailto:yizhaorong@163.com">yizhaorong@163.com</a>，主题为“数据删除请求”（Data Deletion Request），并在方便时提供设备型号、大致最后使用日期以及任何有助于我们识别相关安装的信息。我们将在 30 天内（如法律要求更短则依法律规定）确认并处理您的请求，在适用情况下向 Google 转发删除请求，并说明任何限制——例如数据已经汇总或无法再识别。已经传输的数据可能在上述保留期限结束前继续保留，且按照 Google 公布的流程，从备份中过期可能需要额外时间。</li>
+    </ul>
+
+    <h2 id="Security">安全</h2>
+    <p>我们在设计 PrintStudio 时尽可能降低隐私和安全风险：没有账号，您的照片和项目不会上传给我们或 Firebase；它们存储在本应用的沙盒中；导入的图片会重新编码并移除元数据；项目、预设和打印机配置仅保存在您的设备本地。本政策所述的分析与崩溃数据会通过加密连接传输至 Google Firebase。但是，任何电子存储或传输方式都无法保证绝对安全。请使用设备密码或生物识别认证保护您的设备，并妥善保护您的备份。</p>
+
+    <h2 id="Third-Party-Services-and-System-Services">第三方服务与系统服务</h2>
+    <p>PrintStudio 使用 Google 的 Firebase Analytics 与 Firebase Crashlytics 处理上述可选去标识化使用数据和崩溃数据。Google 作为我们的服务提供商，依据 <a href="https://firebase.google.com/terms/data-processing-terms" target="_blank" rel="noopener">Firebase 数据处理与安全条款</a>、<a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase 隐私与安全条款</a>及 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隐私政策</a>处理这些数据。这些条款要求 Google 提供至少与本政策同等水平的数据保护，包括适当的技术与组织措施及保密义务。如个人数据从欧洲经济区、英国或瑞士传输至其他地区，Google 依据其数据处理与安全条款采用标准合同条款（以及适用的英国附录）等合法传输机制。我们不集成广告网络或数据经纪商，也不使用其他第三方分析或崩溃报告 SDK。</p>
+    <p>本应用还使用 Apple 系统框架和服务，包括系统照片选择器、“文件”选择器、相机、分享面板以及 AirPrint 或系统打印功能。Apple 对信息的处理适用 <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple 隐私政策</a>。您的设备制造商或平台提供商可能根据您的设备设置收集诊断或使用数据；我们不会收到此类数据。</p>
+
+    <h2 id="This-Website">本网站（GitHub Pages）</h2>
+    <p>本隐私政策和 PrintStudio 支持页面是由 GitHub, Inc.（Microsoft Corporation 的子公司）通过 GitHub Pages 托管的静态页面。PrintStudio 不会在这些页面上添加 Cookie、追踪像素或分析脚本。与大多数托管服务提供商一样，当您访问时，GitHub 可能接收并记录标准技术信息，例如您的 IP 地址、浏览器 User-Agent、请求的页面、来源页面和时间戳，以运营和保护服务。GitHub 根据 <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub 隐私声明</a>处理这些信息。我们不会将这些托管日志与 App 数据合并，也不会用其识别您的身份。</p>
+
+    <h2 id="Childrens-Privacy">儿童隐私</h2>
+    <p>PrintStudio 是通用工具，并非面向儿童。我们不会在明知的情况下收集 13 岁以下（在欧洲经济区或英国适用情况下为 16 岁以下）儿童的个人信息。使用和崩溃诊断数据经去标识化处理，不旨在识别任何用户，且仅在用户主动选择开启后才收集。如果您认为儿童向我们提供了个人信息，请通过下方方式联系我们，我们将予以删除。</p>
+
+    <h2 id="Your-Privacy-Rights">您的隐私权利</h2>
+    <h3>法律依据（GDPR 与 UK GDPR）</h3>
+    <p>在欧盟 GDPR 或英国 GDPR 适用的情况下，我们处理 Firebase Analytics 和 Crashlytics 数据的法律依据是您的<strong>同意</strong>（GDPR 第 6(1)(a) 条 / 英国 GDPR 对应条款）。我们不会以您同意此项数据收集作为使用本应用的条件；您可以随时在<strong>“设置” &gt; “隐私”</strong>中撤回同意，且不影响任何核心功能。仅在您的设备本地为提供本应用功能而进行的处理，是为履行您所请求的服务所必需（第 6(1)(b) 条）。撤回同意不影响撤回前基于同意进行处理的合法性。</p>
+    <h3>您的权利</h3>
+    <p>根据您所在地区的适用隐私法律（如 GDPR、UK GDPR 或《加州消费者隐私法案》CCPA/CPRA），您可能享有以下权利：</p>
+    <ul>
+      <li>访问我们持有的关于您的个人信息；</li>
+      <li>请求更正或删除个人信息；</li>
+      <li>限制或反对某些处理；</li>
+      <li>请求数据可携带；</li>
+      <li>随时撤回同意；</li>
+      <li>向当地数据保护或隐私监管机构投诉；以及</li>
+      <li>在加州法律下，知悉所收集的信息并请求删除或更正。我们不出售个人信息，也不将其用于跨上下文行为广告而共享，且在过去 12 个月内未这样做。</li>
+    </ul>
+    <p>我们不维护用户账号，也不另行保存您的照片、项目或导出文件的开发者侧副本。您可以随时通过<strong>“设置” &gt; “重置所有数据”</strong>、<strong>“清除导出”</strong>或卸载本应用来删除本地数据。您可以随时在<strong>“设置” &gt; “隐私”</strong>中停止 Firebase 收集；有关如何请求删除历史 Firebase 数据，请参见<a href="#Local-Storage-Retention-and-Deletion">本地存储、保留与删除</a>。</p>
+    <p>如欲行使您的权利，请发送邮件至 <a href="mailto:yizhaorong@163.com">yizhaorong@163.com</a>。我们将在适用法律要求的期限内回复（通常为 30 天内；加州请求为 45 天内）。我们可能需要您提供有助于定位相关 Firebase 安装的信息；由于数据不与身份关联，我们可能无法识别具体记录，届时我们会向您说明，并按您的要求停止后续收集。我们不出售或共享个人信息，也不会因您行使隐私权利而对您进行歧视。</p>
+
+    <h2 id="International-Users-and-Language">国际用户与语言</h2>
+    <p>PrintStudio 面向全球用户提供。您的照片、项目和导出文件在您的设备本地处理。如您主动选择开启，分析与崩溃数据将由 Google Firebase 在可能位于您所在国家或地区之外（包括美国）的服务器上处理。在适用情况下，Google 依据其数据处理与安全条款采用标准合同条款（以及适用的英国附录）等适当保障措施。本应用支持 13 种语言。本隐私政策提供英文和简体中文版本；如不同语言版本之间存在歧义或冲突，在适用法律允许的范围内以英文版本为准。</p>
+
+    <h2 id="Changes-to-This-Privacy-Policy">隐私政策变更</h2>
+    <p>我们可能不时更新本隐私政策，以反映本应用、我们的服务提供商或适用法律的变化。更新时，我们会在本页面发布修订后的政策，更新上方的版本号和“最后更新”日期，并在发布新版本 App 之前更新我们的 App Store 隐私披露。如果我们做出重大变更——特别是涉及我们收集的分析或崩溃数据或使用方式——我们会在本应用内或本页面提供额外提示，并在适用情况下、变更对您生效前再次征得您的同意。建议您定期查看本页面。</p>
+
+    <h2 id="Policy-History">政策版本历史</h2>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">版本</th>
+          <th scope="col">日期</th>
+          <th scope="col">摘要</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2.0</td>
+          <td><time datetime="2026-12-31">2026年12月31日</time></td>
+          <td>重新设计为独立法律页面；分析与崩溃诊断改为默认关闭并采用明确的选择加入同意；明确控制者身份、保留与删除、法律依据、国际传输、服务提供商保护措施及网站托管日志。</td>
+        </tr>
+        <tr>
+          <td>先前版本</td>
+          <td><time datetime="2026-12-30">2026年12月30日</time></td>
+          <td>先前版本：披露默认开启的 Firebase Analytics 与 Crashlytics 数据收集，并说明本地处理、导出、安全、儿童隐私和隐私权利。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 id="Contact-Us">联系我们</h2>
+    <p>如果您对本隐私政策或我们的隐私实践有任何疑问、请求或意见，请通过以下方式联系我们：</p>
+    <div class="callout">
+      <p><strong>电子邮箱：</strong><a href="mailto:yizhaorong@163.com">yizhaorong@163.com</a></p>
+      <p><strong>数据控制者：</strong>Yizhaorong（独立开发者，PrintStudio 运营者）</p>
+      <p><strong>支持页面：</strong><a href="./Support-zh.html">PrintStudio 支持</a></p>
     </div>
-  </aside>
-  <div id="sidebar-dimmer"></div>
-
-
-      </div>
-    </main>
-
-    <footer class="footer">
-      <div class="footer-inner">
-        
-
-        
-
-<div class="copyright">
-  
-  &copy; 
-  <span itemprop="copyrightYear">2026</span>
-  <span class="with-love">
-    <i class="fa fa-heart"></i>
-  </span>
-  <span class="author" itemprop="copyrightHolder">PrintStudio</span>
-</div>
-  <div class="powered-by">Powered by <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> &amp; <a href="https://muse.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Muse</a>
+    <p>我们将在适用法律要求的期限内回复合理且有效的请求，通常为 30 天内。</p>
+  </article>
+</main>
+<footer>
+  <div class="footer-inner">
+    <span>© 2026 Yizhaorong · PrintStudio</span>
+    <span><a href="./Privacy.html" lang="en">English</a> · <a href="./Privacy-zh.html">简体中文</a> · <a href="./Support-zh.html">支持</a></span>
   </div>
-
-        
-
-
-
-
-
-
-
-
-      </div>
-    </footer>
-  </div>
-
-  
-  <script src="/lib/anime.min.js"></script>
-  <script src="/lib/velocity/velocity.min.js"></script>
-  <script src="/lib/velocity/velocity.ui.min.js"></script>
-
-<script src="/js/utils.js"></script>
-
-<script src="/js/motion.js"></script>
-
-
-<script src="/js/schemes/muse.js"></script>
-
-
-<script src="/js/next-boot.js"></script>
-
-
-
-
-  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
+</footer>
 </body>
 </html>

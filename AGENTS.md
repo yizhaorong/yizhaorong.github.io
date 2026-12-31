@@ -26,7 +26,7 @@
    - `<AppName>/Privacy-zh.html`（简体中文版，可选）
    - `<AppName>/Support.html` / `<AppName>/Support-zh.html`（App Store Connect 必填支持 URL，可选但推荐）
    - `<AppName>/index.html` / `<AppName>/index-zh.html`（产品介绍页，可选；目录首页 canonical 以 `/` 结尾）
-2. **新页面模板**：优先以 `PrintStudio/Privacy.html` / `PrintStudio/Privacy-zh.html` 为壳模板；通用错误页以 `404.html` 为参考。它们已具备正确的主题结构和元信息：
+2. **新页面模板**：独立 App 法律页优先以 `PrintStudio/Privacy.html` / `PrintStudio/Privacy-zh.html` 的独立静态法律模板为参考（内联 CSS、无 Hexo 脚本/侧栏/博客页头页脚）；旧 Hexo 页面与通用错误页以 `404.html` 或既有旧页面为参考。它们已具备正确的结构或元信息：
    - 必须写真实的 `https://yizhaorong.github.io/...`，不得使用 `http://example.com`、`John Doe`、`Hexo` 占位站点名；
    - 每个正式 HTML 页面（含 `404.html`）都应有且仅有一个非空 `<title>`、`meta name=description`、`og:title`、`og:description`、`og:type`、`og:url`、`og:site_name`、`og:locale`、`twitter:card`、`link rel=canonical`；
    - `canonical` 与 `og:url` 必须完全一致，使用 `https://yizhaorong.github.io`；
@@ -37,10 +37,10 @@
    - 独立 App 政策页使用各自 App 品牌：`CandyMatch`、`DSInOne`（DSOne 两页）、`gaomercam`、`PrintStudio`；`template/TermofUse.html` 保持 `ZAN GAMES`；
    - 标题一般为“页面名 | 品牌”；不要出现默认 `| Hexo` / `site-title` 为 `Hexo`；
    - Hexo 生成的路由（首页 `/`、文章 `/2024/.../`、归档 `/archives/.../`）以及独立 App 目录首页（如 `/PrintStudio/`）canonical 以 `/` 结尾；独立静态页面统一用带 `.html` 的路径；中文目录路径在 URL/canonical/sitemap 中使用 percent-encoding（如 `/vision%E6%96%B9%E6%A1%88%E8%B0%83%E7%A0%94/`）。
-4. **页面壳结构**：保留 `PrintStudio` / `DSOne` 页里的完整结构——`<head>` 中的 `/css/main.css`、`/lib/font-awesome/css/all.min.css`、`hexo-configurations` 脚本、noscript 样式；页头（Home / Archives）；侧栏 TOC；页脚；7 个主题脚本（`anime.min.js`、`velocity*.js`、`utils.js`、`motion.js`、`schemes/muse.js`、`next-boot.js`）。不要再引入 jQuery/Fancybox/旧 `css/style.css`。
+4. **页面壳结构**：博客文章页与旧 Hexo 生成页保留其完整结构——`<head>` 中的 `/css/main.css`、`/lib/font-awesome/css/all.min.css`、`hexo-configurations` 脚本、noscript 样式；页头（Home / Archives）；侧栏 TOC；页脚；7 个主题脚本（`anime.min.js`、`velocity*.js`、`utils.js`、`motion.js`、`schemes/muse.js`、`next-boot.js`）。**例外**：`PrintStudio/Privacy.html` 与 `PrintStudio/Privacy-zh.html` 已按用户要求改为独立静态法律页模板（内联 CSS、无 Hexo 脚本/侧栏/博客页头页脚、无重复 H1），后续修改保持该独立模板，不再套回 Hexo 壳；`PrintStudio` 的支持页与产品页仍为旧 Hexo 壳。不要再引入 jQuery/Fancybox/旧 `css/style.css`。
 5. **TOC 与锚点**：`post-toc-wrap` 里每个 `href="#..."` 必须能在正文找到对应 `id="..."`；正文标题 id 可用英文 ASCII（PrintStudio 中英文页共用同一套 id），中英文两页结构保持镜像对应。`scripts/check_site.py` 会检查页内锚点和所有本地链接。
-6. **双语政策与支持页**：英文页与中文页互相提供语言切换链接；两页内容、结构、日期同步更新。PrintStudio 页面日期写作 `December 29, 2026` / `2026年12月29日` 这类明确格式。
-7. **隐私政策内容真实性**：内容必须对应 App 实际行为。修改 PrintStudio 前检查独立 App 仓库中的 `App/PrivacyInfo.xcprivacy`、`App/Info.plist`、`App/ProjectStore.swift`、`App/ExportService.swift`、`App/FirebaseIntegration.swift`、`App/SettingsView.swift`、`App/OnboardingView.swift`、`App/AppModel.swift`、`App/AdvancedViews.swift`（`CameraPicker`）是否变化。PrintStudio 自 2026-12-29 起使用 Firebase Analytics 与 Crashlytics，不再适用“没有任何第三方 SDK/不收集数据”的旧表述；但仍不要把其他 App 的 AdMob 或广告追踪条款复制过来。
+6. **双语政策与支持页**：英文页与中文页互相提供语言切换链接；两页内容、结构、日期同步更新。PrintStudio 页面日期写作 `December 31, 2026` / `2026年12月31日` 这类明确格式。
+7. **隐私政策内容真实性**：内容必须对应 App 实际行为。修改 PrintStudio 前检查独立 App 仓库中的 `App/PrivacyInfo.xcprivacy`、`App/Info.plist`、`App/ProjectStore.swift`、`App/ExportService.swift`、`App/FirebaseIntegration.swift`、`App/SettingsView.swift`、`App/OnboardingView.swift`、`App/AppModel.swift`、`App/AdvancedViews.swift`（`CameraPicker`）是否变化。PrintStudio 自 2026-12-29 起使用 Firebase Analytics 与 Crashlytics，不再适用“没有任何第三方 SDK/不收集数据”的旧表述；自 2026-12-31（政策 v2.0）起两项数据收集**默认关闭**，仅在首次引导或“设置 > 隐私”中明确选择开启后初始化/采集，数据为去标识化且不关联身份，可在设置中随时撤回同意并删除未发送崩溃报告。仍不要把其他 App 的 AdMob 或广告追踪条款复制过来。
 8. **法律文本不要擅自合并/修改**：CandyMatch 有博客文章版与独立页版（独立页多 SDK 章节），Vision 有长文版与草稿版；改之前确认用户要改哪一份、是否需要同步，不要自行合并。其他 App 的既有法律条款也不要顺手改写。
 9. **新隐私页默认不加入首页/导航/归档**：与既有 App 政策页惯例一致，仅作为独立 URL 提供给 App Store；只有用户要求时才加导航或文章入口。
 10. **隐私页联系邮箱**：对外默认用 `yizhaorong@gmail.com`；PrintStudio 页面按用户确认（2026-12-29）统一使用 `yizhaorong@163.com`；`template/TermofUse.html` 例外，属于 ZAN GAMES LLC 模板，邮箱为 `zangames8899@gmail.com`。
@@ -86,10 +86,10 @@
 | `template/TermofUse.html` | `/template/TermofUse.html` | 英文通用使用条款模板（主体 ZAN GAMES LLC，地址 BEIJING，联系邮箱 zangames8899@gmail.com，品牌 ZAN GAMES）。未挂导航。 |
 | `PrintStudio/index.html` | `/PrintStudio/` | PrintStudio 英文产品主页（可作为 App Store Connect 的 Marketing URL，可选）。含应用图标、功能、隐私设计、支持与上架信息；canonical/`og:url` 使用目录尾斜杠 URL。 |
 | `PrintStudio/index-zh.html` | `/PrintStudio/index-zh.html` | PrintStudio 简体中文产品主页（`lang="zh-CN"`），与英文版镜像，语言切换互链。 |
-| `PrintStudio/Privacy.html` | `/PrintStudio/Privacy.html` | **PrintStudio 英文隐私政策（当前正式主 URL，App Store Connect 填这个）**。13 个 h2 章节（含 Firebase Analytics / Crashlytics 说明、默认开启与 Settings > Privacy 关闭、不发送内容清单、Google 保留政策及隐私清单不追踪声明）；语言切换互链；最后更新/生效日期 2026-12-29；联系邮箱为 `yizhaorong@163.com`；社交 meta 完整。 |
-| `PrintStudio/Privacy-zh.html` | `/PrintStudio/Privacy-zh.html` | PrintStudio 简体中文隐私政策（`lang="zh-CN"`），与英文版逐段镜像，13 个 h2 章节、日期 2026年12月29日，联系邮箱为 `yizhaorong@163.com`，已同步 Firebase 数据实践、中文界面按钮名与语言切换互链。 |
-| `PrintStudio/Support.html` | `/PrintStudio/Support.html` | **PrintStudio 英文支持页（App Store Connect 的 Support URL 填这个）**。10 个 h2 章节：联系支持、快速开始、精确尺寸打印与校准、导入、相机与照片权限、导出/分享/打印、数据管理、隐私、故障排查、应用信息；联系邮箱。已加入 `FROZEN_SUPPORT_PAGES`。 |
-| `PrintStudio/Support-zh.html` | `/PrintStudio/Support-zh.html` | PrintStudio 简体中文支持页（App Store Connect 中文 Support URL），与英文版镜像、章节 id 对应；已加入 `FROZEN_SUPPORT_PAGES`。 |
+| `PrintStudio/Privacy.html` | `/PrintStudio/Privacy.html` | **PrintStudio 英文隐私政策（当前正式主 URL，App Store Connect 填这个）**。政策版本 2.0，独立静态法律页模板（内联 CSS、无 Hexo 壳），保留旧章节锚点并新增控制者/本网站/版本历史等锚点；Firebase Analytics 与 Crashlytics 默认关闭、明确 opt-in、去标识化不关联身份、14 个月/90 天保留、删除请求、控制者 Yizhaorong、法律依据、国际传输与 GitHub Pages 日志说明；语言切换互链；最后更新/生效日期 2026-12-31；联系邮箱 `yizhaorong@163.com`；社交 meta 完整。 |
+| `PrintStudio/Privacy-zh.html` | `/PrintStudio/Privacy-zh.html` | PrintStudio 简体中文隐私政策（`lang="zh-CN"`），与英文版独立静态模板逐节镜像、锚点对应；版本 2.0，日期 2026年12月31日，联系邮箱 `yizhaorong@163.com`，已同步默认关闭/opt-in/去标识化、保留与删除、隐私权利、网站日志及语言切换互链。 |
+| `PrintStudio/Support.html` | `/PrintStudio/Support.html` | **PrintStudio 英文支持页（App Store Connect 的 Support URL 填这个）**。旧 Hexo 壳页面，保留 10 个 h2 章节与锚点：联系支持、快速开始、精确尺寸打印与校准、导入、相机与照片权限、导出/分享/打印、数据管理、隐私、故障排查、应用信息；联系邮箱；隐私文案已同步“Firebase 默认关闭、可 opt-in”。已加入 `FROZEN_SUPPORT_PAGES`。 |
+| `PrintStudio/Support-zh.html` | `/PrintStudio/Support-zh.html` | PrintStudio 简体中文支持页（App Store Connect 中文 Support URL），旧 Hexo 壳页面，与英文版镜像、章节 id 对应；隐私文案已同步“默认关闭、可 opt-in”。已加入 `FROZEN_SUPPORT_PAGES`。 |
 | `articles/vision.html` | `/articles/vision.html` | 技术长文《Vision方案调研》（苹果 Vision Framework 调研），含 15 张配图，正文以 `./images/<文件名>` 相对引用 `articles/images/`；图片已转 WebP 并补全 `alt/width/height/loading/decoding`；社交封面为单独的 `vision-og.jpg`。有 TOC；未挂导航/归档。 |
 | `vision方案调研/index.html` | `/vision方案调研/`（URL 会被编码） | 同主题的另一版/草稿页面（内容较简略），未挂导航；正文图片已修复为 `/images/image-20241126172930223.webp`。 |
 | `404.html` | 任意不存在路径（GitHub Pages 返回 404 状态） | 自定义 404 页（主题一致、简体中文 + 英文提示、返回首页/归档按钮）；`noindex`，canonical 为 `/404.html`，不加入 sitemap；不要挂到导航。 |
