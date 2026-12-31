@@ -74,14 +74,14 @@ python3 scripts/check_site.py --live
 
 2026-12-31 已验证结果：
 
-- 静态校验与 `--live` 校验均通过（16 个 HTML 页面、549 个本地引用、26 张图片、sitemap 15 个 URL；3 个冻结政策页 + 2 个冻结支持页，线上 8 个核心 URL）；CandyMatch 独立页/博客文章/首页同步与章节锚点守护通过。
+- 静态校验与 `--live` 校验均通过（16 个 HTML 页面、563 个本地引用、26 张图片、sitemap 15 个 URL；3 个冻结政策页 + 2 个冻结支持页，线上 8 个核心 URL）；CandyMatch 独立页/博客文章/首页同步与章节锚点守护通过。
 - 按用户确认移除 DSOne、gaomercam、template 四个未上线 App 页面及空目录，对应旧 URL 返回 404；已从 sitemap 与冻结清单移除。
 - PrintStudio 6 页此前 Playwright + axe-core（WCAG 2.2 AA）复验 0 问题；skip-link 激活后焦点落在 `MAIN`；320/375/390/414/768/1280 宽度下 sticky header 不遮挡锚点，明暗打印样式均为黑白高对比。
 - 线上 PrintStudio 6 个页面、新增图标/OG/截图及核心 URL 均返回 200；CandyMatch 独立页与博客文章重写后已重新核对线上内容；不存在路径返回自定义 404。
 
 ## 当前工程状态
 
-- 最近一次改动：按用户确认移除 DSOne、gaomercam、template 四个未上线 App 页面（2026-12-31），并同步清理 sitemap、冻结清单与文档；此前为 CandyMatch / Sultan's Match 隐私政策重写与三处同步、核心原则记录。
+- 最近一次改动：优化 CandyMatch 独立隐私页（移除站点 Home 按钮、新增页内目录与返回顶部、页脚改为联系邮箱，2026-12-31）；此前按用户确认移除四个未上线 App 页面并同步清理 sitemap、冻结清单与文档。
 - 本 README 用于汇总工程信息，本身不是站点页面。
 - 工作区保留两个未跟踪的空白审计截图（`audit-app-privacy.png`、`audit-version-page.png`），不提交、不纳入站点。
 - 外部 uptime 监控、自定义域名/响应安全头需在仓库外配置；PrintStudio App 仓库 `AppStoreSubmission/` 部分文档仍待在该仓库内同步（本仓库未改动只读 App 仓库）。
