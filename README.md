@@ -31,13 +31,24 @@ PrintStudio 6 个页面均为独立静态模板（内联 CSS、无 Hexo 壳）�
 - https://yizhaorong.github.io/favicon.ico
 - https://yizhaorong.github.io/sitemap.xml
 
+## CandyMatch（Sultan's Match）对外链接
+
+| 用途 | URL |
+|---|---|
+| 隐私政策（App Store Connect 填写，冻结 URL） | https://yizhaorong.github.io/CandyMatch/Privacy.html |
+| 博客文章版（与独立页同步） | https://yizhaorong.github.io/2024/11/14/candymatch/ |
+| 首页全文（与独立页同步） | https://yizhaorong.github.io/ |
+
+2026-12-31 起三处同步为同一份 Sultan's Match 英文隐私政策（版本 2.0，最后更新/生效日期 December 31, 2026，联系邮箱 yizhaorong@gmail.com）。独立页为独立静态模板（内联 CSS、无 Hexo 壳、单一 H1、15 个章节锚点、`WebPage` JSON-LD、`skip-link`、唯一 `<main id="main">`、深色模式与打印样式）；URL 目录仍保留 `CandyMatch`，canonical 冻结不可改。实际 App 名称为 Sultan's Match（阿语 `تحدّي السلطان`）。
+
 ## 目录概览
 
 | 路径 | 内容 |
 |---|---|
 | `index.html`、`2024/`、`archives/` | 博客首页、文章与归档（Hexo 构建产物，手工维护） |
 | `PrintStudio/` | PrintStudio 中英文产品页、隐私政策、支持页及图标/OG/截图资源 |
-| `CandyMatch/`、`DSOne/`、`gaomercam/`、`template/` | 其余 App 的隐私政策与使用条款 |
+| `CandyMatch/` | Sultan's Match 独立英文隐私政策页（独立静态模板，与博客文章/首页同步） |
+| `DSOne/`、`gaomercam/`、`template/` | 其余 App 的隐私政策与使用条款 |
 | `articles/vision.html`、`vision方案调研/` | Vision 方案调研长文与草稿页 |
 | `css/`、`js/`、`lib/`、`images/` | Hexo 主题样式、脚本、依赖库与站点图片（影响全站） |
 | `404.html`、`sitemap.xml`、`.nojekyll` | 自定义 404、手工维护站点地图、纯静态发布标记 |
@@ -57,14 +68,13 @@ python3 scripts/check_site.py --live
 
 2026-12-31 已验证结果：
 
-- 静态校验与 `--live` 校验均通过（20 个 HTML 页面、728 个本地引用、26 张图片、sitemap 19 个 URL）。
-- Playwright + axe-core（WCAG 2.2 AA）复验 0 问题；skip-link 激活后焦点落在 `MAIN`。
-- 320/375/390/414/768/1280 宽度下 sticky header 不遮挡锚点；明暗打印样式均为黑白高对比。
-- 线上 PrintStudio 6 个页面、新增图标/OG/截图及核心 URL 均返回 200；不存在路径返回自定义 404。
+- 静态校验与 `--live` 校验均通过（20 个 HTML 页面、707 个本地引用、26 张图片、sitemap 19 个 URL）；CandyMatch 独立页/博客文章/首页同步与章节锚点守护通过。
+- PrintStudio 6 页此前 Playwright + axe-core（WCAG 2.2 AA）复验 0 问题；skip-link 激活后焦点落在 `MAIN`；320/375/390/414/768/1280 宽度下 sticky header 不遮挡锚点，明暗打印样式均为黑白高对比。
+- 线上 PrintStudio 6 个页面、新增图标/OG/截图及核心 URL 均返回 200；CandyMatch 独立页与博客文章重写后已重新核对线上内容；不存在路径返回自定义 404。
 
 ## 当前工程状态
 
-- 最近一次已上线功能提交：`94bfb5e docs: improve PrintStudio metadata, visuals, and accessibility`（2026-12-31）。
+- 最近一次功能改动：CandyMatch / Sultan's Match 隐私政策重写并同步独立页、博客文章与首页（2026-12-31）；此前上线提交为 `94bfb5e docs: improve PrintStudio metadata, visuals, and accessibility`。
 - 本 README 用于汇总工程信息，本身不是站点页面。
 - 工作区保留两个未跟踪的空白审计截图（`audit-app-privacy.png`、`audit-version-page.png`），不提交、不纳入站点。
 - 外部 uptime 监控、自定义域名/响应安全头需在仓库外配置；PrintStudio App 仓库 `AppStoreSubmission/` 部分文档仍待在该仓库内同步（本仓库未改动只读 App 仓库）。

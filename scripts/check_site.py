@@ -65,6 +65,51 @@ PRINTSTUDIO_LANG_PAIRS = [
     ("PrintStudio/Support.html", "PrintStudio/Support-zh.html"),
     ("PrintStudio/Privacy.html", "PrintStudio/Privacy-zh.html"),
 ]
+# CandyMatch 独立隐私页保持独立静态模板；博客文章与首页中的全文须与
+# 独立页同步为同一份 Sultan's Match 政策（2026-12-31 起）。
+CANDYMATCH_STANDALONE_PAGES = ["CandyMatch/Privacy.html"]
+CANDYMATCH_SYNC_PAGES = [
+    "2024/11/14/candymatch/index.html",
+    "index.html",
+]
+CANDYMATCH_SECTION_IDS = (
+    "In-short",
+    "Data-Controller-and-Contact",
+    "Local-Data-and-Storage",
+    "Analytics-and-Crash-Reports",
+    "Advertising-and-Consent",
+    "Sharing-and-Third-Party-Services",
+    "Data-We-Do-Not-Collect",
+    "Retention-and-Deletion",
+    "Your-Privacy-Rights",
+    "Childrens-Privacy",
+    "International-Transfers",
+    "Security",
+    "Changes-to-This-Privacy-Policy",
+    "This-Website",
+    "Contact-Us",
+)
+CANDYMATCH_REQUIRED_FACTS = (
+    "Sultan's Match",
+    "Version 2.0",
+    "December 31, 2026",
+    "Google AdMob",
+    "Firebase Analytics",
+    "Firebase Crashlytics",
+    "Firebase Remote Config",
+    "User Messaging Platform",
+)
+CANDYMATCH_FORBIDDEN_MARKERS = (
+    "مسح الحلوى",
+    "1st November 2024",
+    "Facebook account",
+    "Google Plus",
+    "LinkedIn",
+    "registering Your profile",
+    "mobile or desktop application",
+    "1. INFORMATION WE MAY COLLECT THROUGH OUR APP",
+    "9. CONTACTING US",
+)
 HEXO_SHELL_MARKERS = (
     "hexo-configurations",
     "/archives/",
@@ -915,6 +960,73 @@ def check_printstudio_app_pages(errors: list[str]) -> None:
             errors.append(f"{rel_path}: 导航缺少 aria-current=\"page\"")
 
 
+def check_candymatch_pages(errors: list[str]) -> None:
+    """Guard CandyMatch standalone page and synchronized blog/home policy text."""
+    all_pages = CANDYMATCH_STANDALONE_PAGES + CANDYMATCH_SYNC_PAGES
+    for rel_path in all_pages:
+        page = ROOT / rel_path
+        if not page.is_file():
+            errors.append(f"CandyMatch 页面缺失：{rel_path}")
+            continue
+        text = page.read_text(encoding="utf-8")
+        for marker in CANDYMATCH_FORBIDDEN_MARKERS:
+            if marker in text:
+                errors.append(
+                    f"{rel_path}: CandyMatch 政策仍含旧模板错误表述 {marker!r}"
+                )
+        for fact in CANDYMATCH_REQUIRED_FACTS:
+            if fact not in text:
+                errors.append(
+                    f"{rel_path}: CandyMatch 政策缺少必要事实 {fact!r}"
+                )
+        for section_id in CANDYMATCH_SECTION_IDS:
+            if f'id="{section_id}"' not in text:
+                errors.append(
+                    f"{rel_path}: CandyMatch 政策缺少章节锚点 id=\"{section_id}\""
+                )
+        if "mailto:yizhaorong@gmail.com" not in text:
+            errors.append(
+                f"{rel_path}: CandyMatch 政策缺少联系邮箱 mailto:yizhaorong@gmail.com"
+            )
+    for rel_path in CANDYMATCH_STANDALONE_PAGES:
+        page = ROOT / rel_path
+        if not page.is_file():
+            continue
+        text = page.read_text(encoding="utf-8")
+        for marker in HEXO_SHELL_MARKERS:
+            if marker in text:
+                errors.append(
+                    f"{rel_path}: CandyMatch 独立页仍含旧 Hexo 壳/博客痕迹 {marker!r}"
+                )
+        if len(re.findall(r"<h1\b", text)) != 1:
+            errors.append(f"{rel_path}: CandyMatch 独立页需要有且只有一个 <h1>")
+        if 'class="skip-link" href="#main"' not in text:
+            errors.append(
+                f"{rel_path}: 缺少跳转正文链接 class=\"skip-link\" href=\"#main\""
+            )
+        main_tags = re.findall(r"<main\b[^>]*>", text)
+        if len(main_tags) != 1 or not re.search(r'\bid="main"', main_tags[0]):
+            errors.append(
+                f"{rel_path}: 需要有且只有一个 id=\"main\" 的 <main>"
+            )
+        if 'aria-current="page"' not in text:
+            errors.append(f"{rel_path}: 导航缺少 aria-current=\"page\"")
+        if "/2024/11/14/candymatch/" not in text:
+            errors.append(f"{rel_path}: 缺少与博客文章版互链 /2024/11/14/candymatch/")
+        nesting = NestingParser()
+        nesting.feed(text)
+        nesting.finish()
+        for message in nesting.errors:
+            errors.append(f"{rel_path}: HTML 嵌套错误：{message}")
+    for rel_path in CANDYMATCH_SYNC_PAGES:
+        page = ROOT / rel_path
+        if not page.is_file():
+            continue
+        text = page.read_text(encoding="utf-8")
+        if "/CandyMatch/Privacy.html" not in text:
+            errors.append(f"{rel_path}: 缺少与独立页互链 /CandyMatch/Privacy.html")
+
+
 def check_live(errors: list[str]) -> int:
     """Check the live GitHub Pages endpoints (retries transient failures)."""
     frozen_urls = all_frozen_app_urls()
@@ -938,6 +1050,12 @@ def check_live(errors: list[str]) -> int:
                         last_error = "响应内容未包含预期 canonical URL"
                     elif "example.com" in body:
                         last_error = "响应内容仍包含 example.com"
+                    elif url == FROZEN_POLICY_PAGES["CandyMatch/Privacy.html"] and (
+                        "Sultan's Match" not in body
+                        or "Version 2.0" not in body
+                        or "1st November 2024" in body
+                    ):
+                        last_error = "CandyMatch 隐私政策线上内容未更新"
                     else:
                         ok = True
                 elif url.endswith("app-ads.txt"):
@@ -1014,6 +1132,7 @@ def main() -> int:
     sitemap_count = check_sitemap(canonical_urls, errors)
     check_frozen_app_pages(page_canonicals, errors)
     check_printstudio_app_pages(errors)
+    check_candymatch_pages(errors)
     live_checked = check_live(errors) if run_live else 0
 
     if errors:
@@ -1028,6 +1147,8 @@ def main() -> int:
         f"{stats['images']} 张图片，sitemap 共 {sitemap_count} 个 URL，"
         f"{len(PRINTSTUDIO_STANDALONE_PAGES)} 个 PrintStudio 独立页"
         "（含 OG/图标/hreflang/JSON-LD/结构校验），"
+        f"{len(CANDYMATCH_STANDALONE_PAGES)} 个 CandyMatch 独立页"
+        "（政策与博客文章/首页同步），"
         f"{len(FROZEN_POLICY_PAGES)} 个冻结政策页、{len(FROZEN_SUPPORT_PAGES)} 个冻结支持页"
     )
     if run_live:
