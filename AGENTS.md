@@ -7,7 +7,7 @@
 - **用途**：GitHub Pages 静态站点，托管个人博客，以及各 App 的隐私政策、使用条款、支持页与产品介绍页（主要给 App Store Connect / 各渠道填 URL）。
 - **线上地址**：`https://yizhaorong.github.io/`
 - **远程仓库**：`git@github.com:yizhaorong/yizhaorong.github.io.git`，默认分支 `master`。
-- **技术形态**：Hexo 7.3.0 + NexT 7.8.0（Muse 方案）的**构建产物**。仓库当前共 **74 个文件**（含本文件、`.gitignore`、`scripts/check_site.py`、`.github/workflows/site-checks.yml`；其中站点文件 70 个：19 个内容 HTML 页 + `404.html` + Google 验证页 + 44 个静态资源 + 5 个根目录配置/运营文件）。
+- **技术形态**：Hexo 7.3.0 + NexT 7.8.0（Muse 方案）的**构建产物**。仓库当前共 **75 个文件**（含本文件、`README.md`、`.gitignore`、`scripts/check_site.py`、`.github/workflows/site-checks.yml`；其中站点文件 70 个：19 个内容 HTML 页 + `404.html` + Google 验证页 + 44 个静态资源 + 5 个根目录配置/运营文件）。
 - **没有源工程**：仓库中没有 `_config.yml`、`package.json`、`source/`、`themes/`，本机也没有对应 Hexo 源工程。**不要运行 `hexo g` / `hexo clean` / `npm install`**，也不要期待配置能重新生成页面；维护方式是直接编辑本仓库的静态 HTML，并手工保持首页/归档/侧栏/清单同步。
 - **纯静态发布**：根目录有 `.nojekyll`，GitHub Pages 不会再用 Jekyll 处理仓库（`AGENTS.md` 等原样托管，不再生成 `AGENTS.html`）。另有自定义 `404.html` 和手工维护的 `sitemap.xml`。
 - **注意**：这些 HTML 是生成产物，若以后找回 Hexo 源工程并重新构建，手工修改可能被覆盖；届时优先在源工程中改。
@@ -68,9 +68,9 @@
     - push 后 GitHub Actions 会自动跑静态校验；`python3 scripts/check_site.py --live` 会检查 7 个冻结政策页 + 2 个冻结支持页 + `app-ads.txt` / `robots.txt` / `sitemap.xml` 线上可达（共 12 个 URL）；
     - 建议同时在外部 uptime 监控（如 UptimeRobot/Better Stack）添加这 9 个 App URL（7 个政策 + 2 个支持，HTTP 200 + 标题/关键词检查）。GitHub Actions 的定时任务在仓库长期无活动时可能被暂停，外部监控更可靠。
 
-## 3. 页面与根目录入口（29 个文件）
+## 3. 页面与根目录入口（30 个文件）
 
-路径相对仓库根目录；URL 均为 `https://yizhaorong.github.io/...`。其中 20 个 HTML 为站点页面（19 个内容页 + 404），另有 1 个 Google 验证 HTML、5 个根目录配置/运营文件（`app-ads.txt`、`robots.txt`、`sitemap.xml`、`.nojekyll`、`favicon.ico`）、`.gitignore`、`AGENTS.md` 与 `scripts/check_site.py`，共 29 个文件。
+路径相对仓库根目录；URL 均为 `https://yizhaorong.github.io/...`。其中 20 个 HTML 为站点页面（19 个内容页 + 404），另有 1 个 Google 验证 HTML、5 个根目录配置/运营文件（`app-ads.txt`、`robots.txt`、`sitemap.xml`、`.nojekyll`、`favicon.ico`）、`.gitignore`、`AGENTS.md`、`README.md` 与 `scripts/check_site.py`，共 30 个文件。
 
 | 文件 | 路由 / URL | 作用与注意 |
 |---|---|---|
@@ -102,6 +102,7 @@
 | `.nojekyll` | —（GitHub Pages 内部标记文件，不作为页面） | 空文件，禁用 Jekyll 处理，确保纯静态原样发布。 |
 | `.gitignore` | — | 忽略 `.DS_Store`、`Thumbs.db`，避免 macOS 杂项进入仓库。 |
 | `AGENTS.md` | `/AGENTS.md`（DSH 自动读取） | 本维护指南，不属于站点页面；`.nojekyll` 后不再生成 `AGENTS.html`。 |
+| `README.md` | `/README.md` | 工程信息总览：线上地址、PrintStudio 对外链接、目录概览、本地校验与当前工程状态；不属于站点页面，改动仓库结构时同步更新本文件与 `AGENTS.md` 计数。 |
 | `scripts/check_site.py` | `/scripts/check_site.py`（仅作维护脚本） | 仅用 Python 标准库的站点校验脚本，含 `FROZEN_POLICY_PAGES`（7 个政策页）与 `FROZEN_SUPPORT_PAGES`（2 个支持页）冻结清单、`sitemap.xml` 全量校验与 `--live` 线上检查；用法与检查项见第 4.7 节、第 7 节。 |
 
 ## 4. 静态资源全量清单（44 个站点资源 + 1 个维护脚本 + 1 个 CI 工作流）
@@ -242,7 +243,7 @@
     - 6 个 PrintStudio 页面 `<head>` 统一补齐：`og:locale:alternate`、OG/Twitter 完整字段与 `summary_large_image`、绝对 URL 的 1200×630 中英文 OG 封面（`og-image.jpg` / `og-image-zh.jpg`）、相对图标（`favicon-16x16.png` / `favicon-32x32.png` / `apple-touch-icon.png`）、3 条 hreflang（与 `sitemap.xml` 的 `xhtml:link` 精确对应）、每页 1 个 JSON-LD（产品页 `SoftwareApplication`，支持/隐私页 `WebPage`，不写未证实的 offers/评分/downloadUrl）；根目录新增 `favicon.ico`；
     - 中英文产品主页新增 `Screenshots` 真实截图区（4 张 880×1912 WebP：home/workspace/templates/export，取自只读 App 仓库 `AppStoreSubmission/screenshots/iphone-6.9/`，仅复制/转码），逐张核对并修正 `alt`/`figcaption`（删除不存在的 Try demo、份数控件与错误页数等）；
     - 6 页补齐 `skip-link`、唯一 `<main id="main">`、`aria-current="page"`；`scripts/check_site.py` 扩展嵌套标签/重复 id/图片声明与真实尺寸/OG/图标/hreflang/JSON-LD/favicon ICO/sitemap hreflang/结构校验；`sitemap.xml` 6 个 PrintStudio URL 的 `<lastmod>` 更新为 `2026-12-31` 并加入 hreflang alternates；全站静态校验与 Playwright + axe-core WCAG 2.2 AA（6 页 × 桌面/移动 × 明/暗）通过；
-    - 本轮新增 10 个文件（`favicon.ico` + PrintStudio 9 个资源），仓库共 74 个文件；未修改独立 PrintStudio App 仓库。
+    - 本轮新增 10 个文件（`favicon.ico` + PrintStudio 9 个资源）；随后新增工程信息文件 `README.md`，仓库当前共 75 个文件；未修改独立 PrintStudio App 仓库。
 11. **PrintStudio 6 页内容、可访问性与打印样式审计修复（2026-12-31）**：
     - 内容与 App 事实对齐：隐私政策把本地数据删除路径改为完整 UI 层级（英文 `Settings > Storage > Reset All Data` / `Settings > Storage > Clear Exports`，中文“设置 > 存储 > 重置所有数据 / 清除导出文件”，正文按钮名用“清除导出文件”）；本地处理数据项补充无相机时使用的系统照片图库选择器；英文“available worldwide”改为“intended to be available worldwide”、中文“计划面向全球用户提供”；支持页权限段与故障排查补充本地网络被拒后的 `Settings > Privacy & Security > Local Network > PrintStudio` 恢复路径及“No AirPrint printer appears”排查条目，相机回退条目补充 iOS 可能请求照片图库权限；
     - 可访问性：6 页 `html` 使用 `scroll-padding-top: 84px`（`<=560px` 为 `104px`）并移除 `h1`/`.policy h2` 的固定 `scroll-margin-top: 84px`，移动端页头改为品牌+导航纵向堆叠，`<=360px` 缩小导航字号与间距，确保 320/375/390/414/1280 宽度下 sticky header 均不遮挡锚点与 `#main`；`<main id="main">` 加 `tabindex="-1"` 且 `main:focus { outline: none; }`，skip-link 激活后焦点落在 `MAIN`；隐私政策中英文页唯一 `<table>` 加 `aria-labelledby="Policy-History"`；隐私政策中英文页补深色模式 `.brand-mark { color: #0e1116; }`；
