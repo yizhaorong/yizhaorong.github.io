@@ -30,9 +30,11 @@ LARGE_IMAGE_BYTES = 1_000_000
 ALLOWED_LANGS = {"zh-CN": "zh_CN", "en": "en_US"}
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".gif"}
 
-# 永久冻结的 App 政策/条款页。它们是 App Store Connect 或各渠道已经/计划
-# 提交的线上 URL：禁止改名、移动、删除，也不要移除本清单中的任何条目。
-# 新增 App 政策页后，必须把新页面追加到这里。
+# 永久冻结的 App 政策/条款页。核心原则：已经发出去的链接不能换。
+# 这些 URL 一经 App Store Connect 或各渠道提交/公开，即永久固定：
+# 只能原地更新正文，禁止改名、移动、删除或修改 canonical；确需迁移时必须
+# 先保留旧 URL 可访问并更新所有对外渠道，且需用户明确确认。
+# 清单只增不减；新增 App 政策页后，必须把新页面追加到这里。
 FROZEN_POLICY_PAGES: dict[str, str] = {
     "CandyMatch/Privacy.html": BASE_URL + "CandyMatch/Privacy.html",
     "DSOne/Privacy.html": BASE_URL + "DSOne/Privacy.html",

@@ -2,6 +2,13 @@
 
 本文件供 DSH 及后续维护者阅读。修改站点前先读完本文件；新增、删除或重命名文件后，请同步更新本文件的清单/计数，并在提交前运行 `python3 scripts/check_site.py`（需要检查线上时加 `--live`）。
 
+## 0. 核心原则（最高优先级）：已经发出去的链接不能换
+
+- **已对外发布的 URL 一经发出即永久固定，不得更换、重命名、移动或删除。** 包括但不限于 App Store Connect / Google Play / 各渠道提交过的隐私政策、使用条款、支持页 URL，以及已公开的博客文章永久链接、产品页、根目录运营文件（`app-ads.txt`、`robots.txt` 等）和已收录的站点链接。
+- **更新内容只能原地修改，保持文件路径、URL 与 canonical 不变。** URL 路径大小写敏感；历史目录名/文件名即使与当前 App 品牌不一致也不得更改（例如 App 已改名 Sultan's Match，独立页仍固定为 `/CandyMatch/Privacy.html`）。
+- **确需迁移时，必须先保留旧 URL 可访问**（旧地址继续可用或跳转到新地址），并先在 App Store Connect 等所有对外渠道更新，确认后再决定是否下线旧页；迁移前必须获得用户明确确认，不得自行更换链接。
+- 新增页面或改动前先检查该链接是否已对外公开；不确定时按“已发布、不可更换”处理。`scripts/check_site.py` 中的 `FROZEN_POLICY_PAGES` 与 `FROZEN_SUPPORT_PAGES` 是这一原则的自动守护，清单只增不减。
+
 ## 1. 项目定位与部署
 
 - **用途**：GitHub Pages 静态站点，托管个人博客，以及各 App 的隐私政策、使用条款、支持页与产品介绍页（主要给 App Store Connect / 各渠道填 URL）。
