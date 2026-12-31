@@ -26,7 +26,7 @@
    - `<AppName>/Privacy-zh.html`（简体中文版，可选）
    - `<AppName>/Support.html` / `<AppName>/Support-zh.html`（App Store Connect 必填支持 URL，可选但推荐）
    - `<AppName>/index.html` / `<AppName>/index-zh.html`（产品介绍页，可选；目录首页 canonical 以 `/` 结尾）
-2. **新页面模板**：独立 App 法律页优先以 `PrintStudio/Privacy.html` / `PrintStudio/Privacy-zh.html` 的独立静态法律模板为参考（内联 CSS、无 Hexo 脚本/侧栏/博客页头页脚）；旧 Hexo 页面与通用错误页以 `404.html` 或既有旧页面为参考。它们已具备正确的结构或元信息：
+2. **新页面模板**：独立 App 页面（隐私政策、支持页、产品主页）优先以 `PrintStudio/Privacy.html`、`PrintStudio/Support.html`、`PrintStudio/index.html` 的独立静态模板为参考（内联 CSS、无 Hexo 脚本/侧栏/博客页头页脚）；旧 Hexo 页面与通用错误页以 `404.html` 或既有旧页面为参考。它们已具备正确的结构或元信息：
    - 必须写真实的 `https://yizhaorong.github.io/...`，不得使用 `http://example.com`、`John Doe`、`Hexo` 占位站点名；
    - 每个正式 HTML 页面（含 `404.html`）都应有且仅有一个非空 `<title>`、`meta name=description`、`og:title`、`og:description`、`og:type`、`og:url`、`og:site_name`、`og:locale`、`twitter:card`、`link rel=canonical`；
    - `canonical` 与 `og:url` 必须完全一致，使用 `https://yizhaorong.github.io`；
@@ -37,7 +37,7 @@
    - 独立 App 政策页使用各自 App 品牌：`CandyMatch`、`DSInOne`（DSOne 两页）、`gaomercam`、`PrintStudio`；`template/TermofUse.html` 保持 `ZAN GAMES`；
    - 标题一般为“页面名 | 品牌”；不要出现默认 `| Hexo` / `site-title` 为 `Hexo`；
    - Hexo 生成的路由（首页 `/`、文章 `/2024/.../`、归档 `/archives/.../`）以及独立 App 目录首页（如 `/PrintStudio/`）canonical 以 `/` 结尾；独立静态页面统一用带 `.html` 的路径；中文目录路径在 URL/canonical/sitemap 中使用 percent-encoding（如 `/vision%E6%96%B9%E6%A1%88%E8%B0%83%E7%A0%94/`）。
-4. **页面壳结构**：博客文章页与旧 Hexo 生成页保留其完整结构——`<head>` 中的 `/css/main.css`、`/lib/font-awesome/css/all.min.css`、`hexo-configurations` 脚本、noscript 样式；页头（Home / Archives）；侧栏 TOC；页脚；7 个主题脚本（`anime.min.js`、`velocity*.js`、`utils.js`、`motion.js`、`schemes/muse.js`、`next-boot.js`）。**例外**：`PrintStudio/Privacy.html` 与 `PrintStudio/Privacy-zh.html` 已按用户要求改为独立静态法律页模板（内联 CSS、无 Hexo 脚本/侧栏/博客页头页脚、无重复 H1），后续修改保持该独立模板，不再套回 Hexo 壳；`PrintStudio` 的支持页与产品页仍为旧 Hexo 壳。不要再引入 jQuery/Fancybox/旧 `css/style.css`。
+4. **页面壳结构**：博客文章页与旧 Hexo 生成页保留其完整结构——`<head>` 中的 `/css/main.css`、`/lib/font-awesome/css/all.min.css`、`hexo-configurations` 脚本、noscript 样式；页头（Home / Archives）；侧栏 TOC；页脚；7 个主题脚本（`anime.min.js`、`velocity*.js`、`utils.js`、`motion.js`、`schemes/muse.js`、`next-boot.js`）。**例外**：`PrintStudio/` 下的 6 个页面（`Privacy.html`、`Privacy-zh.html`、`Support.html`、`Support-zh.html`、`index.html`、`index-zh.html`）均已按用户要求改为独立静态模板（内联 CSS、无 Hexo 脚本/侧栏/博客页头页脚、单一 H1，支持页保留 10 个章节锚点、产品页保留原有锚点），后续修改保持该独立模板，不再套回 Hexo 壳。不要再引入 jQuery/Fancybox/旧 `css/style.css`。
 5. **TOC 与锚点**：`post-toc-wrap` 里每个 `href="#..."` 必须能在正文找到对应 `id="..."`；正文标题 id 可用英文 ASCII（PrintStudio 中英文页共用同一套 id），中英文两页结构保持镜像对应。`scripts/check_site.py` 会检查页内锚点和所有本地链接。
 6. **双语政策与支持页**：英文页与中文页互相提供语言切换链接；两页内容、结构、日期同步更新。PrintStudio 页面日期写作 `December 31, 2026` / `2026年12月31日` 这类明确格式。
 7. **隐私政策内容真实性**：内容必须对应 App 实际行为。修改 PrintStudio 前检查独立 App 仓库中的 `App/PrivacyInfo.xcprivacy`、`App/Info.plist`、`App/ProjectStore.swift`、`App/ExportService.swift`、`App/FirebaseIntegration.swift`、`App/SettingsView.swift`、`App/OnboardingView.swift`、`App/AppModel.swift`、`App/AdvancedViews.swift`（`CameraPicker`）是否变化。PrintStudio 自 2026-12-29 起使用 Firebase Analytics 与 Crashlytics，不再适用“没有任何第三方 SDK/不收集数据”的旧表述；自 2026-12-31（政策 v2.0）起两项数据收集**默认关闭**，仅在首次引导或“设置 > 隐私”中明确选择开启后初始化/采集，数据为去标识化且不关联身份，可在设置中随时撤回同意并删除未发送崩溃报告。仍不要把其他 App 的 AdMob 或广告追踪条款复制过来。
@@ -84,12 +84,12 @@
 | `DSOne/TermOfUse.html` | `/DSOne/TermOfUse.html` | DSInOne 中文使用条款页（免费+广告、服务可用性、云端服务边界等）。未挂导航。 |
 | `gaomercam/Privacy.html` | `/gaomercam/Privacy.html` | gaomercam-قمر 英文隐私政策页。未挂导航；旧失效链接已改为指向本页。 |
 | `template/TermofUse.html` | `/template/TermofUse.html` | 英文通用使用条款模板（主体 ZAN GAMES LLC，地址 BEIJING，联系邮箱 zangames8899@gmail.com，品牌 ZAN GAMES）。未挂导航。 |
-| `PrintStudio/index.html` | `/PrintStudio/` | PrintStudio 英文产品主页（可作为 App Store Connect 的 Marketing URL，可选）。含应用图标、功能、隐私设计、支持与上架信息；canonical/`og:url` 使用目录尾斜杠 URL。 |
-| `PrintStudio/index-zh.html` | `/PrintStudio/index-zh.html` | PrintStudio 简体中文产品主页（`lang="zh-CN"`），与英文版镜像，语言切换互链。 |
+| `PrintStudio/index.html` | `/PrintStudio/` | PrintStudio 英文产品主页（可作为 App Store Connect 的 Marketing URL，可选）。独立静态模板（内联 CSS、无 Hexo 壳/博客导航），单一 H1；含应用图标、功能卡片、隐私设计、支持（含 Try demo / 无需账号/无打印机指引）与上架信息；保留锚点 `What-You-Can-Do`、`Privacy-by-Design`、`Support`、`Availability`；canonical/`og:url` 使用目录尾斜杠 URL。 |
+| `PrintStudio/index-zh.html` | `/PrintStudio/index-zh.html` | PrintStudio 简体中文产品主页（`lang="zh-CN"`），独立静态模板，与英文版逐节镜像，保留相同锚点，语言切换互链；canonical 使用带 `.html` 的 URL。 |
 | `PrintStudio/Privacy.html` | `/PrintStudio/Privacy.html` | **PrintStudio 英文隐私政策（当前正式主 URL，App Store Connect 填这个）**。政策版本 2.0，独立静态法律页模板（内联 CSS、无 Hexo 壳），保留旧章节锚点并新增控制者/本网站/版本历史等锚点；Firebase Analytics 与 Crashlytics 默认关闭、明确 opt-in、去标识化不关联身份、14 个月/90 天保留、删除请求、控制者 Yizhaorong、法律依据、国际传输与 GitHub Pages 日志说明；语言切换互链；最后更新/生效日期 2026-12-31；联系邮箱 `yizhaorong@163.com`；社交 meta 完整。 |
 | `PrintStudio/Privacy-zh.html` | `/PrintStudio/Privacy-zh.html` | PrintStudio 简体中文隐私政策（`lang="zh-CN"`），与英文版独立静态模板逐节镜像、锚点对应；版本 2.0，日期 2026年12月31日，联系邮箱 `yizhaorong@163.com`，已同步默认关闭/opt-in/去标识化、保留与删除、隐私权利、网站日志及语言切换互链。 |
-| `PrintStudio/Support.html` | `/PrintStudio/Support.html` | **PrintStudio 英文支持页（App Store Connect 的 Support URL 填这个）**。旧 Hexo 壳页面，保留 10 个 h2 章节与锚点：联系支持、快速开始、精确尺寸打印与校准、导入、相机与照片权限、导出/分享/打印、数据管理、隐私、故障排查、应用信息；联系邮箱；隐私文案已同步“Firebase 默认关闭、可 opt-in”。已加入 `FROZEN_SUPPORT_PAGES`。 |
-| `PrintStudio/Support-zh.html` | `/PrintStudio/Support-zh.html` | PrintStudio 简体中文支持页（App Store Connect 中文 Support URL），旧 Hexo 壳页面，与英文版镜像、章节 id 对应；隐私文案已同步“默认关闭、可 opt-in”。已加入 `FROZEN_SUPPORT_PAGES`。 |
+| `PrintStudio/Support.html` | `/PrintStudio/Support.html` | **PrintStudio 英文支持页（App Store Connect 的 Support URL 填这个）**。独立静态模板（内联 CSS、无 Hexo 壳/博客导航），单一 H1；保留 10 个 h2 章节与锚点（`Contact-Support`、`Getting-Started`、`Exact-Size-Printing`、`Importing-Photos-Files-and-Camera`、`Camera-and-Photo-Permissions`、`Exports-Sharing-and-Printing`、`Managing-Your-Data`、`Privacy`、`Troubleshooting`、`App-Information`）、顶部联系支持说明与 TOC；含 Try demo/无需账号/离线可用/无打印机指引、数据删除说明、应用信息（1.0.0、Yizhaorong、无账号/订阅/IAP、支持邮箱 `yizhaorong@163.com`）；隐私文案为“Firebase 默认关闭、可 opt-in”。已加入 `FROZEN_SUPPORT_PAGES`。 |
+| `PrintStudio/Support-zh.html` | `/PrintStudio/Support-zh.html` | PrintStudio 简体中文支持页（App Store Connect 中文 Support URL），独立静态模板，与英文版镜像、章节 id 与锚点一一对应；内容同步“默认关闭、可 opt-in”、Try demo、数据删除与应用信息。已加入 `FROZEN_SUPPORT_PAGES`。 |
 | `articles/vision.html` | `/articles/vision.html` | 技术长文《Vision方案调研》（苹果 Vision Framework 调研），含 15 张配图，正文以 `./images/<文件名>` 相对引用 `articles/images/`；图片已转 WebP 并补全 `alt/width/height/loading/decoding`；社交封面为单独的 `vision-og.jpg`。有 TOC；未挂导航/归档。 |
 | `vision方案调研/index.html` | `/vision方案调研/`（URL 会被编码） | 同主题的另一版/草稿页面（内容较简略），未挂导航；正文图片已修复为 `/images/image-20241126172930223.webp`。 |
 | `404.html` | 任意不存在路径（GitHub Pages 返回 404 状态） | 自定义 404 页（主题一致、简体中文 + 英文提示、返回首页/归档按钮）；`noindex`，canonical 为 `/404.html`，不加入 sitemap；不要挂到导航。 |
@@ -177,7 +177,7 @@
 
 | 文件 | 作用 |
 |---|---|
-| `scripts/check_site.py` | 站点校验脚本，仅依赖 Python 标准库。在仓库根目录运行 `python3 scripts/check_site.py`（静态）或 `python3 scripts/check_site.py --live`（再检查线上核心 URL）。静态检查：所有 HTML 页面的本地链接/资源/图片是否存在、页内 `#锚点` 是否有对应 `id`、`<img>` 是否有非空 `alt` 与合法 `width`/`height`、`title`/`description`/`og:*`/`canonical`/`lang` 是否完整一致、是否残留 `example.com`/`John Doe`/Hexo 占位、根目录运营文件内容与换行、`sitemap.xml` 是否完整覆盖内容页、7 个冻结政策页与 2 个冻结支持页是否存在且 canonical 正确，以及超大图片提示（>1MB）。`--live` 额外检查 7 个冻结政策页 + 2 个冻结支持页 + `app-ads.txt` / `robots.txt` / `sitemap.xml` 线上返回 200 且内容符合预期（共 12 个 URL，失败重试 3 次；sitemap 响应需包含全部冻结 App URL）。通过退出码 0；有问题列明位置并退出 1。 |
+| `scripts/check_site.py` | 站点校验脚本，仅依赖 Python 标准库。在仓库根目录运行 `python3 scripts/check_site.py`（静态）或 `python3 scripts/check_site.py --live`（再检查线上核心 URL）。静态检查：所有 HTML 页面的本地链接/资源/图片是否存在、页内 `#锚点` 是否有对应 `id`、`<img>` 是否有非空 `alt` 与合法 `width`/`height`、`title`/`description`/`og:*`/`canonical`/`lang` 是否完整一致、是否残留 `example.com`/`John Doe`/Hexo 占位、根目录运营文件内容与换行、`sitemap.xml` 是否完整覆盖内容页、7 个冻结政策页与 2 个冻结支持页是否存在且 canonical 正确、PrintStudio 6 个独立页是否仍为独立静态模板（无 `hexo-configurations`/`/archives/`/`Powered by`/`/css/main.css`/`post-toc-wrap` 等旧壳痕迹，且单一 `<h1>`、含 `mailto:yizhaorong@163.com` 与中英文页面互链），以及超大图片提示（>1MB）。`--live` 额外检查 7 个冻结政策页 + 2 个冻结支持页 + `app-ads.txt` / `robots.txt` / `sitemap.xml` 线上返回 200 且内容符合预期（共 12 个 URL，失败重试 3 次；sitemap 响应需包含全部冻结 App URL）。通过退出码 0；有问题列明位置并退出 1。 |
 
 ### 4.8 `.github/` — CI 工作流（1 个）
 
@@ -185,7 +185,7 @@
 |---|---|
 | `.github/workflows/site-checks.yml` | GitHub Actions 自动守护：每次 `push` / `pull_request` 运行 `python3 scripts/check_site.py`；每日 `00:17 UTC`（北京时间 08:17）及手动 `workflow_dispatch` 额外运行 `python3 scripts/check_site.py --live`，检查 7 个冻结政策页 + 2 个冻结支持页和根目录运营 URL（共 12 个 URL）。失败会在 GitHub Actions 标记，并按仓库所有者的 GitHub 通知设置提醒。**注意**：公开仓库若连续 60 天无活动，GitHub 可能自动暂停定时工作流；关键链接仍建议配置外部 uptime 监控。 |
 
-## 5. 已知遗留事项与本次已完成优化（截至 2026-12-27）
+## 5. 已知遗留事项与本次已完成优化（截至 2026-12-31）
 
 ### 本次已完成的优化
 
@@ -221,9 +221,14 @@
    - 新增 `PrintStudio/index.html`、`PrintStudio/index-zh.html` 与 `PrintStudio/printstudio-icon.png`：中英文产品主页（Marketing URL 可选）；
    - `sitemap.xml` 更新为 19 个内容页；`scripts/check_site.py` 新增 `FROZEN_SUPPORT_PAGES`（PrintStudio 中英文支持页），`--live` 扩为 12 个 URL；CI 步骤改名以覆盖支持页检查；本文件清单/计数/规则同步更新。
 8. **PrintStudio 接入 Firebase 后的站点隐私文案同步（2026-12-29）**：
-   - 更新 `PrintStudio/Privacy.html` 与 `PrintStudio/Privacy-zh.html`：新增“Analytics and Crash Reports / 分析与崩溃报告”章节，说明 Firebase Analytics 匿名事件、Crashlytics 崩溃数据、默认开启与 Settings > Privacy 关闭、不发送照片/项目名/文件名/打印机名或 IP/精确位置/账号等、Google 政策与保留期限、无 IDFA/广告追踪；修正“不收集使用/诊断数据”“隐私清单不收集任何数据类型/可申报 Data Not Collected”“无第三方 SDK/无网络上传”等旧表述；TOC 同步为 13 个章节，日期保持 2026-12-29；
+   - 更新 `PrintStudio/Privacy.html` 与 `PrintStudio/Privacy-zh.html`：新增“Analytics and Crash Reports / 分析与崩溃报告”章节，说明 Firebase Analytics 匿名事件、Crashlytics 崩溃数据（后于 2026-12-31 政策 v2.0 改为默认关闭、需明确 opt-in）、Settings > Privacy 关闭、不发送照片/项目名/文件名/打印机名或 IP/精确位置/账号等、Google 政策与保留期限、无 IDFA/广告追踪；修正“不收集使用/诊断数据”“隐私清单不收集任何数据类型/可申报 Data Not Collected”“无第三方 SDK/无网络上传”等旧表述；TOC 同步为 13 个章节，日期保持 2026-12-29；
    - 同步更新 `PrintStudio/Support.html`、`PrintStudio/Support-zh.html`、`PrintStudio/index.html`、`PrintStudio/index-zh.html` 中与 Firebase 冲突的隐私表述及页面 meta description；
    - 更新 `AGENTS.md` 隐私内容真实性规则与 PrintStudio 页面清单；`sitemap.xml`、页面数量、文件/目录名和 canonical 均未变。
+9. **PrintStudio 支持页与产品主页统一为独立静态模板（2026-12-31）**：
+   - 将 `PrintStudio/Support.html`、`PrintStudio/Support-zh.html`、`PrintStudio/index.html`、`PrintStudio/index-zh.html` 从旧 Hexo 壳改为与隐私政策一致的独立静态模板（内联 CSS、无 Hexo 脚本/侧栏/博客导航、无重复 H1），`FROZEN_SUPPORT_PAGES`、产品页 canonical 与 sitemap 均保持不变；
+   - 中英文支持页保留 10 个 h2 章节与英文 ASCII 锚点，新增顶部联系支持说明、双栏 TOC、Try demo / 无需账号 / 离线可用 / 无打印机指引、可选分析关闭与未发送崩溃报告删除说明，以及版本 1.0.0、开发者 Yizhaorong、无账号/订阅/IAP、支持邮箱 `yizhaorong@163.com` 等应用信息；中英文产品页保留应用图标（`alt`/`width`/`height`/`decoding="async"`）与原有锚点，去掉 “Free” 与博客/Hexo 痕迹，说明 Try demo、App 信息与隐私默认关闭；
+   - `PrintStudio/Privacy.html` / `Privacy-zh.html` 顶部导航补充首页链接，使 6 个 PrintStudio 页面导航一致（隐私正文与版本日期不变）；
+   - `scripts/check_site.py` 新增 PrintStudio 6 个独立页守护：禁止旧 Hexo 壳痕迹、要求单一 `<h1>`、联系邮箱与中英文互链；更新 `AGENTS.md` 规则、清单与校验说明。
 
 ### 仍存在的遗留事项 / 边界
 
@@ -255,6 +260,8 @@
   - Support URL：`https://yizhaorong.github.io/PrintStudio/Support.html`（中文版 `Support-zh.html`）
   - Marketing URL（可选）：`https://yizhaorong.github.io/PrintStudio/`（中文版 `/PrintStudio/index-zh.html`）
 - `Support.html` / `Support-zh.html` 已加入 `FROZEN_SUPPORT_PAGES`，禁止改名、移动、删除或修改 canonical；正文按 10 个 h2 章节镜像维护，id 保持英文 ASCII 且中英文一致。
+- 6 个 PrintStudio 页面（隐私、支持、产品主页的中英文版）均使用独立静态模板：内联 CSS、无 Hexo 脚本/侧栏/博客 Home/Archives 导航，单一 `<h1>`，共用一致的页头（品牌 + 首页/支持/隐私/语言切换）与页脚；不要套回 Hexo 壳。
+- 支持页顶部保留联系支持邮箱说明与页内 TOC，保留 10 个 h2 章节（`Contact-Support` 等）及 Try demo/无需账号/离线/无打印机/数据删除/应用信息内容；产品页保留锚点 `What-You-Can-Do`、`Privacy-by-Design`、`Support`、`Availability`，不写 “Free” 宣传，不声称已上架。
 - 产品主页 `index.html` 的 canonical 为 `https://yizhaorong.github.io/PrintStudio/`（目录尾斜杠），保持与 `og:url`、sitemap 一致；中文版 `index-zh.html` 使用带 `.html` 的 canonical。更新图标时同步替换 `printstudio-icon.png`（建议 256×256）并保留 `<img>` 的 `alt`/`width`/`height`/`decoding="async"`。
 - 新增或改名 PrintStudio 页面后，同步更新 `sitemap.xml`、本文件第 1/3/4 节计数与清单，并运行 `python3 scripts/check_site.py`。
 
@@ -262,7 +269,7 @@
 
 1. 对照独立 App 仓库：`App/PrivacyInfo.xcprivacy`、`App/Info.plist`、`App/ProjectStore.swift`、`App/ExportService.swift`、`App/FirebaseIntegration.swift`、`App/SettingsView.swift`、`App/OnboardingView.swift`、`App/AppModel.swift`、`App/AdvancedViews.swift`（`CameraPicker`）。
 2. 同时修改 `PrintStudio/Privacy.html` 和 `PrintStudio/Privacy-zh.html`，更新两页日期。
-3. 保持核心事实与 App 一致：无账号、无广告、无跨 App/网站追踪；使用 Google Firebase Analytics 与 Firebase Crashlytics，全新安装默认开启，首次引导与 Settings > Privacy 披露，用户可在 Settings > Privacy 关闭；Analytics 仅记录引导完成、照片导入来源与分组数量、内置模板与分组数量、导出/打印的开始/完成/失败及格式/分组页数/DPI/颜色模式/错误类别，Crashlytics 收集崩溃堆栈、App/系统版本、设备型号与 Firebase 安装标识符；不发送照片/缩略图、项目名、文件名、打印机名或 IP、账号/用户 ID、精确位置、通讯录、剪贴板、自由格式错误描述或文件路径；不申请 ATT、不访问 IDFA，关闭广告个性化/存储/用户数据与自动屏幕报告；Analytics/Crashlytics 数据不与身份关联、不用于追踪，按 Google 政策保留，开发者不另存副本；App Store 隐私申报不应再写“Data Not Collected”，需按 `App/PrivacyInfo.xcprivacy` 中的产品交互、设备 ID、崩溃、性能数据如实申报；图片经系统照片选择器或“文件”选择器显式选择，相机仅在用户点击“相机”并授权时使用；导入与相机拍摄图片都重新编码去掉 Exif/XMP/IPTC/注释等元数据，原始文件不改不删，相机照片不写入相册；主屏幕一次最多选 50 张、工作区照片选择器一次最多 10 张；页面背景图最多 3 张；导出支持 PDF/PNG/JPEG/HEIC/TIFF；项目/照片/打印机配置/导出文件只存本机沙盒；Settings 的 Clear Exports / Reset All Data 可删本地数据；分享和 AirPrint 由用户主动发起；联系邮箱 `yizhaorong@163.com`。
+3. 保持核心事实与 App 一致：无账号、无广告、无跨 App/网站追踪；使用 Google Firebase Analytics 与 Firebase Crashlytics，两项均**默认关闭**，仅在首次引导或 Settings > Privacy 中明确选择开启（opt-in）后初始化/采集，用户可随时在 Settings > Privacy 撤回同意并删除未发送崩溃报告；Analytics 仅记录引导完成、照片导入来源与分组数量、内置模板与分组数量、导出/打印的开始/完成/失败及格式/分组页数/DPI/颜色模式/错误类别，Crashlytics 收集崩溃堆栈、App/系统版本、设备型号与 Firebase 安装标识符；不发送照片/缩略图、项目名、文件名、打印机名或 IP、账号/用户 ID、精确位置、通讯录、剪贴板、自由格式错误描述或文件路径；不申请 ATT、不访问 IDFA，关闭广告个性化/存储/用户数据与自动屏幕报告；Analytics/Crashlytics 数据不与身份关联、不用于追踪，按 Google 政策保留，开发者不另存副本；App Store 隐私申报不应再写“Data Not Collected”，需按 `App/PrivacyInfo.xcprivacy` 中的产品交互、设备 ID、崩溃、性能数据如实申报；图片经系统照片选择器或“文件”选择器显式选择，相机仅在用户点击“相机”并授权时使用；导入与相机拍摄图片都重新编码去掉 Exif/XMP/IPTC/注释等元数据，原始文件不改不删，相机照片不写入相册；主屏幕一次最多选 50 张、工作区照片选择器一次最多 10 张；页面背景图最多 3 张；导出支持 PDF/PNG/JPEG/HEIC/TIFF；项目/照片/打印机配置/导出文件只存本机沙盒；Settings 的 Clear Exports / Reset All Data 可删本地数据；分享和 AirPrint 由用户主动发起；联系邮箱 `yizhaorong@163.com`。
 4. 若 App 新增或调整了网络、云同步、第三方 SDK、追踪或权限，必须同步改写两页政策及 App Store 隐私申报；修改后核对中英文正文、TOC 章节数与 id 镜像（当前 13 个 h2），不要继续沿用旧表述。
 5. 不要改文件名；运行 `python3 scripts/check_site.py` 并 commit + push。
 
@@ -295,12 +302,12 @@
 # 1) 一键静态校验（优先，提交前必跑）
 python3 scripts/check_site.py
 # 当前通过输出示例：
-# 通过：检查 20 个 HTML 页面、820 个本地引用、18 张图片，sitemap 共 19 个 URL，7 个冻结政策页、2 个冻结支持页。
+# 通过：检查 20 个 HTML 页面、684 个本地引用、18 张图片，sitemap 共 19 个 URL，6 个 PrintStudio 独立页，7 个冻结政策页、2 个冻结支持页。
 
 # 1b) 线上检查冻结政策页与根目录运营文件（需要网络）
 python3 scripts/check_site.py --live
 # 当前通过输出示例：
-# 通过：检查 20 个 HTML 页面、820 个本地引用、18 张图片，sitemap 共 19 个 URL，7 个冻结政策页、2 个冻结支持页，线上 12 个核心 URL 可访问。
+# 通过：检查 20 个 HTML 页面、684 个本地引用、18 张图片，sitemap 共 19 个 URL，6 个 PrintStudio 独立页，7 个冻结政策页、2 个冻结支持页，线上 12 个核心 URL 可访问。
 
 # 2) 可选本地预览
 python3 -m http.server 8000
@@ -316,6 +323,7 @@ curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8000/PrintStudio/Priva
 - 页面引用的 `/css/main.css`、图标、7 个主题脚本返回 200；图片有 `alt`、合法 `width`/`height`；
 - `app-ads.txt` 精确内容与末尾换行、`robots.txt` 的 `Google-adstxt` 规则、Google 验证文件存在；
 - 7 个冻结政策页与 2 个冻结支持页均存在且 canonical 与冻结清单一致；`--live` 检查的 12 个核心 URL 全部 200；
+- PrintStudio 6 个独立页无 Hexo 壳/博客导航痕迹、单一 H1、联系邮箱与中英文互链完整；
 - GitHub Actions 的 `Site checks` 工作流为绿色（https://github.com/yizhaorong/yizhaorong.github.io/actions）；
 - 线上最终 200，线上正文与本地一致；不存在的路径返回 404 且为自定义 `404.html`。
 

@@ -49,6 +49,26 @@ FROZEN_SUPPORT_PAGES: dict[str, str] = {
     "PrintStudio/Support-zh.html": BASE_URL + "PrintStudio/Support-zh.html",
 }
 
+# PrintStudio 面向 App Store 审核/用户的 6 个页面必须保持独立静态模板：
+# 内联 CSS、无 Hexo 脚本/侧栏/博客导航、单一 H1、保留联系邮箱与中英文镜像互链。
+PRINTSTUDIO_STANDALONE_PAGES = [
+    "PrintStudio/index.html",
+    "PrintStudio/index-zh.html",
+    "PrintStudio/Privacy.html",
+    "PrintStudio/Privacy-zh.html",
+    "PrintStudio/Support.html",
+    "PrintStudio/Support-zh.html",
+]
+HEXO_SHELL_MARKERS = (
+    "hexo-configurations",
+    "/archives/",
+    "Powered by",
+    "/css/main.css",
+    "/lib/font-awesome/",
+    "js/next-boot.js",
+    "post-toc-wrap",
+)
+
 LIVE_ROOT_URLS = [
     BASE_URL + "app-ads.txt",
     BASE_URL + "robots.txt",
@@ -74,6 +94,7 @@ class PageParser(HTMLParser):
         self.assets: list[tuple[str, str, str, int]] = []
         self.images: list[tuple[dict[str, str], int]] = []
         self.ids: set[str] = set()
+        self.h1_count = 0
 
     def _collect(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         line = self.getpos()[0]
@@ -103,6 +124,8 @@ class PageParser(HTMLParser):
         self._collect(tag, attrs)
         if tag == "title":
             self._in_title = True
+        elif tag == "h1":
+            self.h1_count += 1
 
     def handle_endtag(self, tag: str) -> None:
         if tag == "title":
@@ -180,6 +203,11 @@ def check_page(page: Path, errors: list[str], stats: dict[str, int]) -> str | No
     text = page.read_text(encoding="utf-8")
     parser = PageParser()
     parser.feed(text)
+
+    if rel_path in PRINTSTUDIO_STANDALONE_PAGES and parser.h1_count != 1:
+        errors.append(
+            f"{rel_path}: PrintStudio 独立页应有且只有一个 <h1>，实际 {parser.h1_count} 个"
+        )
 
     # Placeholders that should never come back.
     if "example.com" in text:
@@ -398,6 +426,30 @@ def check_frozen_app_pages(
                 )
 
 
+def check_printstudio_app_pages(errors: list[str]) -> None:
+    """Guard PrintStudio App Store pages against regressing to the old Hexo shell."""
+    for rel_path in PRINTSTUDIO_STANDALONE_PAGES:
+        page = ROOT / rel_path
+        if not page.is_file():
+            errors.append(f"PrintStudio 独立页缺失：{rel_path}")
+            continue
+        text = page.read_text(encoding="utf-8")
+        for marker in HEXO_SHELL_MARKERS:
+            if marker in text:
+                errors.append(
+                    f"{rel_path}: PrintStudio 独立页仍含旧 Hexo 壳/博客痕迹 {marker!r}"
+                )
+        if "mailto:yizhaorong@163.com" not in text:
+            errors.append(f"{rel_path}: 缺少联系邮箱 mailto:yizhaorong@163.com")
+        if rel_path.endswith("-zh.html"):
+            expected_links = ("./Privacy-zh.html", "./Support-zh.html")
+        else:
+            expected_links = ("./Privacy.html", "./Support.html")
+        for link in expected_links:
+            if link not in text:
+                errors.append(f"{rel_path}: 缺少站内互链 {link}")
+
+
 def check_live(errors: list[str]) -> int:
     """Check the live GitHub Pages endpoints (retries transient failures)."""
     frozen_urls = all_frozen_app_urls()
@@ -496,6 +548,7 @@ def main() -> int:
     check_root_files(errors, warnings)
     sitemap_count = check_sitemap(canonical_urls, errors)
     check_frozen_app_pages(page_canonicals, errors)
+    check_printstudio_app_pages(errors)
     live_checked = check_live(errors) if run_live else 0
 
     if errors:
@@ -508,6 +561,7 @@ def main() -> int:
     summary = (
         f"通过：检查 {stats['pages']} 个 HTML 页面、{stats['refs']} 个本地引用、"
         f"{stats['images']} 张图片，sitemap 共 {sitemap_count} 个 URL，"
+        f"{len(PRINTSTUDIO_STANDALONE_PAGES)} 个 PrintStudio 独立页，"
         f"{len(FROZEN_POLICY_PAGES)} 个冻结政策页、{len(FROZEN_SUPPORT_PAGES)} 个冻结支持页"
     )
     if run_live:
