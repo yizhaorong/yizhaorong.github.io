@@ -7,14 +7,14 @@
 - **已对外发布的 URL 一经发出即永久固定，不得更换、重命名、移动或删除。** 包括但不限于 App Store Connect / Google Play / 各渠道提交过的隐私政策、使用条款、支持页 URL，以及已公开的博客文章永久链接、产品页、根目录运营文件（`app-ads.txt`、`robots.txt` 等）和已收录的站点链接。
 - **更新内容只能原地修改，保持文件路径、URL 与 canonical 不变。** URL 路径大小写敏感；历史目录名/文件名即使与当前 App 品牌不一致也不得更改（例如 App 已改名 Sultan's Match，独立页仍固定为 `/CandyMatch/Privacy.html`）。
 - **确需迁移时，必须先保留旧 URL 可访问**（旧地址继续可用或跳转到新地址），并先在 App Store Connect 等所有对外渠道更新，确认后再决定是否下线旧页；迁移前必须获得用户明确确认，不得自行更换链接。
-- 新增页面或改动前先检查该链接是否已对外公开；不确定时按“已发布、不可更换”处理。`scripts/check_site.py` 中的 `FROZEN_POLICY_PAGES` 与 `FROZEN_SUPPORT_PAGES` 是这一原则的自动守护，清单只增不减。
+- 新增页面或改动前先检查该链接是否已对外公开；不确定时按“已发布、不可更换”处理。`scripts/check_site.py` 中的 `FROZEN_POLICY_PAGES` 与 `FROZEN_SUPPORT_PAGES` 是这一原则的自动守护；对已发布链接，清单只增不减。**仅当用户明确确认某 App 从未上线、页面从未对外发布时，才可按用户指示移除对应页面与冻结条目**（2026-12-31 已按用户确认移除 DSOne、gaomercam、template 四个未上线页面）。
 
 ## 1. 项目定位与部署
 
 - **用途**：GitHub Pages 静态站点，托管个人博客，以及各 App 的隐私政策、使用条款、支持页与产品介绍页（主要给 App Store Connect / 各渠道填 URL）。
 - **线上地址**：`https://yizhaorong.github.io/`
 - **远程仓库**：`git@github.com:yizhaorong/yizhaorong.github.io.git`，默认分支 `master`。
-- **技术形态**：Hexo 7.3.0 + NexT 7.8.0（Muse 方案）的**构建产物**。仓库当前共 **75 个文件**（含本文件、`README.md`、`.gitignore`、`scripts/check_site.py`、`.github/workflows/site-checks.yml`；其中站点文件 70 个：19 个内容 HTML 页 + `404.html` + Google 验证页 + 44 个静态资源 + 5 个根目录配置/运营文件）。
+- **技术形态**：Hexo 7.3.0 + NexT 7.8.0（Muse 方案）的**构建产物**。仓库当前共 **71 个文件**（含本文件、`README.md`、`.gitignore`、`scripts/check_site.py`、`.github/workflows/site-checks.yml`；其中站点文件 66 个：15 个内容 HTML 页 + `404.html` + Google 验证页 + 44 个静态资源 + 5 个根目录配置/运营文件）。
 - **没有源工程**：仓库中没有 `_config.yml`、`package.json`、`source/`、`themes/`，本机也没有对应 Hexo 源工程。**不要运行 `hexo g` / `hexo clean` / `npm install`**，也不要期待配置能重新生成页面；维护方式是直接编辑本仓库的静态 HTML，并手工保持首页/归档/侧栏/清单同步。
 - **纯静态发布**：根目录有 `.nojekyll`，GitHub Pages 不会再用 Jekyll 处理仓库（`AGENTS.md` 等原样托管，不再生成 `AGENTS.html`）。另有自定义 `404.html` 和手工维护的 `sitemap.xml`。
 - **注意**：这些 HTML 是生成产物，若以后找回 Hexo 源工程并重新构建，手工修改可能被覆盖；届时优先在源工程中改。
@@ -23,7 +23,7 @@
 
 - GitHub Pages 支持省略 `.html`：`/PrintStudio/Privacy.html` 与 `/PrintStudio/Privacy` 均可访问（实测均 200）。
 - App Store Connect 建议填带 `.html` 的完整 URL。
-- **不要重命名既有目录、文件名或永久链接**；App Store 页面 URL 可能已提交，路径大小写敏感（如 `CandyMatch`、`DSOne`、`TermOfUse.html`）。7 个 App 政策/条款页已固定写入 `scripts/check_site.py` 的 `FROZEN_POLICY_PAGES` 清单，2 个 App 支持页（PrintStudio 中英文）写入 `FROZEN_SUPPORT_PAGES`，禁止删除/改名/改 canonical；新增 App 政策页或支持页必须追加到对应清单。
+- **不要重命名既有目录、文件名或永久链接**；App Store 页面 URL 可能已提交，路径大小写敏感（如 `CandyMatch`、`PrintStudio`、`Privacy-zh.html`）。3 个 App 政策页已固定写入 `scripts/check_site.py` 的 `FROZEN_POLICY_PAGES` 清单，2 个 App 支持页（PrintStudio 中英文）写入 `FROZEN_SUPPORT_PAGES`，禁止删除/改名/改 canonical；新增且会对外发布的 App 政策页或支持页必须追加到对应清单。仅经用户确认从未上线的 App 页面不属于冻结范围。
 - 新增页面/改动推送后，GitHub Pages 需要几十秒重新部署（实测约 40–70 秒）；用 `curl` 确认返回 200/404 后再告知用户已生效。
 
 ## 2. 关键维护规则
@@ -42,7 +42,7 @@
    - `404.html` 额外带 `<meta name="robots" content="noindex">`，canonical 为 `https://yizhaorong.github.io/404.html`，不加入 `sitemap.xml`。
 3. **品牌与路由规范**：
    - 博客页面（首页、文章、归档、Vision 两页）品牌为 `Yizhaorong`；
-   - 独立 App 政策页使用各自 App 品牌：CandyMatch 独立页使用当前实际 App 名称 `Sultan's Match`（阿语 `تحدّي السلطان`，URL 目录仍为 `CandyMatch`）、`DSInOne`（DSOne 两页）、`gaomercam`、`PrintStudio`；`template/TermofUse.html` 保持 `ZAN GAMES`；博客文章页品牌仍为 `Yizhaorong`；
+   - 独立 App 政策页使用各自 App 品牌：CandyMatch 独立页使用当前实际 App 名称 `Sultan's Match`（阿语 `تحدّي السلطان`，URL 目录仍为 `CandyMatch`）、`PrintStudio`；博客文章页品牌仍为 `Yizhaorong`；
    - 标题一般为“页面名 | 品牌”；不要出现默认 `| Hexo` / `site-title` 为 `Hexo`；
    - Hexo 生成的路由（首页 `/`、文章 `/2024/.../`、归档 `/archives/.../`）以及独立 App 目录首页（如 `/PrintStudio/`）canonical 以 `/` 结尾；独立静态页面统一用带 `.html` 的路径；中文目录路径在 URL/canonical/sitemap 中使用 percent-encoding（如 `/vision%E6%96%B9%E6%A1%88%E8%B0%83%E7%A0%94/`）。
 4. **页面壳结构**：博客文章页与旧 Hexo 生成页保留其完整结构——`<head>` 中的 `/css/main.css`、`/lib/font-awesome/css/all.min.css`、`hexo-configurations` 脚本、noscript 样式；页头（Home / Archives）；侧栏 TOC；页脚；7 个主题脚本（`anime.min.js`、`velocity*.js`、`utils.js`、`motion.js`、`schemes/muse.js`、`next-boot.js`）。**例外**：`PrintStudio/` 下的 6 个页面（`Privacy.html`、`Privacy-zh.html`、`Support.html`、`Support-zh.html`、`index.html`、`index-zh.html`）与 `CandyMatch/Privacy.html` 已改为独立静态模板（内联 CSS、无 Hexo 脚本/侧栏/博客页头页脚、单一 H1；PrintStudio 支持页保留 10 个章节锚点、产品页保留原有锚点并新增 `Screenshots` 真实截图区；CandyMatch 独立页含 15 个章节锚点与 `WebPage` JSON-LD），后续修改保持独立模板，不再套回 Hexo 壳。不要再引入 jQuery/Fancybox/旧 `css/style.css`。
@@ -52,7 +52,7 @@
    - **CandyMatch / Sultan's Match**：修改前核对只读 App 仓库（`/Volumes/SSD/workspace/candymatch`）的 `native/engine/android/app/build.gradle`、`AndroidManifest.xml`、`MainActivity.kt`、`GoogleMobileAdsConsentManager`、`assets/script/utils/analytics.ts` 与 Remote Config 默认配置。实际行为：App 名称 `Sultan's Match` / `تحدّي السلطان`；无账号、无注册、无云同步、无服务器，进度/金币/爱心/设置存本机（Android `allowBackup=true` 可能进入设备云备份）；Android 权限只有 `INTERNET`、`ACCESS_NETWORK_STATE`、`ACCESS_WIFI_STATE`、`VIBRATE`，无内购、相机、麦克风、联系人、精确位置、照片/文件权限；Google AdMob 展示 Banner/插屏/激励视频/开屏广告，启动时调用 UMP 请求同意，`canRequestAds()` 为 false 时不初始化 AdMob SDK（核心游戏可玩，部分依赖广告的可选奖励不可用），App 内**没有**已接入 UI 的隐私选项/关闭广告个性化设置入口；Firebase Analytics、Crashlytics、Remote Config 默认启用且 App 内无关闭开关，事件只含等级/步数/分数/金币/爱心/广告展示等技术游戏事件，不含姓名/邮箱/联系方式/照片/精确位置；政策版本 v2.0、日期 `December 31, 2026`、联系邮箱 `yizhaorong@gmail.com`。不得恢复旧模板的 `مسح الحلوى` 品牌、Facebook/Google Plus/LinkedIn 登录、邮箱/电话收集、营销邮件、通用 Cookie 等错误表述；不得声称 App 内有隐私选项表单或 iOS/ATT 条款。
 8. **法律文本不要擅自合并/修改**：CandyMatch 的博客文章版（`2024/11/14/candymatch/index.html`）、首页全文与独立页版（`CandyMatch/Privacy.html`）已于 2026-12-31 按用户确认同步为同一份 Sultan's Match 政策（独立页为独立静态模板，博客/首页保留 Hexo 壳）；后续修改仍须三处同步并先确认用户意图。Vision 有长文版与草稿版，未合并，改之前确认用户要改哪一份、是否需要同步，不要自行合并。其他 App 的既有法律条款也不要顺手改写。
 9. **新隐私页默认不加入首页/导航/归档**：与既有 App 政策页惯例一致，仅作为独立 URL 提供给 App Store；只有用户要求时才加导航或文章入口。
-10. **隐私页联系邮箱**：对外默认用 `yizhaorong@gmail.com`；PrintStudio 页面按用户确认（2026-12-29）统一使用 `yizhaorong@163.com`；`template/TermofUse.html` 例外，属于 ZAN GAMES LLC 模板，邮箱为 `zangames8899@gmail.com`。
+10. **隐私页联系邮箱**：对外默认用 `yizhaorong@gmail.com`；PrintStudio 页面按用户确认（2026-12-29）统一使用 `yizhaorong@163.com`。
 11. **根目录运营文件不可随意动**：
     - `app-ads.txt` 内容必须精确为 `google.com, pub-2979082957116467, DIRECT, f08c47fec0942fa0`（末尾单个换行）；
     - `robots.txt` 保持 `User-agent: Google-adstxt` / `Disallow:`（给 AdMob 用），不要随意加全站拦截；目前故意不写 `Sitemap:` 行；
@@ -61,8 +61,8 @@
 12. **图片规范**：正文图片优先优化为 WebP（社交封面用 JPEG），必须保留动画图语义。所有 `<img>` 都需要非空 `alt`、`width`、`height`、`decoding="async"`；除首图外加 `loading="lazy"`。CSS 中已用 `.post-body img { height: auto; }` 保证等比缩放。`articles/images/objectTrack.webp` 是 55 帧动画（720×421，约 900 KB，`loop=0`，保留原帧时长），不要压成静态图或删帧。PrintStudio 产品页真实截图位于 `PrintStudio/screenshots/`（880×1912 WebP，来自独立 App 仓库 `AppStoreSubmission/screenshots/iphone-6.9/`，仅复制/转码，不改 App 仓库），`alt`/`figcaption` 必须逐张对照截图实际画面与 App 真实 Release 功能，不得写未显示的空间（如 Try demo、份数控件）或错误页数；OG 图为 1200×630 JPEG，中英文各一张，页头声明尺寸必须与实际文件一致。
 13. **新增/修改页面后的同步动作**：
     - 若新增内容 HTML 页，把它加入 `sitemap.xml`（不要加入 404 和 Google 验证页）；
-    - 若新增 App 政策/条款页，同时把 `<AppName>/Privacy.html` 等加入 `scripts/check_site.py` 的 `FROZEN_POLICY_PAGES`（已有条目不得移除）；
-    - 若新增 App Store 对外支持页，同时把 `<AppName>/Support.html` 等加入 `scripts/check_site.py` 的 `FROZEN_SUPPORT_PAGES`（已有条目不得移除）；
+    - 若新增 App 政策/条款页，同时把 `<AppName>/Privacy.html` 等加入 `scripts/check_site.py` 的 `FROZEN_POLICY_PAGES`（已发布条目不得移除；仅用户确认从未上线的页面可按指示移除）；
+    - 若新增 App Store 对外支持页，同时把 `<AppName>/Support.html` 等加入 `scripts/check_site.py` 的 `FROZEN_SUPPORT_PAGES`（同上）；
     - 更新本文件第 3、4 节清单和文件计数；
     - 运行 `python3 scripts/check_site.py`，通过后再提交；需要检查线上运行 `python3 scripts/check_site.py --live`。
 14. **提交与发布**：
@@ -70,15 +70,15 @@
     - 提交到 `master` 并 `git push origin master`；
     - 推送后等待约 40–70 秒，用 curl 校验线上 URL（返回 200；不存在的路径返回 404 且返回自定义 404 页面）。
 15. **App 政策链接冻结与保护（最高优先级）**：
-    - `FROZEN_POLICY_PAGES` 中的 7 个页面是已对外提交的永久 URL：`CandyMatch/Privacy.html`、`DSOne/Privacy.html`、`DSOne/TermOfUse.html`、`gaomercam/Privacy.html`、`template/TermofUse.html`、`PrintStudio/Privacy.html`、`PrintStudio/Privacy-zh.html`；不要改名、移动、删除或修改它们的 canonical；
+    - `FROZEN_POLICY_PAGES` 中的 3 个页面是已对外提交的永久 URL：`CandyMatch/Privacy.html`、`PrintStudio/Privacy.html`、`PrintStudio/Privacy-zh.html`；不要改名、移动、删除或修改它们的 canonical；
     - `FROZEN_SUPPORT_PAGES` 中的 2 个页面是 App Store Connect 支持 URL：`PrintStudio/Support.html`、`PrintStudio/Support-zh.html`；同样禁止改名、移动、删除或修改 canonical；
     - 更新隐私政策只修改正文和日期，不改文件名/URL；如果确实需要迁移 URL，先保留旧页面可访问，并在 App Store Connect 等渠道更新后再决定是否下线旧页；
-    - push 后 GitHub Actions 会自动跑静态校验；`python3 scripts/check_site.py --live` 会检查 7 个冻结政策页 + 2 个冻结支持页 + `app-ads.txt` / `robots.txt` / `sitemap.xml` 线上可达（共 12 个 URL）；
-    - 建议同时在外部 uptime 监控（如 UptimeRobot/Better Stack）添加这 9 个 App URL（7 个政策 + 2 个支持，HTTP 200 + 标题/关键词检查）。GitHub Actions 的定时任务在仓库长期无活动时可能被暂停，外部监控更可靠。
+    - push 后 GitHub Actions 会自动跑静态校验；`python3 scripts/check_site.py --live` 会检查 3 个冻结政策页 + 2 个冻结支持页 + `app-ads.txt` / `robots.txt` / `sitemap.xml` 线上可达（共 8 个 URL）；
+    - 建议同时在外部 uptime 监控（如 UptimeRobot/Better Stack）添加这 5 个 App URL（3 个政策 + 2 个支持，HTTP 200 + 标题/关键词检查）。GitHub Actions 的定时任务在仓库长期无活动时可能被暂停，外部监控更可靠。
 
-## 3. 页面与根目录入口（30 个文件）
+## 3. 页面与根目录入口（26 个文件）
 
-路径相对仓库根目录；URL 均为 `https://yizhaorong.github.io/...`。其中 20 个 HTML 为站点页面（19 个内容页 + 404），另有 1 个 Google 验证 HTML、5 个根目录配置/运营文件（`app-ads.txt`、`robots.txt`、`sitemap.xml`、`.nojekyll`、`favicon.ico`）、`.gitignore`、`AGENTS.md`、`README.md` 与 `scripts/check_site.py`，共 30 个文件。
+路径相对仓库根目录；URL 均为 `https://yizhaorong.github.io/...`。其中 16 个 HTML 为站点页面（15 个内容页 + 404），另有 1 个 Google 验证 HTML、5 个根目录配置/运营文件（`app-ads.txt`、`robots.txt`、`sitemap.xml`、`.nojekyll`、`favicon.ico`）、`.gitignore`、`AGENTS.md`、`README.md` 与 `scripts/check_site.py`，共 26 个文件。
 
 | 文件 | 路由 / URL | 作用与注意 |
 |---|---|---|
@@ -89,10 +89,6 @@
 | `archives/2024/index.html` | `/archives/2024/` | 2024 年归档页（Hexo 生成，仅含上述 2 篇）。 |
 | `archives/2024/11/index.html` | `/archives/2024/11/` | 2024 年 11 月归档页（同上）。 |
 | `CandyMatch/Privacy.html` | `/CandyMatch/Privacy.html` | **冻结的 Sultan's Match（原目录名 CandyMatch）英文隐私政策独立页**。v2.0，最后更新/生效日期 2026-12-31，独立静态模板（内联 CSS、无 Hexo 壳/侧栏/博客导航、单一 H1、15 个章节锚点、`WebPage` JSON-LD、`skip-link`、唯一 `<main id="main">`、`aria-current="page"`、深色模式与黑白打印样式）；如实披露无账号/无服务器/本地存档、Google AdMob + UMP 同意流程、Firebase Analytics/Crashlytics/Remote Config、Android 权限与不收集的数据、联系邮箱 `yizhaorong@gmail.com`；与博客文章版/首页全文同步。canonical 固定 `https://yizhaorong.github.io/CandyMatch/Privacy.html`，不得改动。 |
-| `DSOne/Privacy.html` | `/DSOne/Privacy.html` | DSInOne（NAS All-in-one 应用）中文隐私政策页。涉及 NAS 地址/账号密码仅本地存储等说明；包含 Firebase、AdMob 隐私链接。未挂导航。 |
-| `DSOne/TermOfUse.html` | `/DSOne/TermOfUse.html` | DSInOne 中文使用条款页（免费+广告、服务可用性、云端服务边界等）。未挂导航。 |
-| `gaomercam/Privacy.html` | `/gaomercam/Privacy.html` | gaomercam-قمر 英文隐私政策页。未挂导航；旧失效链接已改为指向本页。 |
-| `template/TermofUse.html` | `/template/TermofUse.html` | 英文通用使用条款模板（主体 ZAN GAMES LLC，地址 BEIJING，联系邮箱 zangames8899@gmail.com，品牌 ZAN GAMES）。未挂导航。 |
 | `PrintStudio/index.html` | `/PrintStudio/` | PrintStudio 英文产品主页（可作为 App Store Connect 的 Marketing URL，可选）。独立静态模板（内联 CSS、无 Hexo 壳/博客导航），单一 H1；含应用图标、真实截图展示区（`Screenshots` 锚点，4 张 `./screenshots/*.webp`）、功能卡片、隐私设计、支持（无需账号/无打印机指引，不宣称 Release 不存在的 Try demo）与上架信息；保留锚点 `What-You-Can-Do`、`Privacy-by-Design`、`Support`、`Availability`；canonical/`og:url` 使用目录尾斜杠 URL；含完整 OG/Twitter（`summary_large_image`）、hreflang 与 `SoftwareApplication` JSON-LD。 |
 | `PrintStudio/index-zh.html` | `/PrintStudio/index-zh.html` | PrintStudio 简体中文产品主页（`lang="zh-CN"`），独立静态模板，与英文版逐节镜像，保留相同锚点与 `Screenshots` 截图区，语言切换互链；中文 UI 名称与 App 本地化一致（如“新建打印项目”“多联排版”“保存 PDF”）；canonical 使用带 `.html` 的 URL；含完整 OG/Twitter、hreflang 与 `SoftwareApplication` JSON-LD。 |
 | `PrintStudio/Privacy.html` | `/PrintStudio/Privacy.html` | **PrintStudio 英文隐私政策（当前正式主 URL，App Store Connect 填这个）**。政策版本 2.0，独立静态法律页模板（内联 CSS、无 Hexo 壳），保留旧章节锚点并新增控制者/本网站/版本历史等锚点；Firebase Analytics 与 Crashlytics 默认关闭、明确 opt-in、去标识化不关联身份、14 个月/90 天保留、删除请求、控制者 Yizhaorong、法律依据、国际传输与 GitHub Pages 日志说明；如实披露无相机回退系统相册选择器及可能请求照片图库/本地网络权限；语言切换互链；最后更新/生效日期 2026-12-31；联系邮箱 `yizhaorong@163.com`；OG/Twitter/hreflang 与 `WebPage` JSON-LD 完整。 |
@@ -105,13 +101,13 @@
 | `googled71e3b9859e99d7a.html` | `/googled71e3b9859e99d7a.html` | Google Search Console 站点验证文件，仅一行 `google-site-verification: googled71e3b9859e99d7a.html`。不是 Hexo 页面，不要改。 |
 | `app-ads.txt` | `/app-ads.txt` | AdMob app-ads.txt，内容 `google.com, pub-2979082957116467, DIRECT, f08c47fec0942fa0`（单个末尾换行）。必须留在域名根目录。 |
 | `robots.txt` | `/robots.txt` | 给 AdMob 爬虫的 robots 规则：`User-agent: Google-adstxt` / `Disallow:`（允许抓取）。不是拦截全站；结尾换行。 |
-| `sitemap.xml` | `/sitemap.xml` | 手工维护的站点地图，当前包含全部 19 个内容页 canonical URL（含 `/PrintStudio/` 目录首页）；PrintStudio 6 个 URL 带 `xhtml:link` hreflang（`en`、`zh-CN`、`x-default`），与页面 head 一致；不含 `404.html`、Google 验证页、AGENTS/脚本等。新增内容页时必须同步。 |
+| `sitemap.xml` | `/sitemap.xml` | 手工维护的站点地图，当前包含全部 15 个内容页 canonical URL（含 `/PrintStudio/` 目录首页）；PrintStudio 6 个 URL 带 `xhtml:link` hreflang（`en`、`zh-CN`、`x-default`），与页面 head 一致；不含 `404.html`、Google 验证页、AGENTS/脚本等。新增内容页时必须同步。 |
 | `favicon.ico` | `/favicon.ico` | 根目录默认站点图标（ICO，16×16 + 32×32 两帧，由 `images/favicon-32x32-next.png` 生成），供浏览器默认请求及非 PrintStudio 页面兜底。 |
 | `.nojekyll` | —（GitHub Pages 内部标记文件，不作为页面） | 空文件，禁用 Jekyll 处理，确保纯静态原样发布。 |
 | `.gitignore` | — | 忽略 `.DS_Store`、`Thumbs.db`，避免 macOS 杂项进入仓库。 |
 | `AGENTS.md` | `/AGENTS.md`（DSH 自动读取） | 本维护指南，不属于站点页面；`.nojekyll` 后不再生成 `AGENTS.html`。 |
 | `README.md` | `/README.md` | 工程信息总览：线上地址、PrintStudio 对外链接、目录概览、本地校验与当前工程状态；不属于站点页面，改动仓库结构时同步更新本文件与 `AGENTS.md` 计数。 |
-| `scripts/check_site.py` | `/scripts/check_site.py`（仅作维护脚本） | 仅用 Python 标准库的站点校验脚本，含 `FROZEN_POLICY_PAGES`（7 个政策页）与 `FROZEN_SUPPORT_PAGES`（2 个支持页）冻结清单、PrintStudio 6 页与 CandyMatch 政策（独立页/博客文章/首页同步与旧错误表述守护）、`sitemap.xml` 全量校验与 `--live` 线上检查；用法与检查项见第 4.7 节、第 7 节。 |
+| `scripts/check_site.py` | `/scripts/check_site.py`（仅作维护脚本） | 仅用 Python 标准库的站点校验脚本，含 `FROZEN_POLICY_PAGES`（3 个政策页）与 `FROZEN_SUPPORT_PAGES`（2 个支持页）冻结清单、PrintStudio 6 页与 CandyMatch 政策（独立页/博客文章/首页同步与旧错误表述守护）、`sitemap.xml` 全量校验与 `--live` 线上检查；用法与检查项见第 4.7 节、第 7 节。 |
 
 ## 4. 静态资源全量清单（44 个站点资源 + 1 个维护脚本 + 1 个 CI 工作流）
 
@@ -193,28 +189,28 @@
 
 | 文件 | 作用 |
 |---|---|
-| `scripts/check_site.py` | 站点校验脚本，仅依赖 Python 标准库。在仓库根目录运行 `python3 scripts/check_site.py`（静态）或 `python3 scripts/check_site.py --live`（再检查线上核心 URL）。静态检查：所有 HTML 页面的本地链接/资源/图片是否存在、页内 `#锚点` 是否有对应 `id`、重复 `id`、HTML 标签/嵌套结构、`<img>` 是否有非空 `alt` 与合法 `width`/`height`/`decoding="async"`/`loading`（含实际图片尺寸与声明一致校验）、`title`/`description`/`og:*`/`twitter:*`/`canonical`/`lang` 是否完整一致、是否残留 `example.com`/`John Doe`/Hexo 占位、根目录运营文件内容与换行（含 `favicon.ico` ICO 头校验）、`sitemap.xml` 是否完整覆盖内容页且 PrintStudio 6 个 URL 的 `xhtml:link` hreflang 精确匹配、7 个冻结政策页与 2 个冻结支持页是否存在且 canonical 正确、PrintStudio 6 个独立页是否仍为独立静态模板（无 `hexo-configurations`/`/archives/`/`Powered by`/`/css/main.css`/`post-toc-wrap` 等旧壳痕迹，且单一 `<h1>`、含 `mailto:yizhaorong@163.com` 与中英文页面互链），并校验 PrintStudio 的 OG/Twitter 元数据、绝对图片 URL 存在与尺寸（OG 1200×630）、图标与 hreflang、每页恰好 1 个 JSON-LD（`SoftwareApplication` / `WebPage` 字段、日期、版本、禁止项）、`skip-link`、唯一 `<main id="main">`、`aria-current="page"`；CandyMatch 守护检查独立页无旧 Hexo 壳/单一 H1/`skip-link`/`main`/`aria-current`/邮箱/博客互链，并要求独立页、博客文章、首页三处均含 `Sultan's Match`、`Version 2.0`、`December 31, 2026`、AdMob/Firebase/UMP 事实、15 个章节 id 与互链，禁止旧 `مسح الحلوى`/`1st November 2024`/Facebook/Google Plus/LinkedIn 等错误表述；以及超大图片提示（>1MB）。`--live` 额外检查 7 个冻结政策页 + 2 个冻结支持页 + `app-ads.txt` / `robots.txt` / `sitemap.xml` 线上返回 200 且内容符合预期（共 12 个 URL，失败重试 3 次；sitemap 响应需包含全部冻结 App URL；CandyMatch 冻结页还需包含 `Sultan's Match` 与 `Version 2.0`）。通过退出码 0；有问题列明位置并退出 1。 |
+| `scripts/check_site.py` | 站点校验脚本，仅依赖 Python 标准库。在仓库根目录运行 `python3 scripts/check_site.py`（静态）或 `python3 scripts/check_site.py --live`（再检查线上核心 URL）。静态检查：所有 HTML 页面的本地链接/资源/图片是否存在、页内 `#锚点` 是否有对应 `id`、重复 `id`、HTML 标签/嵌套结构、`<img>` 是否有非空 `alt` 与合法 `width`/`height`/`decoding="async"`/`loading`（含实际图片尺寸与声明一致校验）、`title`/`description`/`og:*`/`twitter:*`/`canonical`/`lang` 是否完整一致、是否残留 `example.com`/`John Doe`/Hexo 占位、根目录运营文件内容与换行（含 `favicon.ico` ICO 头校验）、`sitemap.xml` 是否完整覆盖内容页且 PrintStudio 6 个 URL 的 `xhtml:link` hreflang 精确匹配、3 个冻结政策页与 2 个冻结支持页是否存在且 canonical 正确、PrintStudio 6 个独立页是否仍为独立静态模板（无 `hexo-configurations`/`/archives/`/`Powered by`/`/css/main.css`/`post-toc-wrap` 等旧壳痕迹，且单一 `<h1>`、含 `mailto:yizhaorong@163.com` 与中英文页面互链），并校验 PrintStudio 的 OG/Twitter 元数据、绝对图片 URL 存在与尺寸（OG 1200×630）、图标与 hreflang、每页恰好 1 个 JSON-LD（`SoftwareApplication` / `WebPage` 字段、日期、版本、禁止项）、`skip-link`、唯一 `<main id="main">`、`aria-current="page"`；CandyMatch 守护检查独立页无旧 Hexo 壳/单一 H1/`skip-link`/`main`/`aria-current`/邮箱/博客互链，并要求独立页、博客文章、首页三处均含 `Sultan's Match`、`Version 2.0`、`December 31, 2026`、AdMob/Firebase/UMP 事实、15 个章节 id 与互链，禁止旧 `مسح الحلوى`/`1st November 2024`/Facebook/Google Plus/LinkedIn 等错误表述；以及超大图片提示（>1MB）。`--live` 额外检查 3 个冻结政策页 + 2 个冻结支持页 + `app-ads.txt` / `robots.txt` / `sitemap.xml` 线上返回 200 且内容符合预期（共 8 个 URL，失败重试 3 次；sitemap 响应需包含全部冻结 App URL；CandyMatch 冻结页还需包含 `Sultan's Match` 与 `Version 2.0`）。通过退出码 0；有问题列明位置并退出 1。 |
 
 ### 4.8 `.github/` — CI 工作流（1 个）
 
 | 文件 | 作用 |
 |---|---|
-| `.github/workflows/site-checks.yml` | GitHub Actions 自动守护：每次 `push` / `pull_request` 运行 `python3 scripts/check_site.py`；每日 `00:17 UTC`（北京时间 08:17）及手动 `workflow_dispatch` 额外运行 `python3 scripts/check_site.py --live`，检查 7 个冻结政策页 + 2 个冻结支持页和根目录运营 URL（共 12 个 URL）。失败会在 GitHub Actions 标记，并按仓库所有者的 GitHub 通知设置提醒。**注意**：公开仓库若连续 60 天无活动，GitHub 可能自动暂停定时工作流；关键链接仍建议配置外部 uptime 监控。 |
+| `.github/workflows/site-checks.yml` | GitHub Actions 自动守护：每次 `push` / `pull_request` 运行 `python3 scripts/check_site.py`；每日 `00:17 UTC`（北京时间 08:17）及手动 `workflow_dispatch` 额外运行 `python3 scripts/check_site.py --live`，检查 3 个冻结政策页 + 2 个冻结支持页和根目录运营 URL（共 8 个 URL）。失败会在 GitHub Actions 标记，并按仓库所有者的 GitHub 通知设置提醒。**注意**：公开仓库若连续 60 天无活动，GitHub 可能自动暂停定时工作流；关键链接仍建议配置外部 uptime 监控。 |
 
 ## 5. 已知遗留事项与本次已完成优化（截至 2026-12-31）
 
 ### 本次已完成的优化
 
-1. **旧页面元信息统一（13 个页面）**：首页、3 个归档页、2 篇博客文章、CandyMatch / DSOne（2 页）/ gaomercam / template 政策页、`articles/vision.html`、`vision方案调研/index.html`：
+1. **旧页面元信息统一（13 个页面）**：首页、3 个归档页、2 篇博客文章、CandyMatch / DSOne（2 页）/ gaomercam / template 政策页（其中 DSOne 两页、gaomercam、template 后于 2026-12-31 按用户确认移除，见第 13 条）、`articles/vision.html`、`vision方案调研/index.html`：
    - `http://example.com` → `https://yizhaorong.github.io`；`CONFIG.hostname` → `yizhaorong.github.io`；
    - 品牌替换掉 `John Doe` / `Hexo` 占位（博客页 `Yizhaorong`，独立页按 App 品牌）；
    - 修正 `lang` / `CONFIG.page.lang` / `og:locale`（英文 `en`/`en_US`，中文 `zh-CN`/`zh_CN`）；
    - 填写真实 canonical / `og:url`（独立页带 `.html`，文章/归档带尾斜杠）；补充 `meta description` / `og:description`；版权年份更新为 2026。
 2. **链接与文案修复**：
    - 首页与 CandyMatch 博客文章里的失效链接 `/2024/10/29/candymatch/` → `/2024/11/14/candymatch/`；
-   - `gaomercam/Privacy.html` 旧失效链接 `/2024/10/29/cgaomercam/` → `/gaomercam/Privacy.html`；
+   - `gaomercam/Privacy.html` 旧失效链接 `/2024/10/29/cgaomercam/` → `/gaomercam/Privacy.html`（该页已移除）；
    - `CandyMatch/Privacy.html`：AdMob 隐私链接改为 Google 官方说明；自链接补 `.html`；第 3/5 节正文编号与标题同步；
-   - 3 个 CandyMatch 页面与 gaomercam 页的 `1th` 改为 `1st`；`app-ads.txt`、`robots.txt` 保证末尾换行。
+   - 3 个 CandyMatch 页面（以及当时仍存在的 gaomercam 页）的 `1th` 改为 `1st`；`app-ads.txt`、`robots.txt` 保证末尾换行。
 3. **Vision 图片性能优化**：
    - `articles/vision.html` 的 15 张正文 PNG 全部转为 WebP，大图缩到最大宽 1600px（动画图 720×421）；正文图从约 19.3 MB 降至约 1.72 MB；
    - `objectTrack` 实际为 GIF 动画，已转为动画 WebP（55 帧、loop=0、保留帧时长）；
@@ -224,18 +220,18 @@
 4. **资源清理**：删除 35 个不再引用的旧资源/重复图片/未引用图片（详见 4.6），不影响现有页面功能。
 5. **站点维护增强**：
    - 新增 `404.html`（主题一致、双语提示、noindex、返回首页/归档）；
-   - 新增 `sitemap.xml`（当前 19 个内容页 URL）；
+   - 新增 `sitemap.xml`（当时 19 个内容页 URL；移除未上线页面后当前为 15 个）；
    - 新增 `.nojekyll`、`.gitignore`；
    - 新增 `scripts/check_site.py`，提交前一键校验；本文件同步更新清单/规则/验证流程。
 6. **App 政策链接冻结与自动守护（2026-12-27）**：
-   - `scripts/check_site.py` 新增 7 个 `FROZEN_POLICY_PAGES` 固定白名单：缺页、改名或 canonical 被改会直接失败；
-   - 新增 `--live` 模式：检查 7 个冻结政策页 + 2 个冻结支持页 + `app-ads.txt` / `robots.txt` / `sitemap.xml` 线上可达（共 12 个 URL，失败重试 3 次）；
+   - `scripts/check_site.py` 新增 `FROZEN_POLICY_PAGES` 固定白名单（当时 7 页；移除未上线页面后当前 3 页）：缺页、改名或 canonical 被改会直接失败；
+   - 新增 `--live` 模式：检查冻结政策页 + 2 个冻结支持页 + `app-ads.txt` / `robots.txt` / `sitemap.xml` 线上可达（当时共 12 个 URL，当前 8 个，失败重试 3 次）；
    - 新增 `.github/workflows/site-checks.yml`：push/PR 自动静态校验，每日定时 + 手动触发线上检查。
 7. **PrintStudio 上架前页面与隐私政策更新（2026-12-27）**：
    - 更新 `PrintStudio/Privacy.html` 与 `PrintStudio/Privacy-zh.html`：修正与项目实际行为不符的“不访问相机”和“单次导入最多 10 张”表述；补充仅在用户主动选择“相机”时请求相机权限、相机拍摄照片仅本地重新编码存储且不写入相册、页面背景图/多页/页面装饰/输出设置等本地数据、HEIC/TIFF 导出格式；中文页同步界面按钮中文名；两页日期与 `article:modified_time` 更新为 2026-12-27；
    - 新增 `PrintStudio/Support.html`、`PrintStudio/Support-zh.html`：App Store Connect 可填的支持 URL，含联系支持、快速开始、精确尺寸打印与校准、导入/相机权限、导出分享打印、本地数据管理、隐私、故障排查、应用信息；
    - 新增 `PrintStudio/index.html`、`PrintStudio/index-zh.html` 与 `PrintStudio/printstudio-icon.png`：中英文产品主页（Marketing URL 可选）；
-   - `sitemap.xml` 更新为 19 个内容页；`scripts/check_site.py` 新增 `FROZEN_SUPPORT_PAGES`（PrintStudio 中英文支持页），`--live` 扩为 12 个 URL；CI 步骤改名以覆盖支持页检查；本文件清单/计数/规则同步更新。
+   - `sitemap.xml` 更新为当时 19 个内容页；`scripts/check_site.py` 新增 `FROZEN_SUPPORT_PAGES`（PrintStudio 中英文支持页），`--live` 当时扩为 12 个 URL（当前 8 个）；CI 步骤改名以覆盖支持页检查；本文件清单/计数/规则同步更新。
 8. **PrintStudio 接入 Firebase 后的站点隐私文案同步（2026-12-29）**：
    - 更新 `PrintStudio/Privacy.html` 与 `PrintStudio/Privacy-zh.html`：新增“Analytics and Crash Reports / 分析与崩溃报告”章节，说明 Firebase Analytics 匿名事件、Crashlytics 崩溃数据（后于 2026-12-31 政策 v2.0 改为默认关闭、需明确 opt-in）、Settings > Privacy 关闭、不发送照片/项目名/文件名/打印机名或 IP/精确位置/账号等、Google 政策与保留期限、无 IDFA/广告追踪；修正“不收集使用/诊断数据”“隐私清单不收集任何数据类型/可申报 Data Not Collected”“无第三方 SDK/无网络上传”等旧表述；TOC 同步为 13 个章节，日期保持 2026-12-29；
    - 同步更新 `PrintStudio/Support.html`、`PrintStudio/Support-zh.html`、`PrintStudio/index.html`、`PrintStudio/index-zh.html` 中与 Firebase 冲突的隐私表述及页面 meta description；
@@ -251,7 +247,7 @@
     - 6 个 PrintStudio 页面 `<head>` 统一补齐：`og:locale:alternate`、OG/Twitter 完整字段与 `summary_large_image`、绝对 URL 的 1200×630 中英文 OG 封面（`og-image.jpg` / `og-image-zh.jpg`）、相对图标（`favicon-16x16.png` / `favicon-32x32.png` / `apple-touch-icon.png`）、3 条 hreflang（与 `sitemap.xml` 的 `xhtml:link` 精确对应）、每页 1 个 JSON-LD（产品页 `SoftwareApplication`，支持/隐私页 `WebPage`，不写未证实的 offers/评分/downloadUrl）；根目录新增 `favicon.ico`；
     - 中英文产品主页新增 `Screenshots` 真实截图区（4 张 880×1912 WebP：home/workspace/templates/export，取自只读 App 仓库 `AppStoreSubmission/screenshots/iphone-6.9/`，仅复制/转码），逐张核对并修正 `alt`/`figcaption`（删除不存在的 Try demo、份数控件与错误页数等）；
     - 6 页补齐 `skip-link`、唯一 `<main id="main">`、`aria-current="page"`；`scripts/check_site.py` 扩展嵌套标签/重复 id/图片声明与真实尺寸/OG/图标/hreflang/JSON-LD/favicon ICO/sitemap hreflang/结构校验；`sitemap.xml` 6 个 PrintStudio URL 的 `<lastmod>` 更新为 `2026-12-31` 并加入 hreflang alternates；全站静态校验与 Playwright + axe-core WCAG 2.2 AA（6 页 × 桌面/移动 × 明/暗）通过；
-    - 本轮新增 10 个文件（`favicon.ico` + PrintStudio 9 个资源）；随后新增工程信息文件 `README.md`，仓库当前共 75 个文件；未修改独立 PrintStudio App 仓库。
+    - 本轮新增 10 个文件（`favicon.ico` + PrintStudio 9 个资源）；随后新增工程信息文件 `README.md`，当时仓库共 75 个文件（移除未上线页面后当前 71 个）；未修改独立 PrintStudio App 仓库。
 11. **PrintStudio 6 页内容、可访问性与打印样式审计修复（2026-12-31）**：
     - 内容与 App 事实对齐：隐私政策把本地数据删除路径改为完整 UI 层级（英文 `Settings > Storage > Reset All Data` / `Settings > Storage > Clear Exports`，中文“设置 > 存储 > 重置所有数据 / 清除导出文件”，正文按钮名用“清除导出文件”）；本地处理数据项补充无相机时使用的系统照片图库选择器；英文“available worldwide”改为“intended to be available worldwide”、中文“计划面向全球用户提供”；支持页权限段与故障排查补充本地网络被拒后的 `Settings > Privacy & Security > Local Network > PrintStudio` 恢复路径及“No AirPrint printer appears”排查条目，相机回退条目补充 iOS 可能请求照片图库权限；
     - 可访问性：6 页 `html` 使用 `scroll-padding-top: 84px`（`<=560px` 为 `104px`）并移除 `h1`/`.policy h2` 的固定 `scroll-margin-top: 84px`，移动端页头改为品牌+导航纵向堆叠，`<=360px` 缩小导航字号与间距，确保 320/375/390/414/1280 宽度下 sticky header 均不遮挡锚点与 `#main`；`<main id="main">` 加 `tabindex="-1"` 且 `main:focus { outline: none; }`，skip-link 激活后焦点落在 `MAIN`；隐私政策中英文页唯一 `<table>` 加 `aria-labelledby="Policy-History"`；隐私政策中英文页补深色模式 `.brand-mark { color: #0e1116; }`；
@@ -260,7 +256,11 @@
 12. **CandyMatch / Sultan's Match 隐私政策重写与三处同步（2026-12-31）**：
     - 按只读 App 仓库实际行为重写 `CandyMatch/Privacy.html` 为独立静态模板（内联 CSS、无 Hexo 壳、单一 H1、15 个章节锚点、`WebPage` JSON-LD、`skip-link`、唯一 `<main id="main">`、`aria-current="page"`、深色模式与打印样式），对外品牌改为实际 App 名称 `Sultan's Match` / `تحدّي السلطان`，政策版本 2.0、日期 2026-12-31、邮箱 `yizhaorong@gmail.com`，canonical 与 URL 保持 `/CandyMatch/Privacy.html` 不变；删除旧模板的错误内容（`مسح الحلوى` 旧误名、Facebook/Google Plus/LinkedIn 登录、邮箱/电话收集、营销邮件、通用 Cookie、“注册个人资料”等），如实披露无账号/本地存档、AdMob + UMP 启动同意流程、Firebase Analytics/Crashlytics/Remote Config 默认启用与无 App 内关闭开关、Android 权限与不收集的数据、GitHub Pages 日志；
     - 同步重写博客文章 `2024/11/14/candymatch/index.html` 与首页 `index.html` 中该文章全文为同一份政策（保留 Hexo 壳与博客品牌 `Yizhaorong`），更新文章的 meta/og description（≤160 字符）与 modified 时间，重建文章侧栏 15 项 TOC；
-    - `sitemap.xml` 更新首页、博客文章、独立页的 `<lastmod>` 为 `2026-12-31`；`scripts/check_site.py` 新增 CandyMatch 守护（独立页模板/可访问性/邮箱/互链、三处同步的事实与 15 个章节 id、禁止旧错误表述，`--live` 校验线上新品牌/版本）；`AGENTS.md` 规则与清单同步更新；文件总数仍为 75。
+    - `sitemap.xml` 更新首页、博客文章、独立页的 `<lastmod>` 为 `2026-12-31`；`scripts/check_site.py` 新增 CandyMatch 守护（独立页模板/可访问性/邮箱/互链、三处同步的事实与 15 个章节 id、禁止旧错误表述，`--live` 校验线上新品牌/版本）；`AGENTS.md` 规则与清单同步更新；当时文件总数为 75（移除未上线页面后当前 71）。
+13. **移除未上线 App 页面（2026-12-31）**：
+    - 按用户确认“这几个 App 都没有上线，可以直接下掉了”，删除 `DSOne/Privacy.html`、`DSOne/TermOfUse.html`、`gaomercam/Privacy.html`、`template/TermofUse.html` 及空目录 `DSOne/`、`gaomercam/`、`template/`；
+    - 从 `scripts/check_site.py` 的 `FROZEN_POLICY_PAGES` 移除上述 4 条（剩 3 个冻结政策页：`CandyMatch/Privacy.html`、`PrintStudio/Privacy.html`、`PrintStudio/Privacy-zh.html`），从 `sitemap.xml` 移除对应 4 个 URL（剩 15 个 URL）；`--live` 当前为 3 政策 + 2 支持 + 3 根目录运营文件共 8 个 URL；
+    - 因这些 App 从未上线、链接从未对外发布，不违反核心原则“已经发出去的链接不能换”；同步更新 `AGENTS.md`、`README.md` 计数与清单：文件 75→71，内容 HTML 19→15，站点 HTML 20→16，本地引用 707→549，sitemap 19→15。
 
 ### 仍存在的遗留事项 / 边界
 
@@ -271,7 +271,7 @@
 4. **联网校验范围有限**：默认静态校验不联网；`--live` 只检查本站冻结政策页、冻结支持页与根目录运营 URL，第三方 URL 是否有效仍需人工/curl 验证。
 5. **`robots.txt` 刻意极简**：当前只有 `User-agent: Google-adstxt` / `Disallow:`，未添加通用 `User-agent: *` 或 `Sitemap:` 行，避免影响 AdMob 抓取；如要改需谨慎并确认不破坏 app-ads.txt 验证。
 6. 旧可选功能（搜索 Algolia/local-search、Fancybox、Pisces、jQuery、阅读进度等）资源已删除且页面本来也未启用；未来如需启用需重新引入资源并更新 HTML。
-7. **外部监控未自动配置**：GitHub Actions 定时任务可能因仓库长期无活动而被暂停；如需持续 5 分钟级告警，请在 UptimeRobot/Better Stack 等外部服务中添加 9 个冻结 App URL（7 个政策页 + 2 个支持页）的监控。
+7. **外部监控未自动配置**：GitHub Actions 定时任务可能因仓库长期无活动而被暂停；如需持续 5 分钟级告警，请在 UptimeRobot/Better Stack 等外部服务中添加 5 个冻结 App URL（3 个政策页 + 2 个支持页）的监控。
 8. **PrintStudio App 侧上架前提示（不在本仓库）**：`App/AdvancedViews.swift` 中的 `CameraPicker` 在设备无可用相机时回退到系统相册选择器（`.photoLibrary`）。2026-12-29 核对 PrintStudio R24 已补齐 `App/Info.plist` 的 `NSPhotoLibraryUsageDescription`（3 个 key × 13 语言本地化）以及 `NSCameraUsageDescription`、`NSLocalNetworkUsageDescription`、`NSBonjourServices`；站点已据此在 2026-12-31 补全相册回退与本地网络权限披露。后续若调整相机/相册/AirPrint 路径仍需同步核对。
 9. **PrintStudio App 仓库文档与提审包待同步（不在本仓库）**：Release 构建不包含 `Try demo`（`PrintStudioApp.swift` 相关代码在 `#if DEBUG` 内）；`AppStoreSubmission/` 下部分审核备注、metadata 与隐私合规文档/离线镜像仍可能残留 Try demo 表述或未同步“无相机回退系统相册/相册权限”“AirPrint 本地网络权限”“所有照片选择器单次最多 50 张”等事实。本次只维护站点仓库、未改动只读 App 仓库或 App Store Connect 提审包，提审前需在 App 仓库统一确认。
 
@@ -282,7 +282,7 @@
 1. 从 `PrintStudio/Privacy.html`、`PrintStudio/Privacy-zh.html` 复制壳；新建目录 `<AppName>/`（不要复用现有 App 目录）。
 2. 全局替换并核对：`title`、`meta description`、`og:title`、`og:url`、`og:description`、`og:site_name`、`og:locale`、`article:*`、`link rel=canonical`、`page-configurations` 的 `lang`、`CONFIG` 里的品牌信息、站点头部/侧栏作者/版权作者；去掉任何旧品牌/`Alt` 残留。
 3. 核对 TOC 链接与正文 `id` 一一对应；语言切换互链；日期格式与联系邮箱 `yizhaorong@gmail.com`。
-4. 把新页面的 canonical URL 加入 `sitemap.xml`，并把文件路径加入 `scripts/check_site.py` 的 `FROZEN_POLICY_PAGES`（已有条目不得移除）；更新本文件第 3、4 节清单与总数。
+4. 把新页面的 canonical URL 加入 `sitemap.xml`，并把文件路径加入 `scripts/check_site.py` 的 `FROZEN_POLICY_PAGES`（已发布条目不得移除；仅用户确认从未上线的页面可按指示移除）；更新本文件第 3、4 节清单与总数。
 5. 运行 `python3 scripts/check_site.py` 通过后 commit + push，等待部署并运行 `python3 scripts/check_site.py --live` 或 curl 验证 200。
 
 ### 修改/新增 PrintStudio 支持页与产品页
@@ -342,12 +342,12 @@
 # 1) 一键静态校验（优先，提交前必跑）
 python3 scripts/check_site.py
 # 当前通过输出示例：
-# 通过：检查 20 个 HTML 页面、707 个本地引用、26 张图片，sitemap 共 19 个 URL，6 个 PrintStudio 独立页（含 OG/图标/hreflang/JSON-LD/结构校验），1 个 CandyMatch 独立页（政策与博客文章/首页同步），7 个冻结政策页、2 个冻结支持页。
+# 通过：检查 16 个 HTML 页面、549 个本地引用、26 张图片，sitemap 共 15 个 URL，6 个 PrintStudio 独立页（含 OG/图标/hreflang/JSON-LD/结构校验），1 个 CandyMatch 独立页（政策与博客文章/首页同步），3 个冻结政策页、2 个冻结支持页。
 
 # 1b) 线上检查冻结政策页与根目录运营文件（需要网络）
 python3 scripts/check_site.py --live
 # 当前通过输出示例：
-# 通过：检查 20 个 HTML 页面、707 个本地引用、26 张图片，sitemap 共 19 个 URL，6 个 PrintStudio 独立页（含 OG/图标/hreflang/JSON-LD/结构校验），1 个 CandyMatch 独立页（政策与博客文章/首页同步），7 个冻结政策页、2 个冻结支持页，线上 12 个核心 URL 可访问。
+# 通过：检查 16 个 HTML 页面、549 个本地引用、26 张图片，sitemap 共 15 个 URL，6 个 PrintStudio 独立页（含 OG/图标/hreflang/JSON-LD/结构校验），1 个 CandyMatch 独立页（政策与博客文章/首页同步），3 个冻结政策页、2 个冻结支持页，线上 8 个核心 URL 可访问。
 
 # 2) 可选本地预览
 python3 -m http.server 8000
@@ -364,7 +364,7 @@ curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8000/CandyMatch/Privac
 - 页面引用的 `/css/main.css`、图标、7 个主题脚本返回 200；图片有 `alt`、合法 `width`/`height`、`decoding="async"` 与 `loading`（首图外 lazy），声明的尺寸与实际图片一致；
 - PrintStudio 6 页 OG/Twitter 元数据（`summary_large_image`、绝对 URL 的 1200×630 中英文封面、`og:locale:alternate`）、相对图标、3 条 hreflang（与 sitemap `xhtml:link` 一致）、每页恰好 1 个合法 JSON-LD（无未证实的 offers/评分/downloadUrl）；`favicon.ico` 为合法 ICO；页面无 `Try demo`/“试用示例”，截图 `alt`/`figcaption` 与真实画面一致；
 - `app-ads.txt` 精确内容与末尾换行、`robots.txt` 的 `Google-adstxt` 规则、Google 验证文件存在；
-- 7 个冻结政策页与 2 个冻结支持页均存在且 canonical 与冻结清单一致；`--live` 检查的 12 个核心 URL 全部 200；
+- 3 个冻结政策页与 2 个冻结支持页均存在且 canonical 与冻结清单一致；`--live` 检查的 8 个核心 URL 全部 200；
 - PrintStudio 6 个独立页无 Hexo 壳/博客导航痕迹、单一 H1、联系邮箱与中英文互链完整；
 - PrintStudio 6 页有 `skip-link`、唯一 `<main id="main">`、`aria-current="page"`，无重复 `id`，嵌套结构合法；
 - PrintStudio 6 页在 320/375/390/414/1280 宽度下 sticky header 不遮挡 `#main` 与 h2 锚点；键盘首个 Tab 聚焦 skip-link，Enter 后焦点落在 `MAIN`（可用 Playwright/系统 Chrome 验证）；`@media print`（明/暗系统主题）下文本为黑白高对比、页头 `position: static`、无深色背景泄漏；隐私政策版本历史表有可访问名称；英文 `meta description` 建议 ≤160 字符、中文建议 ≤80 字；

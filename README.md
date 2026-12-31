@@ -7,6 +7,7 @@
 - 已对外发布、提交或公开的 URL 永久固定，不得更换、重命名、移动或删除；更新政策或页面内容只能在原路径原地修改，保持 URL 与 canonical 不变。
 - 历史路径即使与当前 App 品牌不同也保留（例如 Sultan's Match 的隐私政策仍为 `/CandyMatch/Privacy.html`）。
 - 确需迁移时必须先让旧 URL 继续可访问并先更新所有对外渠道，且需用户明确确认；`scripts/check_site.py` 的冻结清单负责自动守护。
+- 仅用户明确确认某 App 从未上线、页面从未对外发布时，才可按指示移除对应页面与冻结条目（2026-12-31 已移除 DSOne、gaomercam、template 四个未上线页面）。
 
 ## 基本信息
 
@@ -54,7 +55,6 @@ PrintStudio 6 个页面均为独立静态模板（内联 CSS、无 Hexo 壳）�
 | `index.html`、`2024/`、`archives/` | 博客首页、文章与归档（Hexo 构建产物，手工维护） |
 | `PrintStudio/` | PrintStudio 中英文产品页、隐私政策、支持页及图标/OG/截图资源 |
 | `CandyMatch/` | Sultan's Match 独立英文隐私政策页（独立静态模板，与博客文章/首页同步） |
-| `DSOne/`、`gaomercam/`、`template/` | 其余 App 的隐私政策与使用条款 |
 | `articles/vision.html`、`vision方案调研/` | Vision 方案调研长文与草稿页 |
 | `css/`、`js/`、`lib/`、`images/` | Hexo 主题样式、脚本、依赖库与站点图片（影响全站） |
 | `404.html`、`sitemap.xml`、`.nojekyll` | 自定义 404、手工维护站点地图、纯静态发布标记 |
@@ -68,19 +68,20 @@ PrintStudio 6 个页面均为独立静态模板（内联 CSS、无 Hexo 壳）�
 # 提交前必跑：HTML/链接/图片/元数据/JSON-LD/冻结页面/结构校验
 python3 scripts/check_site.py
 
-# 线上检查冻结政策页、冻结支持页与根目录运营 URL（共 12 个 URL）
+# 线上检查冻结政策页、冻结支持页与根目录运营 URL（共 8 个 URL）
 python3 scripts/check_site.py --live
 ```
 
 2026-12-31 已验证结果：
 
-- 静态校验与 `--live` 校验均通过（20 个 HTML 页面、707 个本地引用、26 张图片、sitemap 19 个 URL）；CandyMatch 独立页/博客文章/首页同步与章节锚点守护通过。
+- 静态校验与 `--live` 校验均通过（16 个 HTML 页面、549 个本地引用、26 张图片、sitemap 15 个 URL；3 个冻结政策页 + 2 个冻结支持页，线上 8 个核心 URL）；CandyMatch 独立页/博客文章/首页同步与章节锚点守护通过。
+- 按用户确认移除 DSOne、gaomercam、template 四个未上线 App 页面及空目录，对应旧 URL 返回 404；已从 sitemap 与冻结清单移除。
 - PrintStudio 6 页此前 Playwright + axe-core（WCAG 2.2 AA）复验 0 问题；skip-link 激活后焦点落在 `MAIN`；320/375/390/414/768/1280 宽度下 sticky header 不遮挡锚点，明暗打印样式均为黑白高对比。
 - 线上 PrintStudio 6 个页面、新增图标/OG/截图及核心 URL 均返回 200；CandyMatch 独立页与博客文章重写后已重新核对线上内容；不存在路径返回自定义 404。
 
 ## 当前工程状态
 
-- 最近一次功能改动：CandyMatch / Sultan's Match 隐私政策重写并同步独立页、博客文章与首页（2026-12-31）；此前上线提交为 `94bfb5e docs: improve PrintStudio metadata, visuals, and accessibility`。
+- 最近一次改动：按用户确认移除 DSOne、gaomercam、template 四个未上线 App 页面（2026-12-31），并同步清理 sitemap、冻结清单与文档；此前为 CandyMatch / Sultan's Match 隐私政策重写与三处同步、核心原则记录。
 - 本 README 用于汇总工程信息，本身不是站点页面。
 - 工作区保留两个未跟踪的空白审计截图（`audit-app-privacy.png`、`audit-version-page.png`），不提交、不纳入站点。
 - 外部 uptime 监控、自定义域名/响应安全头需在仓库外配置；PrintStudio App 仓库 `AppStoreSubmission/` 部分文档仍待在该仓库内同步（本仓库未改动只读 App 仓库）。
